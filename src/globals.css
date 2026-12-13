@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap");
 @import "lenis/dist/lenis.css";
 
 @tailwind base;
@@ -9,9 +8,25 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Playfair Display", serif;
+}
+
+body {
+  background-color: #090909;
+  color: #f1f1f1;
   color-scheme: dark;
-  cursor: none !important; /* Hide default cursor forcefully */
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #f1f1f1;
 }
 
 /* Override Three.js OrbitControls inline touch-action: none.
@@ -20,13 +35,6 @@
    On desktop (mouse-only), this has no effect. */
 canvas {
   touch-action: pan-y !important;
-}
-
-/* Force cursor hidden for ALL elements */
-*, *::before, *::after,
-a, button, input, textarea, select, [role="button"], 
-a *, button *, svg, img {
-  cursor: none !important;
 }
 
 /* Particle animation */
@@ -62,18 +70,18 @@ a *, button *, svg, img {
 }
 
 .hexagon-bg {
-  background: rgba(29, 24, 54, 0.7);
-  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5), inset 0px 4px 4px rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 20, 20, 0.85);
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5), inset 0px 1px 1px rgba(241, 241, 241, 0.08);
+  border: 1px solid #6b6866;
 }
 
 .violet-gradient {
-  background: #804dee;
-  background: linear-gradient(-90deg, #804dee 0%, rgba(60, 51, 80, 0) 100%);
+  background: #c7c1be;
+  background: linear-gradient(-90deg, #f1f1f1 0%, rgba(199, 193, 190, 0) 100%);
   background: -webkit-linear-gradient(
     -90deg,
-    #804dee 0%,
-    rgba(60, 51, 80, 0) 100%
+    #f1f1f1 0%,
+    rgba(199, 193, 190, 0) 100%
   );
 }
 
@@ -242,13 +250,64 @@ a *, button *, svg, img {
   width: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(29, 24, 54, 0.4);
+  background: #c7c1be;
   border-radius: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: #6b6866;
   border-radius: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: #514d4b;
+}
+
+/* Orbital constellation animations for Tech Skills */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit-spin var(--orbit-duration, 36s) linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-counter-spin var(--orbit-duration, 46s) linear infinite;
+}
+
+.animate-orbit-keep-upright {
+  animation: orbit-counter-spin var(--orbit-duration, 36s) linear infinite;
+}
+
+.animate-orbit-reverse-keep-upright {
+  animation: orbit-spin var(--orbit-duration, 46s) linear infinite;
+}
+
+.orbit-arena:hover .animate-orbit,
+.orbit-arena:hover .animate-orbit-reverse,
+.orbit-arena:hover .animate-orbit-keep-upright,
+.orbit-arena:hover .animate-orbit-reverse-keep-upright {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .animate-orbit-keep-upright,
+  .animate-orbit-reverse-keep-upright {
+    animation: none;
+  }
 }

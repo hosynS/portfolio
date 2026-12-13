@@ -36,7 +36,10 @@ export type TNavLink = {
   id: string;
 } & Required<Pick<TCommonProps, "title">>;
 
-export type TService = Required<Omit<TCommonProps, "name">>;
+export type TService = {
+  title: string;
+  icon: "machine-learning" | "devops" | "data-engineering" | "backend";
+};
 
 export type TMotion = {
   direction: "up" | "down" | "left" | "right" | "";

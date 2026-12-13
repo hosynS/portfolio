@@ -33,7 +33,7 @@ const Certifications = () => {
         {certifications.map((cert, index) => (
           <div
             key={index}
-            className="bg-tertiary p-5 rounded-2xl w-full sm:w-[300px] border border-white/10"
+            className="bg-tertiary p-5 rounded-2xl w-full sm:w-[300px] border border-[#6B6866]"
           >
             <h3 className="text-white font-bold text-[18px]">{cert.title}</h3>
             <p className="text-secondary text-[14px] mt-1">{cert.issuer}</p>
@@ -77,7 +77,7 @@ const Certifications = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 py-3 border-b border-white/10">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-[#6B6866]">
               <h3 className="text-white font-semibold text-[15px] truncate pr-4">
                 {selected.title}
               </h3>
@@ -95,7 +95,8 @@ const Certifications = () => {
                 </a>
                 <button
                   onClick={() => setSelected(null)}
-                  className="text-white text-xl leading-none"
+                  aria-label="Close certificate"
+                  className="rounded p-1 text-white text-xl leading-none hover:text-[#C7C1BE]"
                 >
                   ✕
                 </button>

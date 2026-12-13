@@ -1,325 +1,155 @@
-import React, { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { experiences } from "../../constants";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { experiences, projects } from "../../constants";
 import { github } from "../../assets";
-import { SectionWrapper } from "../../hoc";
 import { Header } from "../atoms/Header";
 import { config } from "../../constants/config";
-
-type TExperience = (typeof experiences)[number];
-
-const ExperienceCard = React.forwardRef<
-  HTMLDivElement,
-  {
-    experience: TExperience;
-    onOpenModal: (project: TExperience) => void;
-  }
->(({ experience, onOpenModal }, ref) => {
-  // Extract a concise summary teaser from the bullet points description
-  const getTeaser = (desc: string) => {
-    const lines = desc
-      .split("\n")
-      .map((line) => line.trim())
-      .filter((line) => line.length > 0)
-      .map((line) => line.replace(/^[•\-\*]\s*/, ""));
-    return lines[0] || "";
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      layout
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.3 }}
-      className="bg-[#1d1836]/60 backdrop-blur-md border border-[#232631] hover:border-blue-500/50 rounded-2xl p-5 flex flex-col justify-between h-full shadow-lg hover:shadow-[0_0_25px_rgba(99,102,241,0.25)] transition-all duration-300 group"
-    >
-      <div className="flex flex-col">
-        {/* Project Thumbnail Image */}
-        <div className="relative h-[200px] w-full overflow-hidden rounded-xl bg-[#151030]">
-          <img
-            src={experience.image}
-            alt={experience.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-          {/* External Hover Links */}
-          <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-            {experience.videoDemoLink && (
-              <a
-                href={experience.videoDemoLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-md hover:scale-110 transition-all duration-200"
-                title="Watch Video Demo"
-              >
-                <svg className="h-5 w-5 fill-white" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </a>
-            )}
-            <a
-              href={experience.sourceCodeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-800 border border-gray-700 text-white shadow-md hover:scale-110 hover:bg-gray-700 transition-all duration-200"
-              title="View Code"
-            >
-              <img src={github} alt="github" className="h-5 w-5 object-contain" />
-            </a>
-          </div>
-        </div>
-
-        {/* Project Icon & Title */}
-        <div className="mt-5 flex items-center gap-3">
-          <div
-            className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 border border-white/10"
-            style={{ backgroundColor: experience.iconBg }}
-          >
-            <img
-              src={experience.icon}
-              alt={experience.name}
-              className="w-[60%] h-[60%] object-contain"
-            />
-          </div>
-          <h3 className="text-white text-[20px] font-bold line-clamp-1">{experience.name}</h3>
-        </div>
-
-        {/* Teaser text */}
-        <p className="text-secondary mt-3 text-[14px] leading-relaxed line-clamp-3">
-          {getTeaser(experience.description)}
-        </p>
-      </div>
-
-      <div className="mt-4">
-        {/* Category tags */}
-        <div className="flex flex-wrap gap-1.5 items-center">
-          {experience.tags.map((tag) => (
-            <span
-              key={tag.name}
-              className={`text-[12px] px-2.5 py-0.5 rounded-full bg-[#232631] border border-white/5 ${tag.color}`}
-            >
-              #{tag.name}
-            </span>
-          ))}
-        </div>
-
-        {/* View Details Button */}
-        <div className="mt-4 pt-3 border-t border-[#232631] flex justify-between items-center">
-          <button
-            onClick={() => onOpenModal(experience)}
-            className="text-[14px] font-medium text-blue-400 hover:text-white transition-colors flex items-center gap-1 group/btn"
-          >
-            View Details
-            <svg
-              className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </motion.div>
-  );
-});
+import { styles } from "../../constants/styles";
+import { DESKTOP_MOTION_QUERY, gsap } from "../../utils/gsap";
+import {
+  ShowcaseCard,
+  ShowcaseModal,
+  type TShowcaseItem,
+} from "../atoms/ProjectShowcase";
 
 const Experience = () => {
-  const [activeProject, setActiveProject] = useState<TExperience | null>(null);
+  const [activeProject, setActiveProject] = useState<TShowcaseItem | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const counterRef = useRef<HTMLSpanElement>(null);
 
-  // Prevent background scrolling when details modal is open
+  const allProjects = useMemo(() => [...experiences, ...projects], []);
+
   useEffect(() => {
-    if (activeProject) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [activeProject]);
+    const mm = gsap.matchMedia();
+
+    mm.add(DESKTOP_MOTION_QUERY, () => {
+      const section = sectionRef.current;
+      const viewport = viewportRef.current;
+      const track = trackRef.current;
+      if (!section || !viewport || !track) return;
+
+      const getScrollDistance = () =>
+        Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+      gsap.to(track, {
+        x: () => -getScrollDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${getScrollDistance()}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (progressBarRef.current) {
+              progressBarRef.current.style.transform = `scaleX(${self.progress})`;
+            }
+            if (counterRef.current) {
+              const currentIndex = Math.min(
+                allProjects.length,
+                Math.max(
+                  1,
+                  Math.round(self.progress * (allProjects.length - 1)) + 1
+                )
+              );
+              counterRef.current.textContent = String(currentIndex).padStart(
+                2,
+                "0"
+              );
+            }
+          },
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, [allProjects.length]);
+
+  const totalCount = String(allProjects.length).padStart(2, "0");
 
   return (
-    <>
-      <Header useMotion={true} {...config.sections.experience} />
+    <section
+      ref={sectionRef}
+      id="projects"
+      className="relative z-0 flex w-full flex-col justify-center py-12 md:h-screen md:py-10"
+    >
+      <div className={`mx-auto w-full max-w-7xl ${styles.paddingX}`}>
+        <Header useMotion={false} {...config.sections.experience} />
 
-      <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-4 mt-4">
-        {/* GitHub link button */}
-        <motion.a
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          href="https://github.com/hosynS"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-secondary hover:text-white transition-colors text-[14px] border border-[#4f86c6] hover:border-[#93c5fd] rounded-full px-4 py-2 w-fit"
-        >
-          <img src={github} alt="GitHub" className="w-4 h-4 object-contain" />
-          GitHub Profile →
-        </motion.a>
+        {config.sections.experience.content && (
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#C7C1BE] sm:text-[16px]">
+            {config.sections.experience.content}
+          </p>
+        )}
+
+        <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <a
+            href="https://github.com/hosynS"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-[#A3A3A3] bg-[#141414] px-4 py-2 text-[14px] text-[#C7C1BE] transition-colors hover:border-[#F1F1F1] hover:text-[#F1F1F1]"
+          >
+            <img src={github} alt="GitHub" className="h-4 w-4 object-contain" />
+            GitHub Profile →
+          </a>
+
+          {/* Desktop horizontal scroll progress indicator */}
+          <div className="hidden items-center gap-4 md:flex">
+            <span className="font-mono text-xs tracking-wider text-[#A3A3A3]">
+              <span ref={counterRef} className="font-semibold text-[#F1F1F1]">
+                01
+              </span>{" "}
+              / {totalCount}
+            </span>
+            <div className="h-[3px] w-36 overflow-hidden rounded-full bg-[#6B6866]">
+              <div
+                ref={progressBarRef}
+                className="h-full w-full origin-left bg-gradient-to-r from-[#C7C1BE] to-[#F1F1F1]"
+                style={{ transform: "scaleX(0)" }}
+              />
+            </div>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A3A3]">
+              Scroll →
+            </span>
+          </div>
+
+          {/* Mobile swipe hint */}
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A3A3] md:hidden">
+            Swipe →
+          </span>
+        </div>
       </div>
 
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-12">
-        <AnimatePresence mode="popLayout">
-          {experiences.map((experience) => (
-            <ExperienceCard
-              key={experience.name}
-              experience={experience}
-              onOpenModal={setActiveProject}
-            />
-          ))}
-        </AnimatePresence>
-      </motion.div>
-
-      {/* Project details modal popover rendered at document body root using Portal to avoid stacking context issues */}
-      {createPortal(
-        <AnimatePresence>
-          {activeProject && (
-            <div className="fixed inset-0 z-[999] flex items-center justify-center p-4">
-              {/* Dark modal overlay blur backdrop */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setActiveProject(null)}
-                className="fixed inset-0 bg-black/85 backdrop-blur-sm"
-              />
-
-              {/* Modal Body Card container */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 30 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 30 }}
-                transition={{ type: "spring", duration: 0.4 }}
-                className="relative bg-[#1d1836] border border-[#232631] rounded-2xl overflow-hidden max-w-2xl w-full max-h-[85vh] min-h-0 flex flex-col shadow-2xl z-10"
-              >
-                {/* Modal Cover Image header */}
-                <div className="relative w-full overflow-hidden bg-[#151030] flex items-center justify-center shrink-0 max-h-[200px] sm:max-h-[380px]">
-                  {/* Blurred background image to fill wide screen aspect ratios */}
-                  <img
-                    src={activeProject.image}
-                    alt=""
-                    className="absolute inset-0 w-full h-full object-cover filter blur-md opacity-35 scale-105 select-none pointer-events-none"
-                  />
-                  
-                  {/* Contain foreground image to prevent cropping and let it scale up to full width */}
-                  <img
-                    src={activeProject.image}
-                    alt={activeProject.name}
-                    className="relative z-10 w-full h-auto max-h-[200px] sm:max-h-[380px] object-contain"
-                  />
-                  
-                  {/* Fade overlay gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1d1836] via-[#1d1836]/10 to-transparent z-20 pointer-events-none" />
-
-                  {/* Close modal button */}
-                  <button
-                    onClick={() => setActiveProject(null)}
-                    className="absolute top-4 right-4 bg-black/70 hover:bg-black/90 text-white rounded-full p-2.5 transition-all border border-white/10 hover:scale-110 z-30"
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M6 18L18 6M6 6l12 12"
-                      />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Scrollable details text details */}
-                <div className="p-6 overflow-y-auto flex-1 custom-scrollbar">
-                  <div className="flex items-center gap-4">
-                    <div
-                      className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 border border-white/10"
-                      style={{ backgroundColor: activeProject.iconBg }}
-                    >
-                      <img
-                        src={activeProject.icon}
-                        alt={activeProject.name}
-                        className="w-[60%] h-[60%] object-contain"
-                      />
-                    </div>
-                    <h2 className="text-[26px] font-bold text-white leading-tight">
-                      {activeProject.name}
-                    </h2>
-                  </div>
-
-                  {/* Detailed descriptions */}
-                  <div className="mt-6">
-                    <h4 className="text-[14px] font-semibold text-secondary uppercase tracking-wider">
-                      Key Achievements
-                    </h4>
-                    <div className="mt-3 space-y-3.5 text-secondary text-[15px] leading-relaxed">
-                      {activeProject.description
-                        .split("\n")
-                        .map((line) => line.trim())
-                        .filter((line) => line.length > 0)
-                        .map((bullet, idx) => (
-                          <div key={idx} className="flex items-start gap-3">
-                            <span className="text-blue-400 mt-1.5 text-xs select-none">✦</span>
-                            <span className="text-white/80">{bullet.replace(/^[•\-\*]\s*/, "")}</span>
-                          </div>
-                        ))}
-                    </div>
-                  </div>
-
-                  {/* Technology breakdown */}
-                  <div className="mt-6">
-                    <h4 className="text-[14px] font-semibold text-secondary uppercase tracking-wider">
-                      Technologies
-                    </h4>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {activeProject.tags.map((tag) => (
-                        <span
-                          key={tag.name}
-                          className={`text-[13px] px-3 py-1 rounded-full bg-[#232631] border border-white/5 font-medium ${tag.color}`}
-                        >
-                          #{tag.name}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Action Buttons in footer */}
-                <div className="p-5 border-t border-[#232631] bg-[#151030] flex flex-col sm:flex-row items-center justify-end gap-3 shrink-0">
-                  {activeProject.videoDemoLink && (
-                    <a
-                      href={activeProject.videoDemoLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-medium text-[14px] hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] hover:scale-[1.02] transition-all w-full sm:w-auto"
-                    >
-                      <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                      Watch Video Demo
-                    </a>
-                  )}
-                  <a
-                    href={activeProject.sourceCodeLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gray-800 border border-gray-700 text-white font-medium text-[14px] hover:bg-gray-700 hover:scale-[1.02] transition-all w-full sm:w-auto"
-                  >
-                    <img src={github} alt="github" className="w-4 h-4 object-contain" />
-                    View Source Code
-                  </a>
-                </div>
-              </motion.div>
+      {/* Horizontal track: pinned & scrubbed on desktop, native touch-swipe on mobile */}
+      <div
+        ref={viewportRef}
+        className="mt-6 w-full overflow-x-auto snap-x snap-mandatory md:overflow-hidden"
+      >
+        <div
+          ref={trackRef}
+          className="flex w-max gap-6 px-6 pb-4 sm:px-16 lg:gap-8"
+        >
+          {allProjects.map((project) => (
+            <div
+              key={project.name}
+              className="w-[82vw] max-w-[360px] shrink-0 snap-center sm:w-[370px] lg:w-[410px]"
+            >
+              <ShowcaseCard item={project} onOpenModal={setActiveProject} />
             </div>
-          )}
-        </AnimatePresence>,
-        document.body
-      )}
-    </>
+          ))}
+        </div>
+      </div>
+
+      <ShowcaseModal
+        item={activeProject}
+        onClose={() => setActiveProject(null)}
+      />
+    </section>
   );
 };
 
-export default SectionWrapper(Experience, "projects");
+export default Experience;

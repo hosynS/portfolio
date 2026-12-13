@@ -75,6 +75,7 @@ export const config: TConfig = {
     experience: {
       p: "What I have done so far",
       h2: "Projects.",
+      content: `These projects highlight my technical experience, practical problem-solving, and work across a broader range of tools and technologies.`,
     },
     techStack: {
       p: "Tools & technologies I work with",

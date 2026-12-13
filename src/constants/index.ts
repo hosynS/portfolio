@@ -8,10 +8,6 @@ import type {
 } from "../types";
 
 import {
-  mobile,
-  backend,
-  creator,
-  web,
   // dbt,
   terraform,
   typescript,
@@ -72,10 +68,10 @@ export const navLinks: TNavLink[] = [
 ];
 
 const services: TService[] = [
-  { title: "Machine Learning Engineering", icon: creator },
-  { title: "DevOps Engineering", icon: mobile },
-  { title: "Data Engineering", icon: backend },
-  { title: "Backend Engineering", icon: web },
+  { title: "Machine Learning Engineering", icon: "machine-learning" },
+  { title: "DevOps Engineering", icon: "devops" },
+  { title: "Data Engineering", icon: "data-engineering" },
+  { title: "Backend Engineering", icon: "backend" },
 ];
 
 const technologies: TTechnology[] = [

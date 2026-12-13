@@ -1,11 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../../constants/styles";
 import { ComputersCanvas } from "../canvas";
 import { config } from "../../constants/config";
+import { DESKTOP_MOTION_QUERY, gsap } from "../../utils/gsap";
 
 const Hero = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const textLayerRef = useRef<HTMLDivElement>(null);
+  const canvasLayerRef = useRef<HTMLDivElement>(null);
+  const scrollHintRef = useRef<HTMLDivElement>(null);
+
   const headingPrefix = "Hi, I'm ";
   const headingName = config.hero.name;
   const subtitle = config.hero.p.join(" ");
@@ -41,52 +47,118 @@ const Hero = () => {
     return () => {
       clearTimeout(timer);
     };
+  }, [headingName, subtitle]);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add(DESKTOP_MOTION_QUERY, () => {
+      if (!sectionRef.current) return;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      if (textLayerRef.current) {
+        tl.to(
+          textLayerRef.current,
+          { y: -80, opacity: 0.15, ease: "none" },
+          0
+        );
+      }
+
+      if (canvasLayerRef.current) {
+        tl.to(
+          canvasLayerRef.current,
+          { y: 45, scale: 0.92, opacity: 0.35, ease: "none" },
+          0
+        );
+      }
+
+      if (scrollHintRef.current) {
+        tl.to(
+          scrollHintRef.current,
+          { y: 20, opacity: 0, ease: "none" },
+          0
+        );
+      }
+    });
+
+    return () => mm.revert();
   }, []);
 
   const typedPrefix = typedHeading.slice(0, headingPrefix.length);
   const typedName = typedHeading.slice(headingPrefix.length);
-  const headingComplete = typedHeading.length === headingPrefix.length + headingName.length;
+  const headingComplete =
+    typedHeading.length === headingPrefix.length + headingName.length;
 
   return (
-    <section className={`relative mx-auto h-screen w-full`}>
+    <section ref={sectionRef} className="relative mx-auto h-screen w-full overflow-hidden">
       <div
-        className={`absolute inset-0 top-[120px] mx-auto max-w-7xl ${styles.paddingX} flex flex-row items-start gap-5`}
+        ref={textLayerRef}
+        className={`pointer-events-none absolute inset-0 top-[120px] z-10 mx-auto max-w-7xl ${styles.paddingX} flex flex-row items-start gap-5`}
       >
         <div className="mt-5 flex flex-col items-center justify-center">
-          <div className="h-5 w-5 rounded-full bg-[#915EFF]" />
-          <div className="violet-gradient h-40 w-1 sm:h-80" />
+          <div
+            className="h-4 w-4 rounded-full bg-[#F1F1F1] shadow-[0_0_12px_rgba(241,241,241,0.45)]"
+          />
+          <div className="violet-gradient h-40 w-[2px] sm:h-80" />
         </div>
 
         <div className="max-w-none">
           <h1
             aria-live="polite"
-            className={`${styles.heroHeadText} text-white tracking-tight`}
+            className={`${styles.heroHeadText} tracking-tight text-[#F1F1F1]`}
           >
             {typedPrefix}
-            <span className="bg-gradient-to-r from-[#915EFF] via-[#c084fc] to-[#f0abfc] bg-clip-text text-transparent">
+            <span
+              className="bg-gradient-to-r from-[#F1F1F1] via-[#C7C1BE] to-[#F1F1F1] bg-clip-text text-transparent"
+            >
               {typedName}
             </span>
             {!headingComplete && (
-              <span className="ml-2 inline-block h-[0.9em] w-[0.12em] animate-pulse bg-[#915EFF] align-[-0.08em] shadow-[0_0_12px_#915EFF]" />
+              <span
+                className="ml-2 inline-block h-[0.9em] w-[0.12em] animate-pulse align-[-0.08em] bg-[#C7C1BE]"
+              />
             )}
           </h1>
           <p
             aria-live="polite"
-            className={`${styles.heroSubText} mt-4 max-w-none whitespace-nowrap font-medium leading-relaxed tracking-wide text-white/80 !text-[clamp(0.77rem,2.55vw,2rem)]`}
+            className={`${styles.heroSubText} mt-4 max-w-none whitespace-nowrap font-medium leading-relaxed tracking-wide !text-[clamp(0.77rem,2.55vw,2rem)] text-[#C7C1BE]`}
           >
             {typedSubtitle}
             {headingComplete && (
-              <span className="ml-2 inline-block h-[0.95em] w-[0.1em] animate-pulse bg-white align-[-0.08em] shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
+              <span
+                className="ml-2 inline-block h-[0.95em] w-[0.1em] animate-pulse align-[-0.08em] bg-[#F1F1F1]"
+              />
             )}
           </p>
         </div>
       </div>
 
-      <ComputersCanvas />
+      <div ref={canvasLayerRef} className="h-full w-full">
+        <ComputersCanvas />
+      </div>
 
-      <div className="absolute bottom-10 flex w-full items-center justify-center">
-        <a href="#about">
-          <div className="border-secondary flex h-[64px] w-[35px] items-start justify-center rounded-3xl border-4 p-2">
+      {/* Blend the canvas into the charcoal hero background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1A1A1A] via-[#1A1A1A]/60 to-transparent"
+      />
+
+      <div
+        ref={scrollHintRef}
+        className="absolute bottom-10 z-10 flex w-full items-center justify-center"
+      >
+        <a href="#about" aria-label="Scroll to About section">
+          <div
+            className="flex h-[64px] w-[35px] items-start justify-center rounded-3xl border-2 border-[#A3A3A3] p-2 transition-colors hover:border-[#F1F1F1]"
+          >
             <motion.div
               animate={{
                 y: [0, 24, 0],
@@ -96,7 +168,7 @@ const Hero = () => {
                 repeat: Infinity,
                 repeatType: "loop",
               }}
-              className="bg-secondary mb-1 h-3 w-3 rounded-full"
+              className="mb-1 h-3 w-3 rounded-full bg-[#F1F1F1]"
             />
           </div>
         </a>
