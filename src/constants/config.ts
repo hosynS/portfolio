@@ -69,7 +69,7 @@ export const config: TConfig = {
     about: {
       p: "Introduction",
       h2: "About Me.",
-      content: `Backend and distributed systems engineer who has grown into machine learning engineering and data engineering, and specialized in DevOps. I design, build, and run scalable services, data pipelines, and ML-powered systems, from first design to production reliability. Across it all, I care about quality, scalability, and maintainability: systems built to last!`,
+      content: `Data and ML engineer who builds and ships. I design data pipelines and ML systems end to end, backed by a master's in data engineering and ML, 2+ years of backend engineering, and DevOps training from Gritlab!`,
     },
 
     experience: {
