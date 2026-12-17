@@ -35,7 +35,9 @@ const EarthCanvas = () => {
   return (
     <Canvas
       shadows
-      frameloop={isTouchDevice ? "always" : "demand"}
+      // Render every frame: OrbitControls auto-rotation needs a steady frame
+      // clock, and "demand" made the rotation stutter/jitter.
+      frameloop="always"
       dpr={[1, 2]}
       gl={{ preserveDrawingBuffer: true }}
       camera={{

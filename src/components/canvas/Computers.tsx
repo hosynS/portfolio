@@ -26,8 +26,11 @@ const Computers: React.FC<{ isMobile: boolean; isTablet: boolean; autoRotate: bo
   });
 
   return (
-    <group ref={groupRef}>
-      <mesh>
+    <>
+      {/* Lights are kept outside the rotating group so the shadow-casting
+          spotlight does not swing around the model while it spins, which made
+          the shading and shadows shimmer (visible as shake/jitter). */}
+      <group>
         <hemisphereLight intensity={0.15} groundColor="black" />
         <spotLight
           position={[-20, 50, 10]}
@@ -38,14 +41,18 @@ const Computers: React.FC<{ isMobile: boolean; isTablet: boolean; autoRotate: bo
           shadow-mapSize={1024}
         />
         <pointLight intensity={1} />
+      </group>
+      {/* Rotate around the model's own centre instead of the world origin.
+          Previously the off-centre model orbited the origin, adding a lateral
+          wobble on top of the spin. */}
+      <group ref={groupRef} position={position}>
         <primitive
           object={computer.scene}
           scale={scale}
-          position={position}
           rotation={[-0.01, -0.2, -0.1]}
         />
-      </mesh>
-    </group>
+      </group>
+    </>
   );
 };
 
