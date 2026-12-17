@@ -132,11 +132,6 @@ const Hero = () => {
             className={`${styles.heroSubText} mt-4 max-w-none whitespace-nowrap font-medium leading-relaxed tracking-wide !text-[clamp(0.77rem,2.55vw,2rem)] text-[#C7C1BE]`}
           >
             {typedSubtitle}
-            {headingComplete && (
-              <span
-                className="ml-2 inline-block h-[0.95em] w-[0.1em] animate-pulse align-[-0.08em] bg-[#F1F1F1]"
-              />
-            )}
           </p>
         </div>
       </div>
