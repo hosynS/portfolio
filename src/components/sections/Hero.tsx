@@ -100,7 +100,7 @@ const Hero = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative mx-auto h-screen w-full overflow-hidden bg-[#0c0c0c]"
+      className="relative mx-auto h-screen w-full overflow-hidden bg-[#1A1A1A]"
     >
       {/* z-0 · generative dot-matrix wave background.
           Kept low-opacity so it reads as ambient texture and leaves the
@@ -109,13 +109,22 @@ const Hero = () => {
         <div className="absolute inset-0 opacity-50">
           <HeroWave />
         </div>
-        {/* z-1 · vignette blending the grid into the page */}
+        {/* soft top glow matching the page background treatment */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, #0c0c0c 0%, rgba(12,12,12,0) 22%, rgba(12,12,12,0) 78%, #0c0c0c 100%)",
+              "radial-gradient(ellipse at top, rgba(241,241,241,0.06), transparent 65%)",
+          }}
+        />
+        {/* z-1 · vignette blending the grid into the charcoal page */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, #1A1A1A 0%, rgba(26,26,26,0) 22%, rgba(26,26,26,0) 78%, #1A1A1A 100%)",
           }}
         />
       </div>
