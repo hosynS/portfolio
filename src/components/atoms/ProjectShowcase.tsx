@@ -35,25 +35,7 @@ const getTeaser = (desc: string) => {
 };
 
 /* ------------------------------------------------------------------ *
- * Fan geometry — every card is centred on the same pivot and tilted
- * around a point below its base, which spreads the tops into an arc
- * exactly like cards held in a hand.
- * ------------------------------------------------------------------ */
-const FAN_STEP_DEG = 6.4;
-
-const getFanTransform = (index: number, total: number) => {
-  const mid = (total - 1) / 2;
-  const offset = index - mid;
-  return {
-    // each card tilts a little more than its neighbour -> a spread hand
-    angle: offset * FAN_STEP_DEG,
-    // the centre card sits on top of the stack
-    zIndex: Math.round(total - Math.abs(offset)),
-  };
-};
-
-/* ------------------------------------------------------------------ *
- * The card face — shared by the desktop fan card and the mobile list
+ * The card face — shared by the desktop strip card and the mobile list
  * ------------------------------------------------------------------ */
 const CardFace: React.FC<{
   item: TShowcaseItem;
@@ -98,28 +80,29 @@ const CardFace: React.FC<{
 );
 
 /* ------------------------------------------------------------------ *
- * Desktop fan card
+ * Desktop strip card. It sits in a horizontally scrolling row; the
+ * crescent transform (rise / tilt / scale) is applied to the wrapper by
+ * the parent, so this component only owns hover + focus behaviour.
  * ------------------------------------------------------------------ */
-export const FanCard: React.FC<{
+export const ArcCard: React.FC<{
   item: TShowcaseItem;
   index: number;
-  total: number;
   hovered: boolean;
   dimmed: boolean;
   reduceMotion: boolean;
   onHover: (hovered: boolean) => void;
   onSelect: () => void;
-}> = ({ item, index, total, hovered, dimmed, reduceMotion, onHover, onSelect }) => {
-  const { angle, zIndex } = getFanTransform(index, total);
-
+  slotRef: (node: HTMLDivElement | null) => void;
+}> = ({ item, index, hovered, dimmed, reduceMotion, onHover, onSelect, slotRef }) => {
   const spring = reduceMotion
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 220, damping: 24 };
+    : { type: "spring" as const, stiffness: 240, damping: 26 };
 
   return (
     <div
-      className="absolute bottom-0 left-1/2 -translate-x-1/2"
-      style={{ zIndex: hovered ? 200 : zIndex }}
+      ref={slotRef}
+      className="h-[320px] w-[228px] shrink-0 lg:h-[348px] lg:w-[248px]"
+      style={{ willChange: "transform" }}
     >
       <motion.button
         type="button"
@@ -129,13 +112,11 @@ export const FanCard: React.FC<{
         onBlur={() => onHover(false)}
         onClick={onSelect}
         aria-label={`View details for ${item.name}`}
-        style={{ transformOrigin: "50% 180%" }}
-        className="block h-[300px] w-[186px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F1F1F1] lg:h-[320px] lg:w-[198px]"
+        className="block h-full w-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F1F1F1]"
         animate={{
-          rotate: hovered ? angle * 0.2 : angle,
-          y: hovered ? -38 : 0,
-          scale: hovered ? 1.07 : 1,
-          opacity: dimmed && !hovered ? 0.18 : 1,
+          y: hovered ? -26 : 0,
+          scale: hovered ? 1.05 : 1,
+          opacity: dimmed && !hovered ? 0.25 : 1,
         }}
         transition={spring}
       >
