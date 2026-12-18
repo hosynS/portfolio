@@ -195,13 +195,13 @@ const HeroWave = () => {
       uMouseStrength: { value: 0.5 },
       uScrollShift: { value: 1.0 },
       uColorBg: { value: new THREE.Color("#0c0c0c") },
-      uColorIdle: { value: new THREE.Color("#12171a") },
-      uColorSlate: { value: new THREE.Color("#54626b") },
-      uColorTeal: { value: new THREE.Color("#2a6f5b") },
-      uColorWhite: { value: new THREE.Color("#e7ebe8") },
-      uT1: { value: 0.48 },
-      uT2: { value: 0.57 },
-      uT3: { value: 0.68 },
+      uColorIdle: { value: new THREE.Color("#101416") },
+      uColorSlate: { value: new THREE.Color("#39454b") },
+      uColorTeal: { value: new THREE.Color("#22574a") },
+      uColorWhite: { value: new THREE.Color("#9fb0aa") },
+      uT1: { value: 0.52 },
+      uT2: { value: 0.63 },
+      uT3: { value: 0.78 },
     };
 
     const material = new THREE.ShaderMaterial({
@@ -281,7 +281,8 @@ const HeroWave = () => {
         ((prefersReduced ? 0 : scrollTarget) - smooth.scroll) * scrollEase;
 
       const energy = prefersReduced ? 0 : pointerEnergy;
-      const targetSpeed = 0.09 + energy * 1.1;
+      // Slow baseline + gentle cursor response so the field drifts quietly.
+      const targetSpeed = 0.05 + energy * 0.6;
       smooth.speed += (targetSpeed - smooth.speed) * (1 - Math.pow(0.05, dt));
       smooth.offset += dt * smooth.speed;
 

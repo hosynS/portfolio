@@ -102,9 +102,13 @@ const Hero = () => {
       ref={sectionRef}
       className="relative mx-auto h-screen w-full overflow-hidden bg-[#0c0c0c]"
     >
-      {/* z-0 · generative dot-matrix noise-wave background */}
+      {/* z-0 · generative dot-matrix wave background.
+          Kept low-opacity so it reads as ambient texture and leaves the
+          headline, tagline and 3D computer as the clear focal points. */}
       <div className="absolute inset-0 z-0">
-        <HeroWave />
+        <div className="absolute inset-0 opacity-50">
+          <HeroWave />
+        </div>
         {/* z-1 · vignette blending the grid into the page */}
         <div
           aria-hidden="true"
