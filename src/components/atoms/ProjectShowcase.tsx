@@ -1,8 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { github } from "../../assets";
-import { SpotlightCard } from "./SpotlightCard";
 
 const tagMarkerColors = [
   "text-[#476783]",
@@ -10,6 +8,8 @@ const tagMarkerColors = [
   "text-[#386861]",
   "text-[#7A5A48]",
 ];
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export interface TShowcaseItem {
   name: string;
@@ -34,145 +34,177 @@ const getTeaser = (desc: string) => {
   return lines[0] || "";
 };
 
-export const ShowcaseCard = React.forwardRef<
-  HTMLDivElement,
-  {
-    item: TShowcaseItem;
-    onOpenModal: (item: TShowcaseItem) => void;
-  }
->(({ item, onOpenModal }, ref) => {
-  return (
-    <motion.div
-      ref={ref}
-      layout
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="h-full"
-    >
-      <SpotlightCard
-        spotlightColor="rgba(17, 17, 17, 0.06)"
-        className="group flex h-full flex-col justify-between border-[#6B6866] bg-[#C7C1BE] p-5 text-[#292725] shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:border-[#292725]"
-      >
-        <div className="flex h-full flex-col justify-between">
-          <div className="flex flex-col">
-            {/* Thumbnail */}
-            <div className="relative h-[190px] w-full overflow-hidden rounded-xl bg-[#090909]">
-              <img
-                src={item.image}
-                alt={item.name}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              {/* Hover action overlay */}
-              <div className="absolute inset-0 flex items-center justify-center gap-4 bg-[#090909]/80 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-                {item.videoDemoLink && (
-                  <a
-                    href={item.videoDemoLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F1F1F1] text-[#292725] shadow-md transition-transform duration-200 hover:scale-110"
-                    title="Watch Video Demo"
-                    aria-label={`Watch video demo for ${item.name}`}
-                  >
-                    <svg className="h-5 w-5 fill-[#292725]" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </a>
-                )}
-                <a
-                  href={item.sourceCodeLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A3A3A3] bg-[#111111] text-[#F1F1F1] shadow-md transition-transform duration-200 hover:scale-110"
-                  title="View Source Code"
-                  aria-label={`View source code for ${item.name}`}
-                >
-                  <img
-                    src={github}
-                    alt=""
-                    className="h-5 w-5 object-contain"
-                  />
-                </a>
-              </div>
-            </div>
+/* ------------------------------------------------------------------ *
+ * Fan geometry — every card is centred on the same pivot and tilted
+ * around a point below its base, which spreads the tops into an arc
+ * exactly like cards held in a hand.
+ * ------------------------------------------------------------------ */
+const FAN_STEP_DEG = 6.4;
 
-            {/* Icon & Title */}
-            <div className="mt-5 flex items-center gap-3">
-              {item.icon && (
-                <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#6B6866]"
-                  style={{ backgroundColor: item.iconBg || "#111111" }}
-                >
-                  <img
-                    src={item.icon}
-                    alt=""
-                    className="h-[60%] w-[60%] object-contain"
-                  />
-                </div>
-              )}
-              <h3 className="line-clamp-1 font-sans text-[19px] font-bold tracking-tight text-[#292725]">
-                {item.name}
-              </h3>
-            </div>
+const getFanTransform = (index: number, total: number) => {
+  const mid = (total - 1) / 2;
+  const offset = index - mid;
+  return {
+    // each card tilts a little more than its neighbour -> a spread hand
+    angle: offset * FAN_STEP_DEG,
+    // the centre card sits on top of the stack
+    zIndex: Math.round(total - Math.abs(offset)),
+  };
+};
 
-            {/* Teaser */}
-            <p className="mt-3 line-clamp-3 text-[14px] leading-relaxed text-[#292725]">
-              {getTeaser(item.description)}
-            </p>
-          </div>
+/* ------------------------------------------------------------------ *
+ * The card face — shared by the desktop fan card and the mobile list
+ * ------------------------------------------------------------------ */
+const CardFace: React.FC<{
+  item: TShowcaseItem;
+  index: number;
+  lifted: boolean;
+}> = ({ item, index, lifted }) => (
+  <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[#6B6866] bg-[#111111] shadow-[0_20px_44px_rgba(0,0,0,0.55)]">
+    <img
+      src={item.image}
+      alt={item.name}
+      loading="lazy"
+      className="absolute inset-0 h-full w-full object-cover opacity-75 saturate-[0.85]"
+    />
+    <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/85 to-[#090909]/30" />
+    <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/45 to-transparent" />
 
-          <div className="mt-4">
-            {/* Tags */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {item.tags.map((tag, index) => (
-                <span
-                  key={tag.name}
-                  className={`rounded-full border border-[#6B6866] bg-[#C7C1BE]/35 px-2.5 py-0.5 font-mono text-[11px] font-medium ${
-                    tagMarkerColors[index % tagMarkerColors.length]
-                  }`}
-                >
-                  #{tag.name}
-                </span>
-              ))}
-            </div>
+    <span className="absolute left-3 top-3 rounded-full border border-[#F1F1F1]/25 bg-[#090909]/60 px-2 py-0.5 font-mono text-[11px] font-medium text-[#F1F1F1] backdrop-blur-sm">
+      {String(index + 1).padStart(2, "0")}
+    </span>
 
-            {/* Footer action */}
-            <div className="mt-4 flex items-center justify-between border-t border-[#6B6866] pt-3">
-              <button
-                type="button"
-                onClick={() => onOpenModal(item)}
-                className="group/btn flex items-center gap-1.5 font-sans text-[13px] font-semibold text-[#292725] transition-colors hover:text-[#5D5854]"
-              >
-                View Details
-                <svg
-                  className="h-4 w-4 transform transition-transform group-hover/btn:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
-              </button>
-            </div>
-          </div>
+    <div className="absolute inset-x-0 bottom-0 p-4">
+      {item.icon && (
+        <div
+          className="mb-2 flex h-8 w-8 items-center justify-center rounded-full border border-[#F1F1F1]/20 backdrop-blur-sm"
+          style={{ backgroundColor: item.iconBg || "#111111" }}
+        >
+          <img src={item.icon} alt="" className="h-[60%] w-[60%] object-contain" />
         </div>
-      </SpotlightCard>
-    </motion.div>
+      )}
+      <h3 className="font-sans text-[15px] font-bold leading-snug text-[#F1F1F1]">
+        {item.name}
+      </h3>
+      <p
+        className={`mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#C7C1BE] transition-opacity duration-300 ${
+          lifted ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {getTeaser(item.description)}
+      </p>
+    </div>
+  </div>
+);
+
+/* ------------------------------------------------------------------ *
+ * Desktop fan card
+ * ------------------------------------------------------------------ */
+export const FanCard: React.FC<{
+  item: TShowcaseItem;
+  index: number;
+  total: number;
+  hovered: boolean;
+  dimmed: boolean;
+  reduceMotion: boolean;
+  onHover: (hovered: boolean) => void;
+  onSelect: () => void;
+}> = ({ item, index, total, hovered, dimmed, reduceMotion, onHover, onSelect }) => {
+  const { angle, zIndex } = getFanTransform(index, total);
+
+  const spring = reduceMotion
+    ? { duration: 0 }
+    : { type: "spring" as const, stiffness: 220, damping: 24 };
+
+  return (
+    <div
+      className="absolute bottom-0 left-1/2 -translate-x-1/2"
+      style={{ zIndex: hovered ? 200 : zIndex }}
+    >
+      <motion.button
+        type="button"
+        onMouseEnter={() => onHover(true)}
+        onMouseLeave={() => onHover(false)}
+        onFocus={() => onHover(true)}
+        onBlur={() => onHover(false)}
+        onClick={onSelect}
+        aria-label={`View details for ${item.name}`}
+        style={{ transformOrigin: "50% 180%" }}
+        className="block h-[300px] w-[186px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F1F1F1] lg:h-[320px] lg:w-[198px]"
+        animate={{
+          rotate: hovered ? angle * 0.2 : angle,
+          y: hovered ? -38 : 0,
+          scale: hovered ? 1.07 : 1,
+          opacity: dimmed && !hovered ? 0.18 : 1,
+        }}
+        transition={spring}
+      >
+        <CardFace item={item} index={index} lifted={hovered} />
+      </motion.button>
+    </div>
   );
-});
+};
 
-ShowcaseCard.displayName = "ShowcaseCard";
+/* ------------------------------------------------------------------ *
+ * Mobile list card
+ * ------------------------------------------------------------------ */
+export const ListCard: React.FC<{
+  item: TShowcaseItem;
+  index: number;
+  revealed: boolean;
+  onSelect: () => void;
+}> = ({ item, index, revealed, onSelect }) => (
+  <motion.button
+    type="button"
+    onClick={onSelect}
+    initial={false}
+    animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 18 }}
+    transition={{
+      duration: 0.55,
+      ease: EASE,
+      delay: revealed ? Math.min(index * 0.04, 0.4) : 0,
+    }}
+    className="flex w-full items-center gap-4 rounded-2xl border border-[#6B6866] bg-[#C7C1BE] p-3 text-left text-[#292725] shadow-[0_14px_34px_rgba(0,0,0,0.4)] active:scale-[0.99]"
+  >
+    <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-[#090909]">
+      <img
+        src={item.image}
+        alt=""
+        loading="lazy"
+        className="h-full w-full object-cover"
+      />
+    </div>
+    <div className="min-w-0 flex-1">
+      <p className="font-mono text-[11px] text-[#5D5854]">
+        {String(index + 1).padStart(2, "0")}
+      </p>
+      <h3 className="truncate font-sans text-[15px] font-bold">{item.name}</h3>
+      <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#5D5854]">
+        {getTeaser(item.description)}
+      </p>
+    </div>
+    <svg
+      className="h-4 w-4 shrink-0 text-[#5D5854]"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M9 5l7 7-7 7"
+      />
+    </svg>
+  </motion.button>
+);
 
-export const ShowcaseModal: React.FC<{
+/* ------------------------------------------------------------------ *
+ * The lifted / expanded card. Appears in place over the hand while a
+ * translucent curtain dims the cards still on the table.
+ * ------------------------------------------------------------------ */
+export const ProjectDetail: React.FC<{
   item: TShowcaseItem | null;
   onClose: () => void;
 }> = ({ item, onClose }) => {
@@ -183,16 +215,13 @@ export const ShowcaseModal: React.FC<{
     if (!item) return;
 
     previousFocusRef.current = document.activeElement as HTMLElement | null;
-    document.body.style.overflow = "hidden";
 
     const focusTimer = window.setTimeout(() => {
       closeButtonRef.current?.focus();
-    }, 50);
+    }, 60);
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      }
+      if (e.key === "Escape") onClose();
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -200,39 +229,38 @@ export const ShowcaseModal: React.FC<{
     return () => {
       window.clearTimeout(focusTimer);
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
       previousFocusRef.current?.focus();
     };
   }, [item, onClose]);
 
-  return createPortal(
+  return (
     <AnimatePresence>
       {item && (
-        <div
-          className="fixed inset-0 z-[999] flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="showcase-modal-title"
-        >
-          {/* Backdrop */}
+        <div className="absolute inset-0 z-30 flex items-center justify-center">
+          {/* translucent curtain */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#090909]/85 backdrop-blur-sm"
+            aria-hidden="true"
+            className="absolute inset-0 bg-[#090909]/80 backdrop-blur-md"
           />
 
-          {/* Dialog panel */}
+          {/* the lifted card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 24 }}
+            initial={{ opacity: 0, scale: 0.82, y: 60 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 24 }}
-            transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="relative z-10 flex max-h-[85vh] min-h-0 w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#6B6866] bg-[#F1F1F1] text-[#292725] shadow-2xl"
+            exit={{ opacity: 0, scale: 0.88, y: 40 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="showcase-detail-title"
+            className="relative z-10 mx-4 flex max-h-[78vh] min-h-0 w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#6B6866] bg-[#F1F1F1] text-[#292725] shadow-[0_40px_90px_rgba(0,0,0,0.6)]"
           >
-            {/* Cover Image */}
-            <div className="relative flex max-h-[200px] w-full shrink-0 items-center justify-center overflow-hidden bg-[#090909] sm:max-h-[360px]">
+            {/* Cover image */}
+            <div className="relative flex max-h-[150px] w-full shrink-0 items-center justify-center overflow-hidden bg-[#090909] sm:max-h-[220px]">
               <img
                 src={item.image}
                 alt=""
@@ -242,7 +270,7 @@ export const ShowcaseModal: React.FC<{
               <img
                 src={item.image}
                 alt={item.name}
-                className="relative z-10 h-auto max-h-[200px] w-full object-contain sm:max-h-[360px]"
+                className="relative z-10 h-auto max-h-[150px] w-full object-contain sm:max-h-[220px]"
               />
               <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#F1F1F1] via-transparent to-transparent" />
 
@@ -269,7 +297,7 @@ export const ShowcaseModal: React.FC<{
               </button>
             </div>
 
-            {/* Scrollable Body */}
+            {/* Scrollable body */}
             <div
               className="custom-scrollbar flex-1 overflow-y-auto p-6"
               data-lenis-prevent
@@ -288,7 +316,7 @@ export const ShowcaseModal: React.FC<{
                   </div>
                 )}
                 <h2
-                  id="showcase-modal-title"
+                  id="showcase-detail-title"
                   className="font-display text-2xl font-bold text-[#292725]"
                 >
                   {item.name}
@@ -355,7 +383,6 @@ export const ShowcaseModal: React.FC<{
           </motion.div>
         </div>
       )}
-    </AnimatePresence>,
-    document.body
+    </AnimatePresence>
   );
 };

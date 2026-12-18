@@ -4,78 +4,78 @@ import { github } from "../../assets";
 import { Header } from "../atoms/Header";
 import { config } from "../../constants/config";
 import { styles } from "../../constants/styles";
-import { DESKTOP_MOTION_QUERY, gsap } from "../../utils/gsap";
 import {
-  ShowcaseCard,
-  ShowcaseModal,
+  FanCard,
+  ListCard,
+  ProjectDetail,
   type TShowcaseItem,
 } from "../atoms/ProjectShowcase";
 
 const Experience = () => {
-  const [activeProject, setActiveProject] = useState<TShowcaseItem | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [revealed, setRevealed] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const counterRef = useRef<HTMLSpanElement>(null);
 
-  const allProjects = useMemo(() => [...experiences, ...projects], []);
+  const allProjects = useMemo(
+    () => [...experiences, ...projects] as TShowcaseItem[],
+    []
+  );
+  const total = allProjects.length;
+  const activeProject = activeIndex === null ? null : allProjects[activeIndex];
 
+  // Respect the user's motion preference
   useEffect(() => {
-    const mm = gsap.matchMedia();
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
-    mm.add(DESKTOP_MOTION_QUERY, () => {
-      const section = sectionRef.current;
-      const viewport = viewportRef.current;
-      const track = trackRef.current;
-      if (!section || !viewport || !track) return;
+  // Lazy-load VFX: fade the hand in the first time the section is seen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setRevealed(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-      const getScrollDistance = () =>
-        Math.max(0, track.scrollWidth - viewport.clientWidth);
+  // Escape closes the lifted card; lock page scroll while it is open
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveIndex(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [activeIndex]);
 
-      gsap.to(track, {
-        x: () => -getScrollDistance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${getScrollDistance()}`,
-          pin: true,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (progressBarRef.current) {
-              progressBarRef.current.style.transform = `scaleX(${self.progress})`;
-            }
-            if (counterRef.current) {
-              const currentIndex = Math.min(
-                allProjects.length,
-                Math.max(
-                  1,
-                  Math.round(self.progress * (allProjects.length - 1)) + 1
-                )
-              );
-              counterRef.current.textContent = String(currentIndex).padStart(
-                2,
-                "0"
-              );
-            }
-          },
-        },
-      });
-    });
-
-    return () => mm.revert();
-  }, [allProjects.length]);
-
-  const totalCount = String(allProjects.length).padStart(2, "0");
+  const currentIndex = hoveredIndex ?? activeIndex ?? 0;
+  const counter = String(currentIndex + 1).padStart(2, "0");
+  const totalCount = String(total).padStart(2, "0");
 
   return (
     <section
       ref={sectionRef}
       id="projects"
-      className="relative z-0 flex w-full flex-col justify-center py-12 md:h-screen md:py-10"
+      className="relative z-0 flex w-full flex-col justify-center overflow-hidden py-16 md:py-24"
     >
       <div className={`mx-auto w-full max-w-7xl ${styles.paddingX}`}>
         <Header useMotion={false} {...config.sections.experience} />
@@ -97,57 +97,63 @@ const Experience = () => {
             GitHub Profile →
           </a>
 
-          {/* Desktop horizontal scroll progress indicator */}
-          <div className="hidden items-center gap-4 md:flex">
+          <div className="flex items-center gap-4">
             <span className="font-mono text-xs tracking-wider text-[#A3A3A3]">
-              <span ref={counterRef} className="font-semibold text-[#F1F1F1]">
-                01
-              </span>{" "}
-              / {totalCount}
+              <span className="font-semibold text-[#F1F1F1]">{counter}</span> /{" "}
+              {totalCount}
             </span>
-            <div className="h-[3px] w-36 overflow-hidden rounded-full bg-[#6B6866]">
-              <div
-                ref={progressBarRef}
-                className="h-full w-full origin-left bg-gradient-to-r from-[#C7C1BE] to-[#F1F1F1]"
-                style={{ transform: "scaleX(0)" }}
-              />
-            </div>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A3A3]">
-              Scroll →
+            <span className="hidden font-mono text-[11px] uppercase tracking-widest text-[#A3A3A3] md:inline">
+              Hover → Click a card
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A3A3] md:hidden">
+              Tap a card
             </span>
           </div>
-
-          {/* Mobile swipe hint */}
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A3A3] md:hidden">
-            Swipe →
-          </span>
         </div>
       </div>
 
-      {/* Horizontal track: pinned & scrubbed on desktop, native touch-swipe on mobile */}
+      {/* The hand — cards fanned on the table, one lifts forward on demand */}
       <div
-        ref={viewportRef}
-        className="mt-6 w-full overflow-x-auto snap-x snap-mandatory md:overflow-hidden"
+        className={`relative mt-6 w-full transition-opacity duration-700 ease-out md:mt-8 ${
+          revealed ? "opacity-100" : "opacity-0"
+        }`}
       >
-        <div
-          ref={trackRef}
-          className="flex w-max gap-6 px-6 pb-4 sm:px-16 lg:gap-8"
-        >
-          {allProjects.map((project) => (
-            <div
+        {/* Desktop: fanned hand */}
+        <div className="relative hidden h-[440px] w-full md:block">
+          {allProjects.map((project, index) => (
+            <FanCard
               key={project.name}
-              className="w-[82vw] max-w-[360px] shrink-0 snap-center sm:w-[370px] lg:w-[410px]"
-            >
-              <ShowcaseCard item={project} onOpenModal={setActiveProject} />
-            </div>
+              item={project}
+              index={index}
+              total={total}
+              hovered={hoveredIndex === index}
+              dimmed={activeIndex !== null}
+              reduceMotion={reduceMotion}
+              onHover={(hovered) => setHoveredIndex(hovered ? index : null)}
+              onSelect={() => setActiveIndex(index)}
+            />
           ))}
         </div>
-      </div>
 
-      <ShowcaseModal
-        item={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
+        {/* Mobile: stacked list */}
+        <div className="flex flex-col gap-3 px-6 md:hidden">
+          {allProjects.map((project, index) => (
+            <ListCard
+              key={project.name}
+              item={project}
+              index={index}
+              revealed={revealed}
+              onSelect={() => setActiveIndex(index)}
+            />
+          ))}
+        </div>
+
+        {/* Curtain + lifted card */}
+        <ProjectDetail
+          item={activeProject}
+          onClose={() => setActiveIndex(null)}
+        />
+      </div>
     </section>
   );
 };
