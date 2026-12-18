@@ -10,6 +10,26 @@ const Computers: React.FC<{ isMobile: boolean; isTablet: boolean; autoRotate: bo
   const computer = useGLTF("./desktop_pc/scene.gltf");
   const groupRef = useRef<THREE.Group>(null);
 
+  useEffect(() => {
+    computer.scene.traverse((child) => {
+      if ((child as THREE.Mesh).isMesh) {
+        const mesh = child as THREE.Mesh;
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        materials.forEach((mat) => {
+          if (
+            mat instanceof THREE.MeshStandardMaterial &&
+            !mat.map &&
+            mat.color.r < 0.05 &&
+            mat.color.g < 0.05 &&
+            mat.color.b < 0.05
+          ) {
+            mat.color.set("#bfbfbf");
+          }
+        });
+      }
+    });
+  }, [computer]);
+
   // Determine scale and position dynamically based on viewport breakpoints
   const scale = isMobile ? 0.6 : isTablet ? 0.62 : 0.75;
   const position: [number, number, number] = isMobile
