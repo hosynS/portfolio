@@ -101,7 +101,14 @@ const Tech = () => {
           className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
         >
           <defs>
-            <filter id="spider-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <filter
+              id="spider-glow"
+              filterUnits="userSpaceOnUse"
+              x={0}
+              y={0}
+              width={VIEWBOX_W}
+              height={VIEWBOX_H}
+            >
               <feGaussianBlur stdDeviation="3" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
