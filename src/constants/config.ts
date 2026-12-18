@@ -69,7 +69,7 @@ export const config: TConfig = {
     about: {
       p: "Introduction",
       h2: "About Me.",
-      content: `Data and ML engineer who builds and ships. I design data pipelines and ML systems end to end, backed by a master's in data engineering and ML, years of backend engineering, and DevOps training from Gritlab!`,
+      content: `Data and ML engineer who builds and ships. I design data pipelines and ML systems end to end, backed by a master degree in data engineering and ML, years of backend engineering, and DevOps training from Gritlab!`,
     },
 
     experience: {
