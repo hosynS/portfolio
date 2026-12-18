@@ -11,7 +11,7 @@ const Computers: React.FC<{ isMobile: boolean; isTablet: boolean; autoRotate: bo
   const groupRef = useRef<THREE.Group>(null);
 
   useEffect(() => {
-    const targetColor = new THREE.Color("#bfbfbf");
+    const targetColor = new THREE.Color("#00B1B1");
 
     computer.scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
