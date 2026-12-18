@@ -319,7 +319,7 @@ const Experience = () => {
             ref={trackRef}
             onPointerDown={onTrackPointerDown}
             style={{ position: "relative", touchAction: "pan-x" }}
-            className="flex h-[520px] cursor-grab select-none items-start gap-6 overflow-x-auto overflow-y-hidden pl-6 pr-10 pt-9 active:cursor-grabbing sm:pl-16 lg:h-[590px] lg:pl-[max(4rem,calc(50%_-_36rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex h-[610px] cursor-grab select-none items-start gap-6 overflow-x-auto overflow-y-hidden pl-6 pr-10 pt-9 active:cursor-grabbing sm:pl-16 lg:h-[700px] lg:pl-[max(4rem,calc(50%_-_36rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {allProjects.map((project, index) => (
               <ArcCard

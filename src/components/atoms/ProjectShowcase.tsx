@@ -41,33 +41,36 @@ const CardFace: React.FC<{
   item: TShowcaseItem;
   index: number;
 }> = ({ item, index }) => (
-  <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[#6B6866] bg-[#111111] shadow-[0_20px_44px_rgba(0,0,0,0.55)]">
-    <img
-      src={item.image}
-      alt={item.name}
-      loading="lazy"
-      className="absolute inset-0 h-full w-full object-cover opacity-70 saturate-[0.85]"
-    />
-    <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/90 to-[#090909]/35" />
-    <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/50 to-transparent" />
+  <div className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#6B6866] bg-[#C7C1BE] p-3 text-[#111111] shadow-2xl lg:p-4">
+    {/* Screenshot */}
+    <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-[#111111]">
+      <img
+        src={item.image}
+        alt={item.name}
+        loading="lazy"
+        className="h-full w-full object-cover"
+      />
+      <span className="absolute left-3 top-3 rounded-full border border-[#F1F1F1]/25 bg-[#090909]/60 px-2.5 py-1 font-mono text-[12px] font-medium text-[#F1F1F1] backdrop-blur-sm">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+    </div>
 
-    <span className="absolute left-4 top-4 rounded-full border border-[#F1F1F1]/25 bg-[#090909]/60 px-2.5 py-1 font-mono text-[12px] font-medium text-[#F1F1F1] backdrop-blur-sm">
-      {String(index + 1).padStart(2, "0")}
-    </span>
-
-    <div className="absolute inset-x-0 bottom-0 p-5">
-      {item.icon && (
-        <div
-          className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#F1F1F1]/20 backdrop-blur-sm"
-          style={{ backgroundColor: item.iconBg || "#111111" }}
-        >
-          <img src={item.icon} alt="" className="h-[60%] w-[60%] object-contain" />
-        </div>
-      )}
-      <h3 className="font-sans text-[21px] font-bold leading-snug text-[#F1F1F1]">
-        {item.name}
-      </h3>
-      <p className="mt-1.5 line-clamp-3 text-[14px] leading-relaxed text-[#C7C1BE]">
+    {/* Copy */}
+    <div className="shrink-0 pt-3 lg:pt-4">
+      <div className="flex items-center gap-3">
+        {item.icon && (
+          <div
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#6B6866] shadow-sm"
+            style={{ backgroundColor: item.iconBg || "#111111" }}
+          >
+            <img src={item.icon} alt="" className="h-[60%] w-[60%] object-contain" />
+          </div>
+        )}
+        <h3 className="font-sans text-[22px] font-bold leading-tight text-[#111111] lg:text-[24px]">
+          {item.name}
+        </h3>
+      </div>
+      <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-[#5D5854] lg:text-[15px]">
         {getTeaser(item.description)}
       </p>
     </div>
@@ -96,7 +99,7 @@ export const ArcCard: React.FC<{
   return (
     <div
       ref={slotRef}
-      className="h-[420px] w-[290px] shrink-0 lg:h-[480px] lg:w-[340px]"
+      className="h-[490px] w-[340px] shrink-0 lg:h-[580px] lg:w-[410px]"
       style={{ willChange: "transform" }}
     >
       <motion.button
@@ -109,8 +112,8 @@ export const ArcCard: React.FC<{
         aria-label={`View details for ${item.name}`}
         className="block h-full w-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F1F1F1]"
         animate={{
-          y: hovered ? -30 : 0,
-          scale: hovered ? 1.04 : 1,
+          y: hovered ? -26 : 0,
+          scale: hovered ? 1.02 : 1,
           opacity: dimmed && !hovered ? 0.25 : 1,
         }}
         transition={spring}
