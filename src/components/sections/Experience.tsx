@@ -13,8 +13,8 @@ import {
 
 /* Crescent geometry — how far the cards at the edges of the viewport
  * drop, tilt and shrink relative to the one in the middle. */
-const ARC_DIP = 62;
-const ARC_TILT = 7;
+const ARC_DIP = 56;
+const ARC_TILT = 5;
 const ARC_SHRINK = 0.05;
 const CARD_GAP = 24;
 
@@ -319,7 +319,7 @@ const Experience = () => {
             ref={trackRef}
             onPointerDown={onTrackPointerDown}
             style={{ position: "relative", touchAction: "pan-x" }}
-            className="flex h-[452px] cursor-grab select-none items-start gap-6 overflow-x-auto overflow-y-hidden pl-6 pr-10 pt-9 active:cursor-grabbing sm:pl-16 lg:pl-[max(4rem,calc(50%_-_36rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex h-[520px] cursor-grab select-none items-start gap-6 overflow-x-auto overflow-y-hidden pl-6 pr-10 pt-9 active:cursor-grabbing sm:pl-16 lg:h-[590px] lg:pl-[max(4rem,calc(50%_-_36rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {allProjects.map((project, index) => (
               <ArcCard

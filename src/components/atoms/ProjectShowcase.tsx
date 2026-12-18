@@ -40,39 +40,34 @@ const getTeaser = (desc: string) => {
 const CardFace: React.FC<{
   item: TShowcaseItem;
   index: number;
-  lifted: boolean;
-}> = ({ item, index, lifted }) => (
+}> = ({ item, index }) => (
   <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[#6B6866] bg-[#111111] shadow-[0_20px_44px_rgba(0,0,0,0.55)]">
     <img
       src={item.image}
       alt={item.name}
       loading="lazy"
-      className="absolute inset-0 h-full w-full object-cover opacity-75 saturate-[0.85]"
+      className="absolute inset-0 h-full w-full object-cover opacity-70 saturate-[0.85]"
     />
-    <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/85 to-[#090909]/30" />
-    <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/45 to-transparent" />
+    <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/90 to-[#090909]/35" />
+    <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/50 to-transparent" />
 
-    <span className="absolute left-3 top-3 rounded-full border border-[#F1F1F1]/25 bg-[#090909]/60 px-2 py-0.5 font-mono text-[11px] font-medium text-[#F1F1F1] backdrop-blur-sm">
+    <span className="absolute left-4 top-4 rounded-full border border-[#F1F1F1]/25 bg-[#090909]/60 px-2.5 py-1 font-mono text-[12px] font-medium text-[#F1F1F1] backdrop-blur-sm">
       {String(index + 1).padStart(2, "0")}
     </span>
 
-    <div className="absolute inset-x-0 bottom-0 p-4">
+    <div className="absolute inset-x-0 bottom-0 p-5">
       {item.icon && (
         <div
-          className="mb-2 flex h-8 w-8 items-center justify-center rounded-full border border-[#F1F1F1]/20 backdrop-blur-sm"
+          className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#F1F1F1]/20 backdrop-blur-sm"
           style={{ backgroundColor: item.iconBg || "#111111" }}
         >
           <img src={item.icon} alt="" className="h-[60%] w-[60%] object-contain" />
         </div>
       )}
-      <h3 className="font-sans text-[15px] font-bold leading-snug text-[#F1F1F1]">
+      <h3 className="font-sans text-[21px] font-bold leading-snug text-[#F1F1F1]">
         {item.name}
       </h3>
-      <p
-        className={`mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#C7C1BE] transition-opacity duration-300 ${
-          lifted ? "opacity-100" : "opacity-0"
-        }`}
-      >
+      <p className="mt-1.5 line-clamp-3 text-[14px] leading-relaxed text-[#C7C1BE]">
         {getTeaser(item.description)}
       </p>
     </div>
@@ -101,7 +96,7 @@ export const ArcCard: React.FC<{
   return (
     <div
       ref={slotRef}
-      className="h-[320px] w-[228px] shrink-0 lg:h-[348px] lg:w-[248px]"
+      className="h-[420px] w-[290px] shrink-0 lg:h-[480px] lg:w-[340px]"
       style={{ willChange: "transform" }}
     >
       <motion.button
@@ -114,13 +109,13 @@ export const ArcCard: React.FC<{
         aria-label={`View details for ${item.name}`}
         className="block h-full w-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F1F1F1]"
         animate={{
-          y: hovered ? -26 : 0,
-          scale: hovered ? 1.05 : 1,
+          y: hovered ? -30 : 0,
+          scale: hovered ? 1.04 : 1,
           opacity: dimmed && !hovered ? 0.25 : 1,
         }}
         transition={spring}
       >
-        <CardFace item={item} index={index} lifted={hovered} />
+        <CardFace item={item} index={index} />
       </motion.button>
     </div>
   );
