@@ -11,20 +11,51 @@ const Computers: React.FC<{ isMobile: boolean; isTablet: boolean; autoRotate: bo
   const groupRef = useRef<THREE.Group>(null);
 
   useEffect(() => {
+    const targetColor = new THREE.Color("#bfbfbf");
+
     computer.scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
         const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         materials.forEach((mat) => {
-          if (
-            mat instanceof THREE.MeshStandardMaterial &&
-            !mat.map &&
-            mat.color.r < 0.05 &&
-            mat.color.g < 0.05 &&
-            mat.color.b < 0.05
-          ) {
-            mat.color.set("#bfbfbf");
+          if (!(mat instanceof THREE.MeshStandardMaterial) || mat.userData.blackRecolored) {
+            return;
           }
+
+          const hasEmissive =
+            Boolean(mat.emissiveMap) ||
+            mat.emissive.r > 0 ||
+            mat.emissive.g > 0 ||
+            mat.emissive.b > 0;
+          if (hasEmissive) {
+            return;
+          }
+
+          mat.userData.blackRecolored = true;
+
+          if (!mat.map) {
+            if (mat.color.r < 0.05 && mat.color.g < 0.05 && mat.color.b < 0.05) {
+              mat.color.copy(targetColor);
+            }
+            return;
+          }
+
+          mat.customProgramCacheKey = () => "recolor-black-bfbfbf";
+          mat.onBeforeCompile = (shader) => {
+            shader.uniforms.uBlackReplacement = { value: targetColor };
+            shader.fragmentShader =
+              "uniform vec3 uBlackReplacement;\n" +
+              shader.fragmentShader.replace(
+                "#include <map_fragment>",
+                `#include <map_fragment>
+                float maxChannel = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b));
+                float minChannel = min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b));
+                if (maxChannel < 0.095 && (maxChannel - minChannel) < 0.025) {
+                  diffuseColor.rgb = uBlackReplacement;
+                }`
+              );
+          };
+          mat.needsUpdate = true;
         });
       }
     });
