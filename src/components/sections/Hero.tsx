@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../../constants/styles";
-import { ComputersCanvas } from "../canvas";
+import { ComputersCanvas, HeroWave } from "../canvas";
 import { config } from "../../constants/config";
 import { DESKTOP_MOTION_QUERY, gsap } from "../../utils/gsap";
 
@@ -98,7 +98,24 @@ const Hero = () => {
     typedHeading.length === headingPrefix.length + headingName.length;
 
   return (
-    <section ref={sectionRef} className="relative mx-auto h-screen w-full overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative mx-auto h-screen w-full overflow-hidden bg-[#0c0c0c]"
+    >
+      {/* z-0 · generative dot-matrix noise-wave background */}
+      <div className="absolute inset-0 z-0">
+        <HeroWave />
+        {/* z-1 · vignette blending the grid into the page */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, #0c0c0c 0%, rgba(12,12,12,0) 22%, rgba(12,12,12,0) 78%, #0c0c0c 100%)",
+          }}
+        />
+      </div>
+
       <div
         ref={textLayerRef}
         className={`pointer-events-none absolute inset-0 top-[120px] z-10 mx-auto max-w-7xl ${styles.paddingX} flex flex-row items-start gap-5`}
@@ -136,14 +153,15 @@ const Hero = () => {
         </div>
       </div>
 
-      <div ref={canvasLayerRef} className="h-full w-full">
+      {/* z-[1] · 3D computer sitting above the wave background */}
+      <div ref={canvasLayerRef} className="absolute inset-0 z-[1] h-full w-full">
         <ComputersCanvas />
       </div>
 
       {/* Blend the canvas into the charcoal hero background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1A1A1A] via-[#1A1A1A]/60 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-32 bg-gradient-to-t from-[#1A1A1A] via-[#1A1A1A]/60 to-transparent"
       />
 
       <div
