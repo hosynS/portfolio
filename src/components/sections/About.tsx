@@ -13,21 +13,9 @@ import type { TService } from "../../types";
 interface IServiceItem {
   index: number;
   title: TService["title"];
-  icon: TService["icon"];
 }
 
-const serviceDescriptions: Record<TService["icon"], string> = {
-  "data-engineering":
-    "Batch & streaming pipelines, feature marts, and warehouse modeling.",
-  "machine-learning":
-    "Production RAG systems, LLM workflows, and tabular ensembles.",
-  backend:
-    "Low-latency FastAPI & Go services backed by resilient data stores.",
-  devops:
-    "Reproducible Terraform infra, Docker, Kubernetes, and CI/CD.",
-};
-
-const ServiceItem: React.FC<IServiceItem> = ({ index, title, icon }) => (
+const ServiceItem: React.FC<IServiceItem> = ({ index, title }) => (
   <motion.div
     variants={fadeIn("up", "spring", index * 0.08, 0.5)}
     className="group flex flex-col border-t border-[#242C3A] pt-5 text-left transition-colors duration-300 hover:border-[#00B1B1]/60"
@@ -36,9 +24,6 @@ const ServiceItem: React.FC<IServiceItem> = ({ index, title, icon }) => (
     <h3 className="font-sans text-[17px] font-semibold leading-snug tracking-tight text-[#E6EAF2] transition-colors duration-200 group-hover:text-white">
       {title}
     </h3>
-    <p className="mt-2 text-[14px] leading-relaxed text-[#8A94A6]">
-      {serviceDescriptions[icon]}
-    </p>
   </motion.div>
 );
 
@@ -109,9 +94,9 @@ const About = () => {
           </motion.p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-3">
           {services.map((service, index) => (
-            <ServiceItem key={service.title} index={index} {...service} />
+            <ServiceItem key={service.title} index={index} title={service.title} />
           ))}
         </div>
       </div>

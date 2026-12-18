@@ -70,9 +70,8 @@ export const navLinks: TNavLink[] = [
 
 const services: TService[] = [
   { title: "Data Engineering", icon: "data-engineering" },
-  { title: "Machine Learning Engineering", icon: "machine-learning" },
-  { title: "Backend Engineering", icon: "backend" },
-  { title: "DevOps Engineering", icon: "devops" },
+  { title: "MLOps Engineering", icon: "machine-learning" },
+  { title: "FullStack Engineering", icon: "backend" },
 ];
 
 const technologies: TTechnology[] = [
