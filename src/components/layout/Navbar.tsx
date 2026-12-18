@@ -86,11 +86,11 @@ const Navbar = () => {
                   className={`cursor-pointer text-[16px] font-medium transition-colors ${
                     scrolled
                       ? isActive
-                        ? "font-semibold text-[#DFC5FE]"
-                        : "text-[#8A94A6] hover:text-[#DFC5FE]"
+                        ? "font-semibold text-[#00B1B1]"
+                        : "text-[#8A94A6] hover:text-[#00B1B1]"
                       : isActive
-                        ? "font-semibold text-[#DFC5FE]"
-                        : "text-[#B4BCCB] hover:text-[#DFC5FE]"
+                        ? "font-semibold text-[#00B1B1]"
+                        : "text-[#B4BCCB] hover:text-[#00B1B1]"
                   }`}
                 >
                   <a href={`#${nav.id}`}>{nav.title}</a>
@@ -129,7 +129,7 @@ const Navbar = () => {
                   key={nav.id}
                   className={`cursor-pointer text-[16px] font-medium ${
                     active === nav.id
-                      ? "font-semibold text-[#DFC5FE]"
+                      ? "font-semibold text-[#00B1B1]"
                       : "text-[#8A94A6]"
                   }`}
                   onClick={() => {

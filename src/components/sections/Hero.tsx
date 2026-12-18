@@ -147,7 +147,7 @@ const Hero = () => {
           >
             {typedPrefix}
             <span
-              className="bg-gradient-to-r from-[#E6EAF2] via-[#B08DE8] to-[#E6EAF2] bg-clip-text text-transparent"
+              className="bg-gradient-to-r from-[#E6EAF2] via-[#00B1B1] to-[#E6EAF2] bg-clip-text text-transparent"
             >
               {typedName}
             </span>

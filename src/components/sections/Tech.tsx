@@ -91,7 +91,7 @@ const Tech = () => {
         {/* Subtle radial ambience */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,234,242,0.06)_0%,rgba(176,141,232,0.03)_45%,transparent_72%)] blur-xl"
+          className="pointer-events-none absolute h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,234,242,0.06)_0%,rgba(0, 177, 177,0.03)_45%,transparent_72%)] blur-xl"
         />
 
         {/* Spider web rings & radial spoke lines */}
@@ -135,7 +135,7 @@ const Tech = () => {
                   y1={CY}
                   x2={node.x}
                   y2={node.y}
-                  stroke={isActive ? "#DFC5FE" : "#8A94A6"}
+                  stroke={isActive ? "#00B1B1" : "#8A94A6"}
                   strokeWidth={isActive ? 2 : 1.25}
                   filter={isActive ? "url(#spider-glow)" : undefined}
                   initial={{ pathLength: 0, opacity: 0 }}
@@ -158,7 +158,7 @@ const Tech = () => {
                   cx={CX + (node.x - CX) * 0.72}
                   cy={CY + (node.y - CY) * 0.72}
                   r={isActive ? 3 : 2}
-                  fill={isActive ? "#DFC5FE" : "#8A94A6"}
+                  fill={isActive ? "#00B1B1" : "#8A94A6"}
                   opacity={isActive ? 0.95 : hasSelection ? 0.25 : 0.45}
                 />
               </g>
@@ -245,7 +245,7 @@ const Tech = () => {
                   aria-label={node.tech.name}
                   className={`group relative flex h-14 w-14 items-center justify-center rounded-full border transition-all duration-200 lg:h-16 lg:w-16 ${
                     isActive
-                      ? "border-[#DFC5FE] bg-[#141922] shadow-[0_0_24px_rgba(223,197,254,0.32)]"
+                      ? "border-[#00B1B1] bg-[#141922] shadow-[0_0_24px_rgba(0, 177, 177,0.32)]"
                       : "border-[#8A94A6]/60 bg-[#161C26] shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:border-[#E6EAF2]"
                   }`}
                 >
@@ -258,7 +258,7 @@ const Tech = () => {
                   <span
                     className={`pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition-all duration-200 ${
                       isActive
-                        ? "border-[#DFC5FE] bg-[#DFC5FE] text-[#151A23] shadow-md"
+                        ? "border-[#00B1B1] bg-[#00B1B1] text-[#151A23] shadow-md"
                         : "border-[#8A94A6]/80 bg-[#151A23] text-[#E6EAF2] group-hover:border-[#E6EAF2]"
                     }`}
                   >

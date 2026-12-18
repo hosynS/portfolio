@@ -262,7 +262,7 @@ const Experience = () => {
           href="https://github.com/hosynS"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#8A94A6] bg-[#1A212C] px-4 py-2 text-[14px] text-[#B4BCCB] transition-colors hover:border-[#DFC5FE] hover:text-[#DFC5FE]"
+          className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#8A94A6] bg-[#1A212C] px-4 py-2 text-[14px] text-[#B4BCCB] transition-colors hover:border-[#00B1B1] hover:text-[#00B1B1]"
         >
           <img src={github} alt="GitHub" className="h-4 w-4 object-contain" />
           GitHub Profile →
@@ -305,7 +305,7 @@ const Experience = () => {
             onClick={() => scrollByCards(-1)}
             disabled={!canScrollLeft}
             aria-label="Scroll projects left"
-            className="absolute left-3 top-[46%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#242C3A] bg-[#151A23]/85 text-[#E6EAF2] backdrop-blur-sm transition-all hover:border-[#DFC5FE] hover:bg-[#151A23] disabled:pointer-events-none disabled:opacity-25 lg:left-6"
+            className="absolute left-3 top-[46%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#242C3A] bg-[#151A23]/85 text-[#E6EAF2] backdrop-blur-sm transition-all hover:border-[#00B1B1] hover:bg-[#151A23] disabled:pointer-events-none disabled:opacity-25 lg:left-6"
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -316,7 +316,7 @@ const Experience = () => {
             onClick={() => scrollByCards(1)}
             disabled={!canScrollRight}
             aria-label="Scroll projects right"
-            className="absolute right-3 top-[46%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#242C3A] bg-[#151A23]/85 text-[#E6EAF2] backdrop-blur-sm transition-all hover:border-[#DFC5FE] hover:bg-[#151A23] disabled:pointer-events-none disabled:opacity-25 lg:right-6"
+            className="absolute right-3 top-[46%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#242C3A] bg-[#151A23]/85 text-[#E6EAF2] backdrop-blur-sm transition-all hover:border-[#00B1B1] hover:bg-[#151A23] disabled:pointer-events-none disabled:opacity-25 lg:right-6"
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -328,7 +328,7 @@ const Experience = () => {
             <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-[#242C3A]">
               <div
                 ref={progressRef}
-                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#DFC5FE] to-[#B08DE8]"
+                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#00B1B1] to-[#00B1B1]"
                 style={{ transform: "scaleX(0)" }}
               />
             </div>

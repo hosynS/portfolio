@@ -102,13 +102,13 @@ const ServiceItem: React.FC<IServiceCard> = ({ index, title, icon }) => {
   return (
     <motion.div
       variants={fadeIn("up", "spring", index * 0.1, 0.55)}
-      className="group relative flex w-full flex-col justify-between rounded-2xl border border-[#8A94A6]/20 bg-[#1A212C]/55 p-6 text-left backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#DFC5FE]/45 hover:bg-[#1A212C]/90 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+      className="group relative flex w-full flex-col justify-between rounded-2xl border border-[#8A94A6]/20 bg-[#1A212C]/55 p-6 text-left backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00B1B1]/45 hover:bg-[#1A212C]/90 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
     >
       <div className="flex items-start justify-between">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#8A94A6]/25 bg-[#141922] p-2.5 text-[#E6EAF2] transition-colors duration-300 group-hover:border-[#DFC5FE]/45 group-hover:text-[#DFC5FE]">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#8A94A6]/25 bg-[#141922] p-2.5 text-[#E6EAF2] transition-colors duration-300 group-hover:border-[#00B1B1]/45 group-hover:text-[#00B1B1]">
           {meta.icon}
         </span>
-        <span className="font-mono text-[11px] font-medium tracking-widest text-[#8A94A6]/60 transition-colors duration-300 group-hover:text-[#DFC5FE]/80">
+        <span className="font-mono text-[11px] font-medium tracking-widest text-[#8A94A6]/60 transition-colors duration-300 group-hover:text-[#00B1B1]/80">
           0{index + 1}
         </span>
       </div>
