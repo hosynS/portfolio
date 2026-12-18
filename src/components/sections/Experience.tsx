@@ -21,7 +21,6 @@ const CARD_GAP = 24;
 const Experience = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [centeredIndex, setCenteredIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -34,14 +33,12 @@ const Experience = () => {
   const layoutCenters = useRef<number[]>([]);
   const rafRef = useRef(0);
   const suppressClickRef = useRef(false);
-  const centeredRef = useRef(0);
   const edgeRef = useRef({ left: false, right: false });
 
   const allProjects = useMemo(
     () => [...experiences, ...projects] as TShowcaseItem[],
     []
   );
-  const total = allProjects.length;
   const activeProject = activeIndex === null ? null : allProjects[activeIndex];
 
   // Respect the user's motion preference
@@ -137,22 +134,6 @@ const Experience = () => {
     if (right !== edgeRef.current.right) {
       edgeRef.current.right = right;
       setCanScrollRight(right);
-    }
-
-    let nearest = 0;
-    let best = Infinity;
-    for (let i = 0; i < layoutCenters.current.length; i++) {
-      const layoutCenter = layoutCenters.current[i];
-      if (layoutCenter == null) continue;
-      const distance = Math.abs(rect.left + layoutCenter - scrollLeft - middle);
-      if (distance < best) {
-        best = distance;
-        nearest = i;
-      }
-    }
-    if (nearest !== centeredRef.current) {
-      centeredRef.current = nearest;
-      setCenteredIndex(nearest);
     }
   }, [reduceMotion]);
 
@@ -262,10 +243,6 @@ const Experience = () => {
     setActiveIndex(index);
   };
 
-  const currentIndex = hoveredIndex ?? centeredIndex;
-  const counter = String(currentIndex + 1).padStart(2, "0");
-  const totalCount = String(total).padStart(2, "0");
-
   return (
     <section
       ref={sectionRef}
@@ -281,30 +258,15 @@ const Experience = () => {
           </p>
         )}
 
-        <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <a
-            href="https://github.com/hosynS"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-[#A3A3A3] bg-[#141414] px-4 py-2 text-[14px] text-[#C7C1BE] transition-colors hover:border-[#F1F1F1] hover:text-[#F1F1F1]"
-          >
-            <img src={github} alt="GitHub" className="h-4 w-4 object-contain" />
-            GitHub Profile →
-          </a>
-
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-xs tracking-wider text-[#A3A3A3]">
-              <span className="font-semibold text-[#F1F1F1]">{counter}</span> /{" "}
-              {totalCount}
-            </span>
-            <span className="hidden font-mono text-[11px] uppercase tracking-widest text-[#A3A3A3] md:inline">
-              Drag / scroll · Click a card
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A3A3] md:hidden">
-              Tap a card
-            </span>
-          </div>
-        </div>
+        <a
+          href="https://github.com/hosynS"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#A3A3A3] bg-[#141414] px-4 py-2 text-[14px] text-[#C7C1BE] transition-colors hover:border-[#F1F1F1] hover:text-[#F1F1F1]"
+        >
+          <img src={github} alt="GitHub" className="h-4 w-4 object-contain" />
+          GitHub Profile →
+        </a>
       </div>
 
       {/* The hand — cards spread along a shallow crescent, scroll to explore */}
@@ -325,7 +287,6 @@ const Experience = () => {
               <ArcCard
                 key={project.name}
                 item={project}
-                index={index}
                 hovered={hoveredIndex === index}
                 dimmed={activeIndex !== null}
                 reduceMotion={reduceMotion}
@@ -363,17 +324,14 @@ const Experience = () => {
           </button>
 
           {/* Scroll progress */}
-          <div className={`mx-auto mt-7 flex w-full max-w-7xl items-center gap-4 ${styles.paddingX}`}>
-            <div className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-[#F1F1F1]/15">
+          <div className={`mx-auto mt-7 w-full max-w-7xl ${styles.paddingX}`}>
+            <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-[#F1F1F1]/15">
               <div
                 ref={progressRef}
                 className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#C7C1BE] to-[#F1F1F1]"
                 style={{ transform: "scaleX(0)" }}
               />
             </div>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A3A3]">
-              Scroll →
-            </span>
           </div>
         </div>
 

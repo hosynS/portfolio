@@ -39,20 +39,23 @@ const getTeaser = (desc: string) => {
  * ------------------------------------------------------------------ */
 const CardFace: React.FC<{
   item: TShowcaseItem;
-  index: number;
-}> = ({ item, index }) => (
+}> = ({ item }) => (
   <div className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#6B6866] bg-[#C7C1BE] p-3 text-[#111111] shadow-2xl lg:p-4">
-    {/* Screenshot */}
+    {/* Screenshot — shown whole, never cropped */}
     <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-[#111111]">
+      <img
+        src={item.image}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-105 select-none object-cover opacity-25 blur-md"
+      />
       <img
         src={item.image}
         alt={item.name}
         loading="lazy"
-        className="h-full w-full object-cover"
+        className="relative z-10 h-full w-full object-contain"
       />
-      <span className="absolute left-3 top-3 rounded-full border border-[#F1F1F1]/25 bg-[#090909]/60 px-2.5 py-1 font-mono text-[12px] font-medium text-[#F1F1F1] backdrop-blur-sm">
-        {String(index + 1).padStart(2, "0")}
-      </span>
     </div>
 
     {/* Copy */}
@@ -84,14 +87,13 @@ const CardFace: React.FC<{
  * ------------------------------------------------------------------ */
 export const ArcCard: React.FC<{
   item: TShowcaseItem;
-  index: number;
   hovered: boolean;
   dimmed: boolean;
   reduceMotion: boolean;
   onHover: (hovered: boolean) => void;
   onSelect: () => void;
   slotRef: (node: HTMLDivElement | null) => void;
-}> = ({ item, index, hovered, dimmed, reduceMotion, onHover, onSelect, slotRef }) => {
+}> = ({ item, hovered, dimmed, reduceMotion, onHover, onSelect, slotRef }) => {
   const spring = reduceMotion
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 240, damping: 26 };
@@ -118,7 +120,7 @@ export const ArcCard: React.FC<{
         }}
         transition={spring}
       >
-        <CardFace item={item} index={index} />
+        <CardFace item={item} />
       </motion.button>
     </div>
   );
@@ -154,9 +156,6 @@ export const ListCard: React.FC<{
       />
     </div>
     <div className="min-w-0 flex-1">
-      <p className="font-mono text-[11px] text-[#5D5854]">
-        {String(index + 1).padStart(2, "0")}
-      </p>
       <h3 className="truncate font-sans text-[15px] font-bold">{item.name}</h3>
       <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#5D5854]">
         {getTeaser(item.description)}
