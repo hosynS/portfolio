@@ -112,7 +112,7 @@ export const ArcCard: React.FC<{
         onBlur={() => onHover(false)}
         onClick={onSelect}
         aria-label={`View details for ${item.name}`}
-        className="block h-full w-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF]"
+        className="block h-full w-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#474787]"
         animate={{
           y: hovered ? -26 : 0,
           scale: hovered ? 1.02 : 1,
@@ -336,7 +336,7 @@ export const ProjectDetail: React.FC<{
                   href={item.videoDemoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-xl bg-[#2F6BFF] px-5 py-2.5 font-sans text-sm font-semibold text-[#E6EAF2] shadow-sm transition-colors hover:bg-[#2559DF]"
+                  className="flex items-center gap-2 rounded-xl bg-[#474787] px-5 py-2.5 font-sans text-sm font-semibold text-[#E6EAF2] shadow-sm transition-colors hover:bg-[#39396C]"
                 >
                   <svg className="h-4 w-4 fill-[#E6EAF2]" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z" />

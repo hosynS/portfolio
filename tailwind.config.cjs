@@ -23,9 +23,9 @@ module.exports = {
         surface: "#151A23",
         "surface-2": "#1A212C",
         line: "#242C3A",
-        accent: "#2F6BFF",
-        "accent-hover": "#2559DF",
-        "accent-soft": "#5B8CFF",
+        accent: "#474787",
+        "accent-hover": "#39396C",
+        "accent-soft": "#6E6EB0",
       },
       boxShadow: {
         card: "0px 25px 60px -15px rgba(0, 0, 0, 0.5)",

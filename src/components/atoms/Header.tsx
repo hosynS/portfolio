@@ -19,9 +19,9 @@ export const Header: React.FC<IHeader> = ({ useMotion, p, h2 }) => {
       <p className={`${styles.sectionSubText} text-[#8A94A6]`}>{p}</p>
       <h2 className={`${styles.sectionHeadText} tracking-tight`}>
         <span className="text-[#E6EAF2]">{baseText}</span>
-        {hasTrailingDot && <span className="text-[#5B8CFF]">.</span>}
+        {hasTrailingDot && <span className="text-[#6E6EB0]">.</span>}
       </h2>
-      <div className="h-[2px] w-14 rounded-full bg-gradient-to-r from-[#5B8CFF] to-transparent" />
+      <div className="h-[2px] w-14 rounded-full bg-gradient-to-r from-[#6E6EB0] to-transparent" />
     </div>
   );
 

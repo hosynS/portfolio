@@ -74,7 +74,7 @@ const OrbitRing: React.FC<OrbitRingProps> = ({
                   aria-label={tech.name}
                   className={`pointer-events-auto group relative flex h-16 w-16 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 lg:h-[72px] lg:w-[72px] ${
                     isActive
-                      ? "border-[#2F6BFF] bg-[#141922] shadow-[0_0_24px_rgba(47,107,255,0.28)]"
+                      ? "border-[#474787] bg-[#141922] shadow-[0_0_24px_rgba(71,71,135,0.28)]"
                       : "border-[#8A94A6]/60 bg-[#1A212C]/90 shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:border-[#E6EAF2]"
                   }`}
                 >
@@ -87,7 +87,7 @@ const OrbitRing: React.FC<OrbitRingProps> = ({
                   <span
                     className={`pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition-all duration-200 ${
                       isActive
-                        ? "border-[#2F6BFF] bg-[#2F6BFF] text-[#E6EAF2] opacity-100 shadow-md"
+                        ? "border-[#474787] bg-[#474787] text-[#E6EAF2] opacity-100 shadow-md"
                         : "border-[#8A94A6] bg-[#151A23]/95 text-[#E6EAF2] opacity-100 group-hover:border-[#E6EAF2]"
                     }`}
                   >
@@ -148,7 +148,7 @@ const Tech = () => {
         {/* Subtle radial ambience */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,234,242,0.06)_0%,rgba(91,140,255,0.03)_45%,transparent_72%)] blur-xl"
+          className="pointer-events-none absolute h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,234,242,0.06)_0%,rgba(110,110,176,0.03)_45%,transparent_72%)] blur-xl"
         />
 
         {/* Center Core Hub */}
