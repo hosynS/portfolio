@@ -6,7 +6,8 @@ import close from "./close.svg";
 import css from "./tech/css.png";
 import docker from "./tech/docker.png";
 import git from "./tech/git.png";
-// import dbt from "./tech/dbt.png";
+import dbt from "./tech/dbt.png";
+import snowflake from "./tech/snowflake.png";
 import terraform from "./tech/terr.png";
 import mongodb from "./tech/mongodb.png";
 import reactjs from "./tech/reactjs.png";
@@ -57,7 +58,8 @@ export {
   css,
   docker,
   git,
-  // dbt,
+  dbt,
+  snowflake,
   terraform,
   mongodb,
   reactjs,
