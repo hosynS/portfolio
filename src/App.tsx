@@ -42,39 +42,37 @@ const ScrollSyncAndProgress = () => {
     >
       <div
         ref={progressRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-[#C7C1BE] via-[#F1F1F1] to-[#C7C1BE]"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#5B8CFF] via-[#E6EAF2] to-[#5B8CFF]"
         style={{ transform: "scaleX(0)" }}
       />
     </div>
   );
 };
 
-const PortfolioShell = () => {
-  return (
-    <ReactLenis
-      root
-      options={{ autoRaf: true, anchors: true, allowNestedScroll: true }}
-    >
-      <ScrollSyncAndProgress />
-      <BrowserRouter>
-        <CursorEffect />
-        <div className="relative z-0 overflow-x-clip bg-[#090909] text-[#F1F1F1]">
-          <div className="bg-[#1A1A1A] bg-[radial-gradient(ellipse_at_top,rgba(241,241,241,0.06),transparent_65%)]">
-            <Navbar />
-            <Hero />
-          </div>
-          <About />
-          <Tech />
-          <Experience />
-          <div className="relative z-0">
-            <Contact />
-            <StarsCanvas />
-          </div>
+const PortfolioShell = () => (
+  <ReactLenis
+    root
+    options={{ autoRaf: true, anchors: true, allowNestedScroll: true }}
+  >
+    <ScrollSyncAndProgress />
+    <BrowserRouter>
+      <CursorEffect />
+      <div className="relative z-0 overflow-x-clip bg-[#0F1115] text-[#E6EAF2]">
+        <div className="bg-[#141922] bg-[radial-gradient(ellipse_at_top,rgba(47,107,255,0.10),transparent_65%)]">
+          <Navbar />
+          <Hero />
         </div>
-      </BrowserRouter>
-    </ReactLenis>
-  );
-};
+        <About />
+        <Tech />
+        <Experience />
+        <div className="relative z-0">
+          <Contact />
+          <StarsCanvas />
+        </div>
+      </div>
+    </BrowserRouter>
+  </ReactLenis>
+);
 
 const App = () => {
   useEffect(() => {

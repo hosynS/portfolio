@@ -54,7 +54,7 @@ const Navbar = () => {
         styles.paddingX
       } fixed top-0 z-20 flex w-full items-center py-4 transition-colors duration-300 ${
         scrolled
-          ? "border-b border-[#6B6866] bg-[#F1F1F1]/95 shadow-sm backdrop-blur-md"
+          ? "border-b border-[#242C3A] bg-[#151A23]/95 shadow-sm backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
@@ -69,7 +69,7 @@ const Navbar = () => {
           <img src={logo} alt="logo" className="h-12 w-12 object-contain" />
           <p
             className={`flex cursor-pointer text-[18px] font-bold tracking-tight transition-colors ${
-              scrolled ? "text-[#111111]" : "text-[#F1F1F1]"
+              scrolled ? "text-[#E6EAF2]" : "text-[#E6EAF2]"
             }`}
           >
             {config.html.title}
@@ -86,11 +86,11 @@ const Navbar = () => {
                   className={`cursor-pointer text-[16px] font-medium transition-colors ${
                     scrolled
                       ? isActive
-                        ? "font-semibold text-[#111111]"
-                        : "text-[#514D4B] hover:text-[#111111]"
+                        ? "font-semibold text-[#2F6BFF]"
+                        : "text-[#8A94A6] hover:text-[#2F6BFF]"
                       : isActive
-                        ? "font-semibold text-[#F1F1F1]"
-                        : "text-[#C7C1BE] hover:text-[#F1F1F1]"
+                        ? "font-semibold text-[#2F6BFF]"
+                        : "text-[#B4BCCB] hover:text-[#2F6BFF]"
                   }`}
                 >
                   <a href={`#${nav.id}`}>{nav.title}</a>
@@ -113,9 +113,7 @@ const Navbar = () => {
             <img
               src={toggle ? close : menu}
               alt=""
-              className={`h-[26px] w-[26px] object-contain ${
-                scrolled ? "invert" : ""
-              }`}
+              className="h-[26px] w-[26px] object-contain"
             />
           </button>
 
@@ -123,7 +121,7 @@ const Navbar = () => {
             id="mobile-navigation"
             className={`${
               !toggle ? "hidden" : "flex"
-            } absolute right-0 top-20 z-10 mx-4 my-2 min-w-[160px] rounded-xl border border-[#6B6866] bg-[#F1F1F1] p-6 shadow-xl`}
+            } absolute right-0 top-20 z-10 mx-4 my-2 min-w-[160px] rounded-xl border border-[#242C3A] bg-[#151A23] p-6 shadow-xl`}
           >
             <ul className="flex flex-1 list-none flex-col items-start justify-end gap-4">
               {navLinks.map((nav) => (
@@ -131,8 +129,8 @@ const Navbar = () => {
                   key={nav.id}
                   className={`cursor-pointer text-[16px] font-medium ${
                     active === nav.id
-                      ? "font-semibold text-[#111111]"
-                      : "text-[#514D4B]"
+                      ? "font-semibold text-[#2F6BFF]"
+                      : "text-[#8A94A6]"
                   }`}
                   onClick={() => {
                     setToggle(!toggle);

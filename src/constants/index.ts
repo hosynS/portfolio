@@ -144,7 +144,7 @@ const experiences = [
     image: misephoto,
     sourceCodeLink: "https://github.com/hosynS/mise-rag-project.git",
     icon: robot,
-    iconBg: "#E6DEDD",
+    iconBg: "#C8D2E4",
   },
   {
     name: "Credit Default Scorer",
@@ -198,7 +198,7 @@ const experiences = [
     image: keep,
     sourceCodeLink: "https://github.com/hosynS/Code-Keeper",
     icon: analytics,
-    iconBg: "#E6DEDD",
+    iconBg: "#C8D2E4",
   },
   {
     name: "Orchestrator",
@@ -249,7 +249,7 @@ const experiences = [
     sourceCodeLink: "https://github.com/hosynS/cloud-design",
     videoDemoLink: cloudVideo,
     icon: analytics,
-    iconBg: "#E6DEDD",
+    iconBg: "#C8D2E4",
   },
   {
     name: "CRUD-MASTER",
@@ -350,7 +350,7 @@ const experiences = [
     image: biHack,
     sourceCodeLink: "https://github.com/hosynS/bi-solution-hackathon-project",
     icon: analytics,
-    iconBg: "#E6DEDD",
+    iconBg: "#C8D2E4",
   },
   /*
   {
@@ -397,7 +397,7 @@ const projects: TProject[] = [
     sourceCodeLink: "https://github.com/hosynS/detecto.git",
     videoDemoLink: detectoVideo,
     icon: robot,
-    iconBg: "#E6DEDD",
+    iconBg: "#C8D2E4",
   },
   */
   {
@@ -450,7 +450,7 @@ const projects: TProject[] = [
     sourceCodeLink: "https://github.com/hosynS/bi-solution-course-project",
     videoDemoLink: biVideo,
     icon: robot,
-    iconBg: "#E6DEDD",
+    iconBg: "#C8D2E4",
   },
   /*
   {
@@ -496,7 +496,7 @@ const projects: TProject[] = [
     sourceCodeLink: "https://github.com/hosynS/Wheat-Disease-Detection.git",
     videoDemoLink: wheatVideo,
     icon: analytics,
-    iconBg: "#E6DEDD",
+    iconBg: "#C8D2E4",
   },
 ];
 const certifications: TCertification[] = [

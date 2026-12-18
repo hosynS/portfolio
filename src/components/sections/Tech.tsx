@@ -42,8 +42,8 @@ const OrbitRing: React.FC<OrbitRingProps> = ({
       <div
         className={`absolute inset-0 rounded-full ${
           reverse
-            ? "border border-dashed border-[#C7C1BE]/60"
-            : "border border-[#A3A3A3]/60"
+            ? "border border-dashed border-[#B4BCCB]/60"
+            : "border border-[#8A94A6]/60"
         }`}
       />
 
@@ -74,8 +74,8 @@ const OrbitRing: React.FC<OrbitRingProps> = ({
                   aria-label={tech.name}
                   className={`pointer-events-auto group relative flex h-16 w-16 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 lg:h-[72px] lg:w-[72px] ${
                     isActive
-                      ? "border-[#F1F1F1] bg-[#1a1a1a] shadow-[0_0_24px_rgba(241,241,241,0.28)]"
-                      : "border-[#A3A3A3]/60 bg-[#141414]/90 shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:border-[#F1F1F1]"
+                      ? "border-[#2F6BFF] bg-[#141922] shadow-[0_0_24px_rgba(47,107,255,0.28)]"
+                      : "border-[#8A94A6]/60 bg-[#1A212C]/90 shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:border-[#E6EAF2]"
                   }`}
                 >
                   <img
@@ -87,8 +87,8 @@ const OrbitRing: React.FC<OrbitRingProps> = ({
                   <span
                     className={`pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition-all duration-200 ${
                       isActive
-                        ? "border-[#111111] bg-[#F1F1F1] text-[#111111] opacity-100 shadow-md"
-                        : "border-[#A3A3A3] bg-[#111111]/95 text-[#F1F1F1] opacity-100 group-hover:border-[#F1F1F1]"
+                        ? "border-[#2F6BFF] bg-[#2F6BFF] text-[#E6EAF2] opacity-100 shadow-md"
+                        : "border-[#8A94A6] bg-[#151A23]/95 text-[#E6EAF2] opacity-100 group-hover:border-[#E6EAF2]"
                     }`}
                   >
                     {tech.name}
@@ -148,14 +148,14 @@ const Tech = () => {
         {/* Subtle radial ambience */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle_at_center,rgba(241,241,241,0.06)_0%,rgba(199,193,190,0.03)_45%,transparent_72%)] blur-xl"
+          className="pointer-events-none absolute h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,234,242,0.06)_0%,rgba(91,140,255,0.03)_45%,transparent_72%)] blur-xl"
         />
 
         {/* Center Core Hub */}
-        <div className="relative z-20 flex h-36 w-36 flex-col items-center justify-center rounded-full border border-[#C7C1BE]/60 bg-[#111111]/95 p-4 text-center shadow-[0_0_40px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+        <div className="relative z-20 flex h-36 w-36 flex-col items-center justify-center rounded-full border border-[#B4BCCB]/60 bg-[#151A23]/95 p-4 text-center shadow-[0_0_40px_rgba(0,0,0,0.65)] backdrop-blur-xl">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-2 animate-pulse rounded-full border border-[#A3A3A3]/60"
+            className="pointer-events-none absolute -inset-2 animate-pulse rounded-full border border-[#8A94A6]/60"
           />
           <AnimatePresence mode="wait">
             {activeTech ? (
@@ -172,7 +172,7 @@ const Tech = () => {
                   alt={activeTech.name}
                   className="h-12 w-12 object-contain"
                 />
-                <span className="font-mono text-xs font-semibold tracking-wide text-[#F1F1F1]">
+                <span className="font-mono text-xs font-semibold tracking-wide text-[#E6EAF2]">
                   {activeTech.name}
                 </span>
               </motion.div>
@@ -185,7 +185,7 @@ const Tech = () => {
                 transition={{ duration: 0.2 }}
                 className="flex flex-col items-center gap-1"
               >
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A3A3A3]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A94A6]">
                   Core Stack
                 </span>
               </motion.div>
@@ -234,7 +234,7 @@ const Tech = () => {
                 className="h-11 w-11 object-contain"
               />
             </div>
-            <p className="text-center font-mono text-xs font-medium text-[#C7C1BE]">
+            <p className="text-center font-mono text-xs font-medium text-[#B4BCCB]">
               {technology.name}
             </p>
           </motion.div>

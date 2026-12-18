@@ -253,7 +253,7 @@ const Experience = () => {
         <Header useMotion={false} {...config.sections.experience} />
 
         {config.sections.experience.content && (
-          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#C7C1BE] sm:text-[16px]">
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#B4BCCB] sm:text-[16px]">
             {config.sections.experience.content}
           </p>
         )}
@@ -262,7 +262,7 @@ const Experience = () => {
           href="https://github.com/hosynS"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#A3A3A3] bg-[#141414] px-4 py-2 text-[14px] text-[#C7C1BE] transition-colors hover:border-[#F1F1F1] hover:text-[#F1F1F1]"
+          className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#8A94A6] bg-[#1A212C] px-4 py-2 text-[14px] text-[#B4BCCB] transition-colors hover:border-[#2F6BFF] hover:text-[#2F6BFF]"
         >
           <img src={github} alt="GitHub" className="h-4 w-4 object-contain" />
           GitHub Profile →
@@ -305,7 +305,7 @@ const Experience = () => {
             onClick={() => scrollByCards(-1)}
             disabled={!canScrollLeft}
             aria-label="Scroll projects left"
-            className="absolute left-3 top-[46%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#6B6866] bg-[#111111]/85 text-[#F1F1F1] backdrop-blur-sm transition-all hover:border-[#F1F1F1] hover:bg-[#111111] disabled:pointer-events-none disabled:opacity-25 lg:left-6"
+            className="absolute left-3 top-[46%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#242C3A] bg-[#151A23]/85 text-[#E6EAF2] backdrop-blur-sm transition-all hover:border-[#2F6BFF] hover:bg-[#151A23] disabled:pointer-events-none disabled:opacity-25 lg:left-6"
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -316,7 +316,7 @@ const Experience = () => {
             onClick={() => scrollByCards(1)}
             disabled={!canScrollRight}
             aria-label="Scroll projects right"
-            className="absolute right-3 top-[46%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#6B6866] bg-[#111111]/85 text-[#F1F1F1] backdrop-blur-sm transition-all hover:border-[#F1F1F1] hover:bg-[#111111] disabled:pointer-events-none disabled:opacity-25 lg:right-6"
+            className="absolute right-3 top-[46%] z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#242C3A] bg-[#151A23]/85 text-[#E6EAF2] backdrop-blur-sm transition-all hover:border-[#2F6BFF] hover:bg-[#151A23] disabled:pointer-events-none disabled:opacity-25 lg:right-6"
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -325,10 +325,10 @@ const Experience = () => {
 
           {/* Scroll progress */}
           <div className={`mx-auto mt-7 w-full max-w-7xl ${styles.paddingX}`}>
-            <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-[#F1F1F1]/15">
+            <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-[#242C3A]">
               <div
                 ref={progressRef}
-                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#C7C1BE] to-[#F1F1F1]"
+                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#2F6BFF] to-[#5B8CFF]"
                 style={{ transform: "scaleX(0)" }}
               />
             </div>

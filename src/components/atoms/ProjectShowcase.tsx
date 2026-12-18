@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { github } from "../../assets";
 
 const tagMarkerColors = [
-  "text-[#476783]",
-  "text-[#65547D]",
-  "text-[#386861]",
-  "text-[#7A5A48]",
+  "text-[#7FA6F5]",
+  "text-[#A98BE8]",
+  "text-[#4FD1AE]",
+  "text-[#F58FA8]",
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -40,9 +40,9 @@ const getTeaser = (desc: string) => {
 const CardFace: React.FC<{
   item: TShowcaseItem;
 }> = ({ item }) => (
-  <div className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#6B6866] bg-[#C7C1BE] p-3 text-[#111111] shadow-2xl lg:p-4">
+  <div className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#242C3A] bg-[#151A23] p-3 text-[#E6EAF2] shadow-2xl lg:p-4">
     {/* Screenshot — shown whole, never cropped */}
-    <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-[#111111]">
+    <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-[#0B0D12]">
       <img
         src={item.image}
         alt=""
@@ -63,17 +63,17 @@ const CardFace: React.FC<{
       <div className="flex items-center gap-3">
         {item.icon && (
           <div
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#6B6866] shadow-sm"
-            style={{ backgroundColor: item.iconBg || "#111111" }}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#242C3A] shadow-sm"
+            style={{ backgroundColor: item.iconBg || "#1A212C" }}
           >
             <img src={item.icon} alt="" className="h-[60%] w-[60%] object-contain" />
           </div>
         )}
-        <h3 className="font-sans text-[22px] font-bold leading-tight text-[#111111] lg:text-[24px]">
+        <h3 className="font-sans text-[22px] font-bold leading-tight text-[#E6EAF2] lg:text-[24px]">
           {item.name}
         </h3>
       </div>
-      <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-[#5D5854] lg:text-[15px]">
+      <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-[#8A94A6] lg:text-[15px]">
         {getTeaser(item.description)}
       </p>
     </div>
@@ -112,7 +112,7 @@ export const ArcCard: React.FC<{
         onBlur={() => onHover(false)}
         onClick={onSelect}
         aria-label={`View details for ${item.name}`}
-        className="block h-full w-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F1F1F1]"
+        className="block h-full w-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF]"
         animate={{
           y: hovered ? -26 : 0,
           scale: hovered ? 1.02 : 1,
@@ -145,9 +145,9 @@ export const ListCard: React.FC<{
       ease: EASE,
       delay: revealed ? Math.min(index * 0.04, 0.4) : 0,
     }}
-    className="flex w-full items-center gap-4 rounded-2xl border border-[#6B6866] bg-[#C7C1BE] p-3 text-left text-[#292725] shadow-[0_14px_34px_rgba(0,0,0,0.4)] active:scale-[0.99]"
+    className="flex w-full items-center gap-4 rounded-2xl border border-[#242C3A] bg-[#151A23] p-3 text-left text-[#E6EAF2] shadow-[0_14px_34px_rgba(0,0,0,0.4)] active:scale-[0.99]"
   >
-    <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-[#090909]">
+    <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-[#0B0D12]">
       <img
         src={item.image}
         alt=""
@@ -157,12 +157,12 @@ export const ListCard: React.FC<{
     </div>
     <div className="min-w-0 flex-1">
       <h3 className="truncate font-sans text-[15px] font-bold">{item.name}</h3>
-      <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#5D5854]">
+      <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#8A94A6]">
         {getTeaser(item.description)}
       </p>
     </div>
     <svg
-      className="h-4 w-4 shrink-0 text-[#5D5854]"
+      className="h-4 w-4 shrink-0 text-[#8A94A6]"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
@@ -223,7 +223,7 @@ export const ProjectDetail: React.FC<{
             transition={{ duration: 0.3 }}
             onClick={onClose}
             aria-hidden="true"
-            className="absolute inset-0 bg-[#090909]/80 backdrop-blur-md"
+            className="absolute inset-0 bg-[#0B0D12]/80 backdrop-blur-md"
           />
 
           {/* the lifted card */}
@@ -235,10 +235,10 @@ export const ProjectDetail: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-labelledby="showcase-detail-title"
-            className="relative z-10 mx-4 flex max-h-[78vh] min-h-0 w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#6B6866] bg-[#F1F1F1] text-[#292725] shadow-[0_40px_90px_rgba(0,0,0,0.6)]"
+            className="relative z-10 mx-4 flex max-h-[78vh] min-h-0 w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#242C3A] bg-[#151A23] text-[#E6EAF2] shadow-[0_40px_90px_rgba(0,0,0,0.6)]"
           >
             {/* Cover image */}
-            <div className="relative flex max-h-[150px] w-full shrink-0 items-center justify-center overflow-hidden bg-[#090909] sm:max-h-[220px]">
+            <div className="relative flex max-h-[150px] w-full shrink-0 items-center justify-center overflow-hidden bg-[#0B0D12] sm:max-h-[220px]">
               <img
                 src={item.image}
                 alt=""
@@ -250,14 +250,14 @@ export const ProjectDetail: React.FC<{
                 alt={item.name}
                 className="relative z-10 h-auto max-h-[150px] w-full object-contain sm:max-h-[220px]"
               />
-              <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#F1F1F1] via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#151A23] via-transparent to-transparent" />
 
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="absolute right-4 top-4 z-30 rounded-full border border-[#F1F1F1]/60 bg-[#111111]/95 p-2.5 text-[#F1F1F1] transition-all hover:scale-110 hover:bg-[#111111]"
+                className="absolute right-4 top-4 z-30 rounded-full border border-[#E6EAF2]/60 bg-[#151A23]/95 p-2.5 text-[#E6EAF2] transition-all hover:scale-110 hover:bg-[#1F2733]"
               >
                 <svg
                   className="h-5 w-5"
@@ -283,8 +283,8 @@ export const ProjectDetail: React.FC<{
               <div className="flex items-center gap-4">
                 {item.icon && (
                   <div
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#6B6866] shadow-sm"
-                    style={{ backgroundColor: item.iconBg || "#111111" }}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#242C3A] shadow-sm"
+                    style={{ backgroundColor: item.iconBg || "#1A212C" }}
                   >
                     <img
                       src={item.icon}
@@ -295,20 +295,20 @@ export const ProjectDetail: React.FC<{
                 )}
                 <h2
                   id="showcase-detail-title"
-                  className="font-display text-2xl font-bold text-[#292725]"
+                  className="font-display text-2xl font-bold text-[#E6EAF2]"
                 >
                   {item.name}
                 </h2>
               </div>
 
-              <div className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-[#292725]">
+              <div className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-[#E6EAF2]">
                 {item.description.split("\n").map((line, i) => {
                   const trimmed = line.trim();
                   if (!trimmed) return null;
                   const cleanLine = trimmed.replace(/^[•\-*]\s*/, "");
                   return (
                     <div key={i} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#292725]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E6EAF2]" />
                       <span>{cleanLine}</span>
                     </div>
                   );
@@ -319,7 +319,7 @@ export const ProjectDetail: React.FC<{
                 {item.tags.map((tag, index) => (
                   <span
                     key={tag.name}
-                    className={`rounded-full border border-[#6B6866] bg-[#C7C1BE]/35 px-3 py-1 font-mono text-[12px] font-medium ${
+                    className={`rounded-full border border-[#242C3A] bg-[#1A212C] px-3 py-1 font-mono text-[12px] font-medium ${
                       tagMarkerColors[index % tagMarkerColors.length]
                     }`}
                   >
@@ -330,15 +330,15 @@ export const ProjectDetail: React.FC<{
             </div>
 
             {/* Footer */}
-            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#6B6866] bg-[#C7C1BE]/25 p-5">
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#242C3A] bg-[#1A212C] p-5">
               {item.videoDemoLink && (
                 <a
                   href={item.videoDemoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-2.5 font-sans text-sm font-semibold text-[#F1F1F1] shadow-sm transition-colors hover:bg-[#333333]"
+                  className="flex items-center gap-2 rounded-xl bg-[#2F6BFF] px-5 py-2.5 font-sans text-sm font-semibold text-[#E6EAF2] shadow-sm transition-colors hover:bg-[#2559DF]"
                 >
-                  <svg className="h-4 w-4 fill-[#F1F1F1]" viewBox="0 0 24 24">
+                  <svg className="h-4 w-4 fill-[#E6EAF2]" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z" />
                   </svg>
                   Watch Demo
@@ -348,12 +348,12 @@ export const ProjectDetail: React.FC<{
                 href={item.sourceCodeLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-xl border border-[#6B6866] bg-[#F1F1F1] px-5 py-2.5 font-sans text-sm font-semibold text-[#292725] transition-colors hover:bg-[#C7C1BE]/40"
+                className="flex items-center gap-2 rounded-xl border border-[#242C3A] bg-[#1A212C] px-5 py-2.5 font-sans text-sm font-semibold text-[#E6EAF2] transition-colors hover:bg-[#1F2733]"
               >
                 <img
                   src={github}
                   alt=""
-                  className="h-4 w-4 object-contain invert"
+                  className="h-4 w-4 object-contain"
                 />
                 Source Code
               </a>

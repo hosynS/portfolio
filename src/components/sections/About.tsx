@@ -92,10 +92,10 @@ const ServiceItem: React.FC<IServiceCard> = ({ index, title, icon }) => (
     variants={fadeIn("up", "spring", index * 0.12, 0.6)}
     className="group flex min-h-[150px] w-full flex-col items-center justify-center gap-5 px-2 py-4 text-center"
   >
-    <span className="flex h-12 w-12 items-center justify-center text-[#292725] transition-transform duration-300 group-hover:scale-110">
+    <span className="flex h-12 w-12 items-center justify-center text-[#E6EAF2] transition-transform duration-300 group-hover:scale-110">
       {serviceIcons[icon]}
     </span>
-    <h3 className="min-h-12 max-w-[13rem] font-sans text-[17px] font-semibold leading-snug tracking-tight text-[#292725]">
+    <h3 className="min-h-12 max-w-[13rem] font-sans text-[17px] font-semibold leading-snug tracking-tight text-[#E6EAF2]">
       {title}
     </h3>
   </motion.div>
@@ -136,12 +136,12 @@ const About = () => {
       initial={false}
       whileInView="show"
       viewport={{ once: true, amount: 0.2 }}
-      className="relative z-0 w-full bg-[#C7C1BE] text-[#292725]"
+      className="relative z-0 w-full bg-[#151A23] text-[#E6EAF2]"
     >
       <div className={`${styles.padding} mx-auto max-w-7xl`}>
         <span className="hash-span">&nbsp;</span>
 
-        <Header useMotion={true} tone="light" {...config.sections.about} />
+        <Header useMotion={true} {...config.sections.about} />
 
         <div
           ref={bioRowRef}
@@ -151,7 +151,7 @@ const About = () => {
             ref={portraitRef}
             className="-ml-6 flex-shrink-0 self-start md:ml-0 md:self-auto"
           >
-            <div className="rounded-full border-2 border-[#6B6866] bg-[#F1F1F1] p-1 shadow-[0_20px_50px_rgba(17,17,17,0.16)]">
+            <div className="rounded-full border-2 border-[#242C3A] bg-[#E6EAF2] p-1 shadow-[0_20px_50px_rgba(17,17,17,0.16)]">
               <img
                 src={personal}
                 alt="Hussain"
@@ -162,7 +162,7 @@ const About = () => {
 
           <motion.p
             variants={fadeIn("", "", 0.1, 1)}
-            className="max-w-3xl text-[17px] font-medium leading-[30px] text-[#292725] sm:text-[18px]"
+            className="max-w-3xl text-[17px] font-medium leading-[30px] text-[#E6EAF2] sm:text-[18px]"
           >
             {config.sections.about.content}
           </motion.p>
