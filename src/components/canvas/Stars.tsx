@@ -22,7 +22,7 @@ const Stars = (props: any) => {
       <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
         <PointMaterial
           transparent
-          color="#6E6EB0"
+          color="#B08DE8"
           size={0.002}
           sizeAttenuation={true}
           depthWrite={false}

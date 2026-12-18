@@ -24,9 +24,9 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid #6e6eb0;
+  outline: 3px solid #b08de8;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(71, 71, 135, 0.35);
+  box-shadow: 0 0 0 6px rgba(223, 197, 254, 0.35);
 }
 
 /* Override Three.js OrbitControls inline touch-action: none.
@@ -76,12 +76,12 @@ canvas {
 }
 
 .violet-gradient {
-  background: #6e6eb0;
-  background: linear-gradient(-90deg, #6e6eb0 0%, rgba(110, 110, 176, 0) 100%);
+  background: #b08de8;
+  background: linear-gradient(-90deg, #b08de8 0%, rgba(176, 141, 232, 0) 100%);
   background: -webkit-linear-gradient(
     -90deg,
-    #6e6eb0 0%,
-    rgba(110, 110, 176, 0) 100%
+    #b08de8 0%,
+    rgba(176, 141, 232, 0) 100%
   );
 }
 
@@ -258,7 +258,7 @@ canvas {
   border-radius: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #474787;
+  background: #dfc5fe;
 }
 
 /* Orbital constellation animations for Tech Skills */
