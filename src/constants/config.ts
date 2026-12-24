@@ -69,7 +69,7 @@ export const config: TConfig = {
     about: {
       p: "Introduction",
       h2: "About Me.",
-      content: `Data & ML Engineer with hands-on engineering experience across data, machine learning, backend development, and DevOps. I build data-driven applications and work on the systems behind them, from data processing and model development to backend integration and deployment.!`,
+      content: `Data & ML Engineer with hands-on engineering experience across data, machine learning, backend development, and DevOps. I build data-driven applications and work on the systems behind them, from data processing and model development to backend integration and deployment!`,
     },
 
     experience: {
