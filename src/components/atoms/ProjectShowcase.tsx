@@ -186,7 +186,7 @@ export const ArcCard: React.FC<{
   return (
     <div
       ref={slotRef}
-      className="absolute left-1/2 top-1/2 h-[420px] w-[300px] -translate-x-1/2 -translate-y-1/2 sm:h-[450px] sm:w-[330px] lg:h-[500px] lg:w-[380px] xl:h-[520px] xl:w-[410px]"
+      className="absolute left-1/2 top-1/2 h-[380px] w-[480px] max-w-[82vw] -translate-x-1/2 -translate-y-1/2 sm:h-[420px] sm:w-[540px] lg:h-[480px] lg:w-[660px] xl:h-[520px] xl:w-[740px]"
       style={{
         willChange: "transform, opacity",
         transformStyle: "preserve-3d",

@@ -125,10 +125,10 @@ const Experience = () => {
         setCenteredIndex(rounded);
       }
 
-      // Responsive cylinder geometry
+      // Responsive cylinder geometry matched to wide cinema panels
       const width = stageWidthRef.current;
-      const radius = width >= 1280 ? 1320 : width >= 1024 ? 1140 : 880;
-      const angleStep = 0.305; // radians (~17.5 deg per card)
+      const radius = width >= 1280 ? 2850 : width >= 1024 ? 2550 : 2100;
+      const angleStep = 0.27; // radians (~15.5 deg per panel)
 
       for (let i = 0; i < total; i++) {
         const slot = slotRefs.current[i];
@@ -148,7 +148,7 @@ const Experience = () => {
         slot.style.visibility = "visible";
 
         if (reduceMotion) {
-          const x = offset * (width >= 1024 ? 410 : 340);
+          const x = offset * (width >= 1280 ? 760 : width >= 1024 ? 680 : 560);
           const opacity = clamp(1 - Math.max(0, absOffset - 1.8) * 0.65, 0, 1);
           slot.style.transform = `translate3d(calc(-50% + ${x.toFixed(
             1
@@ -162,8 +162,8 @@ const Experience = () => {
         const theta = clamp(offset * angleStep, -1.25, 1.25);
         const x = radius * Math.sin(theta);
         // Concave 3D depth: center panel is hero, flanking panels curve gently inward & back
-        const z = -Math.pow(absOffset, 1.25) * 68;
-        const rotateY = -theta * (180 / Math.PI) * 0.92;
+        const z = -Math.pow(absOffset, 1.2) * 90;
+        const rotateY = -theta * (180 / Math.PI) * 0.95;
         const rotateZ = clamp(-velocity * 1.4, -3.5, 3.5);
         const scale = 1 - Math.min(absOffset * 0.065, 0.24);
         const opacity = clamp(1 - Math.max(0, absOffset - 2.3) * 0.65, 0, 1);
@@ -198,13 +198,6 @@ const Experience = () => {
       gsap.ticker.remove(renderFrame);
     };
   }, [total, maxIndex, reduceMotion]);
-
-  const goToIndex = useCallback(
-    (index: number) => {
-      targetPosRef.current = clamp(index, 0, maxIndex);
-    },
-    [maxIndex]
-  );
 
   const stepBy = useCallback(
     (delta: number) => {
@@ -390,7 +383,7 @@ const Experience = () => {
               transformStyle: "preserve-3d",
               touchAction: "pan-y",
             }}
-            className="relative h-[500px] w-full cursor-grab select-none overflow-hidden focus:outline-none active:cursor-grabbing lg:h-[580px] xl:h-[600px]"
+            className="relative h-[460px] w-full cursor-grab select-none overflow-hidden focus:outline-none active:cursor-grabbing lg:h-[550px] xl:h-[590px]"
           >
             {/* Subtle edge fade masks */}
             <div
@@ -423,104 +416,9 @@ const Experience = () => {
             ))}
           </div>
 
-          {/* Minimalist Editorial HUD */}
-          <div className={`mx-auto mt-4 w-full max-w-7xl ${styles.paddingX}`}>
-            <div className="flex items-center justify-between gap-6">
-              {/* Left: Index counter & active title */}
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="font-mono text-[13px] font-medium tracking-[0.18em] text-[#00B1B1] tabular-nums">
-                  {String(centeredIndex + 1).padStart(2, "0")}
-                  <span className="text-[#8A94A6]">
-                    {" "}
-                    / {String(total).padStart(2, "0")}
-                  </span>
-                </span>
-                <span className="h-3.5 w-px bg-white/15" aria-hidden="true" />
-                <span className="truncate font-sans text-[14px] font-medium text-[#E6EAF2]">
-                  {centeredProject?.name}
-                </span>
-              </div>
-
-              {/* Center: Interactive segment scrubber */}
-              <div
-                className="hidden items-center gap-1.5 lg:flex"
-                role="tablist"
-                aria-label="Select project slide"
-              >
-                {allProjects.map((project, i) => {
-                  const isActive = i === centeredIndex;
-                  return (
-                    <button
-                      key={project.name}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Go to ${project.name}`}
-                      onClick={() => goToIndex(i)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        isActive
-                          ? "w-7 bg-[#00B1B1]"
-                          : "w-1.5 bg-white/20 hover:bg-white/45"
-                      }`}
-                    />
-                  );
-                })}
-              </div>
-
-              {/* Right: Prev / Next controls */}
-              <div className="flex items-center gap-2">
-                <span className="mr-2 hidden font-mono text-[11px] uppercase tracking-[0.15em] text-[#8A94A6] xl:inline">
-                  Drag or scroll
-                </span>
-                <button
-                  type="button"
-                  onClick={() => stepBy(-1)}
-                  disabled={centeredIndex === 0}
-                  aria-label="Previous project"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#151A23]/85 text-[#E6EAF2] backdrop-blur-sm transition-all hover:border-[#00B1B1] hover:text-[#00B1B1] disabled:pointer-events-none disabled:opacity-25"
-                >
-                  <svg
-                    className="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M15 19l-7-7 7-7"
-                    />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepBy(1)}
-                  disabled={centeredIndex === maxIndex}
-                  aria-label="Next project"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#151A23]/85 text-[#E6EAF2] backdrop-blur-sm transition-all hover:border-[#00B1B1] hover:text-[#00B1B1] disabled:pointer-events-none disabled:opacity-25"
-                >
-                  <svg
-                    className="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            {/* Sleek progress rail */}
-            <div className="relative mt-4 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.08]">
+          {/* Minimalist progress rail */}
+          <div className={`mx-auto mt-6 w-full max-w-7xl ${styles.paddingX}`}>
+            <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-white/[0.08]">
               <div
                 ref={progressRef}
                 className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#00B1B1] via-[#7FA6F5] to-[#00B1B1]"
