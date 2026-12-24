@@ -41,12 +41,10 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, "0");
  * ------------------------------------------------------------------ */
 const CardFace: React.FC<{
   item: TShowcaseItem;
-  index: number;
   isCentered: boolean;
   hovered: boolean;
   imgRef?: (node: HTMLImageElement | null) => void;
-}> = ({ item, index, isCentered, hovered, imgRef }) => {
-  const primaryTag = item.tags[0]?.name;
+}> = ({ item, isCentered, hovered, imgRef }) => {
   const visibleTags = item.tags.slice(0, 3);
 
   return (
@@ -80,23 +78,8 @@ const CardFace: React.FC<{
         />
       </div>
 
-      {/* Top editorial metadata bar */}
-      <div className="relative z-10 flex items-center justify-between p-5 lg:p-6">
-        <div className="flex items-center gap-2.5">
-          <span
-            className={`font-mono text-[12px] font-medium tracking-[0.2em] tabular-nums transition-colors duration-300 ${
-              isCentered || hovered ? "text-[#00B1B1]" : "text-[#E6EAF2]/65"
-            }`}
-          >
-            {formatIndex(index)}
-          </span>
-          {primaryTag && (
-            <span className="rounded-full border border-white/10 bg-[#0B0D12]/55 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#B4BCCB] backdrop-blur-md">
-              {primaryTag}
-            </span>
-          )}
-        </div>
-
+      {/* Top expand indicator */}
+      <div className="relative z-10 flex items-center justify-end p-5 lg:p-6">
         <span
           aria-hidden="true"
           className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#0B0D12]/55 text-[#E6EAF2] backdrop-blur-md transition-all duration-300 ${
@@ -158,7 +141,6 @@ const CardFace: React.FC<{
  * ------------------------------------------------------------------ */
 export const ArcCard: React.FC<{
   item: TShowcaseItem;
-  index: number;
   isCentered: boolean;
   hovered: boolean;
   dimmed: boolean;
@@ -169,7 +151,6 @@ export const ArcCard: React.FC<{
   imgRef: (node: HTMLImageElement | null) => void;
 }> = ({
   item,
-  index,
   isCentered,
   hovered,
   dimmed,
@@ -210,7 +191,6 @@ export const ArcCard: React.FC<{
       >
         <CardFace
           item={item}
-          index={index}
           isCentered={isCentered}
           hovered={hovered}
           imgRef={imgRef}

@@ -399,7 +399,6 @@ const Experience = () => {
               <ArcCard
                 key={project.name}
                 item={project}
-                index={index}
                 isCentered={centeredIndex === index}
                 hovered={hoveredIndex === index}
                 dimmed={activeIndex !== null}
