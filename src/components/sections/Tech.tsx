@@ -489,13 +489,16 @@ const Tech = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.18 }}
-                  className="flex flex-col items-center gap-1"
+                  className="flex flex-col items-center gap-1.5"
                 >
-                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A94A6]">
-                    Core Stack
-                  </span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#8A94A6]/60">
-                    Drag to spin
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[#00B1B1] shadow-[0_0_10px_rgba(0,177,177,0.85)]"
+                  />
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E6EAF2] lg:text-[13px]">
+                    Core
+                    <br />
+                    Stack
                   </span>
                 </motion.div>
               )}
