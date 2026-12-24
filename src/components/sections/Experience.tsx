@@ -177,13 +177,13 @@ const Experience = () => {
         slot.style.zIndex = String(100 - Math.round(absOffset * 10));
         slot.style.pointerEvents = opacity > 0.15 ? "auto" : "none";
 
-        // Inner full-bleed image parallax
+        // Subtle inner full-bleed image parallax without edge cropping
         const img = imgRefs.current[i];
         if (img) {
-          const parallaxX = clamp(offset * -20, -40, 40);
+          const parallaxX = clamp(offset * -5, -10, 10);
           img.style.transform = `translate3d(${parallaxX.toFixed(
             1
-          )}px, 0, 0) scale(1.14)`;
+          )}px, 0, 0) scale(1.03)`;
         }
       }
 
@@ -383,7 +383,7 @@ const Experience = () => {
               transformStyle: "preserve-3d",
               touchAction: "pan-y",
             }}
-            className="relative h-[460px] w-full cursor-grab select-none overflow-hidden focus:outline-none active:cursor-grabbing lg:h-[550px] xl:h-[590px]"
+            className="relative h-[380px] w-full cursor-grab select-none overflow-hidden focus:outline-none active:cursor-grabbing lg:h-[470px] xl:h-[520px]"
           >
             {/* Subtle edge fade masks */}
             <div

@@ -65,7 +65,7 @@ const CardFace: React.FC<{
           alt={item.name}
           loading="lazy"
           draggable={false}
-          className="h-full w-full scale-[1.14] select-none object-cover transition-transform duration-700 ease-out group-hover:scale-[1.2]"
+          className="h-full w-full select-none object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           style={{ willChange: "transform" }}
         />
 
@@ -186,7 +186,7 @@ export const ArcCard: React.FC<{
   return (
     <div
       ref={slotRef}
-      className="absolute left-1/2 top-1/2 h-[380px] w-[480px] max-w-[82vw] -translate-x-1/2 -translate-y-1/2 sm:h-[420px] sm:w-[540px] lg:h-[480px] lg:w-[660px] xl:h-[520px] xl:w-[740px]"
+      className="absolute left-1/2 top-1/2 h-[300px] w-[480px] max-w-[84vw] -translate-x-1/2 -translate-y-1/2 sm:h-[340px] sm:w-[540px] lg:h-[410px] lg:w-[660px] xl:h-[460px] xl:w-[740px]"
       style={{
         willChange: "transform, opacity",
         transformStyle: "preserve-3d",
@@ -347,11 +347,11 @@ export const ProjectDetail: React.FC<{
             className="relative z-10 flex max-h-[86vh] min-h-0 w-full max-w-3xl flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#11151E] text-[#E6EAF2] shadow-[0_40px_100px_rgba(0,0,0,0.8)]"
           >
             {/* Full-bleed hero image header */}
-            <div className="relative h-[190px] w-full shrink-0 overflow-hidden bg-[#0B0D12] sm:h-[260px]">
+            <div className="relative h-[220px] w-full shrink-0 overflow-hidden bg-[#0B0D12] sm:h-[320px]">
               <img
                 src={item.image}
                 alt={item.name}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-center"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11151E] via-[#11151E]/35 to-[#07090D]/40" />
 
