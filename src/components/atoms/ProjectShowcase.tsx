@@ -51,14 +51,14 @@ const CardFace: React.FC<{
 
   return (
     <div
-      className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[22px] border bg-[#0B0D12] text-left transition-colors duration-500 ${
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border bg-[#0B0D12] text-left transition-colors duration-500 ${
         hovered || isCentered
           ? "border-[#00B1B1]/45 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85),0_0_40px_-12px_rgba(0,177,177,0.22)]"
           : "border-white/[0.09] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.75)]"
       }`}
     >
-      {/* Normalized 16:10 screenshot / architecture diagram */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0B0D12]">
+      {/* Top visual stage: 16:10 normalized screenshot/diagram with zero text overlay */}
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-[#0B0D12]">
         <img
           ref={imgRef}
           src={displayImage}
@@ -69,24 +69,19 @@ const CardFace: React.FC<{
           style={{ willChange: "transform" }}
         />
 
-        {/* Reduced bottom gradient so diagrams & UI remain clearly visible */}
-        <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-[#080A0E]/92 via-[#080A0E]/45 to-transparent" />
-
         {/* Subtle top specular rim light */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
         />
-      </div>
 
-      {/* Top expand indicator */}
-      <div className="relative z-10 flex items-center justify-end p-5 lg:p-6">
+        {/* Top-right expand indicator */}
         <span
           aria-hidden="true"
-          className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#0B0D12]/55 text-[#E6EAF2] backdrop-blur-md transition-all duration-300 ${
+          className={`absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0B0D12]/80 text-[#E6EAF2] backdrop-blur-md transition-all duration-300 ${
             hovered
-              ? "translate-x-0.5 -translate-y-0.5 border-[#00B1B1]/60 bg-[#00B1B1]/15 text-[#00B1B1]"
-              : "opacity-75"
+              ? "translate-x-0.5 -translate-y-0.5 border-[#00B1B1]/60 bg-[#00B1B1]/20 text-[#00B1B1]"
+              : "opacity-85"
           }`}
         >
           <svg
@@ -105,27 +100,29 @@ const CardFace: React.FC<{
         </span>
       </div>
 
-      {/* Bottom editorial copy & minimal stack */}
-      <div className="relative z-10 p-5 pt-0 lg:p-6 lg:pt-0">
-        <h3 className="font-display text-[22px] font-bold leading-[1.15] tracking-tight text-[#E6EAF2] drop-shadow-sm lg:text-[26px]">
-          {item.name}
-        </h3>
+      {/* Dedicated dark editorial footer so typography is always high-contrast */}
+      <div className="relative z-10 shrink-0 border-t border-white/[0.08] bg-[#10141D] px-4 py-3 sm:px-5 sm:py-3.5 lg:px-6 lg:py-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="truncate font-display text-[18px] font-bold leading-tight tracking-tight text-[#E6EAF2] sm:text-[20px] lg:text-[22px]">
+            {item.name}
+          </h3>
+        </div>
 
-        <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-[#B4BCCB]/90 lg:text-[14px]">
+        <p className="mt-1 line-clamp-1 text-[12px] leading-relaxed text-[#B4BCCB] sm:text-[13px] lg:line-clamp-2">
           {getTeaser(item.description)}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center gap-1.5">
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           {visibleTags.map((tag) => (
             <span
               key={tag.name}
-              className="rounded-full border border-white/[0.08] bg-white/[0.06] px-2.5 py-0.5 font-mono text-[11px] text-[#E6EAF2]/85 backdrop-blur-sm"
+              className="rounded-full border border-white/[0.08] bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10px] text-[#E6EAF2]/90 sm:text-[11px]"
             >
               {tag.name}
             </span>
           ))}
           {item.tags.length > 3 && (
-            <span className="px-1 font-mono text-[11px] text-[#8A94A6]">
+            <span className="px-1 font-mono text-[10px] text-[#8A94A6] sm:text-[11px]">
               +{item.tags.length - 3}
             </span>
           )}
