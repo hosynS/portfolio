@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { github } from "../../assets";
+import { getNormalizedProjectImage } from "../../assets/normalized";
 
 const tagMarkerColors = [
   "text-[#7FA6F5]",
@@ -46,6 +47,7 @@ const CardFace: React.FC<{
   imgRef?: (node: HTMLImageElement | null) => void;
 }> = ({ item, isCentered, hovered, imgRef }) => {
   const visibleTags = item.tags.slice(0, 3);
+  const displayImage = getNormalizedProjectImage(item.image);
 
   return (
     <div
@@ -55,21 +57,20 @@ const CardFace: React.FC<{
           : "border-white/[0.09] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.75)]"
       }`}
     >
-      {/* Full-bleed imagery with inner parallax hook */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Normalized 16:10 screenshot / architecture diagram */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0B0D12]">
         <img
           ref={imgRef}
-          src={item.image}
+          src={displayImage}
           alt={item.name}
           loading="lazy"
           draggable={false}
-          className="h-full w-full select-none object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full select-none object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           style={{ willChange: "transform" }}
         />
 
-        {/* Cinematic vignette + bottom editorial scrim */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080A0E] via-[#080A0E]/55 to-[#080A0E]/25" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080A0E]/60 via-transparent to-transparent opacity-80" />
+        {/* Reduced bottom gradient so diagrams & UI remain clearly visible */}
+        <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-[#080A0E]/92 via-[#080A0E]/45 to-transparent" />
 
         {/* Subtle top specular rim light */}
         <div
@@ -221,12 +222,12 @@ export const ListCard: React.FC<{
     }}
     className="group relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#12161F] p-3 text-left text-[#E6EAF2] shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-colors active:scale-[0.99] hover:border-[#00B1B1]/40"
   >
-    <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-[#0B0D12]">
+    <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-[#0B0D12]">
       <img
-        src={item.image}
+        src={getNormalizedProjectImage(item.image)}
         alt=""
         loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
       />
       <span className="absolute left-1.5 top-1.5 rounded bg-[#0B0D12]/75 px-1.5 py-0.5 font-mono text-[10px] text-[#00B1B1] backdrop-blur-sm">
         {formatIndex(index)}
@@ -326,14 +327,14 @@ export const ProjectDetail: React.FC<{
             aria-labelledby="showcase-detail-title"
             className="relative z-10 flex max-h-[86vh] min-h-0 w-full max-w-3xl flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#11151E] text-[#E6EAF2] shadow-[0_40px_100px_rgba(0,0,0,0.8)]"
           >
-            {/* Full-bleed hero image header */}
+            {/* Hero image header */}
             <div className="relative h-[220px] w-full shrink-0 overflow-hidden bg-[#0B0D12] sm:h-[320px]">
               <img
-                src={item.image}
+                src={getNormalizedProjectImage(item.image)}
                 alt={item.name}
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-contain object-center"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11151E] via-[#11151E]/35 to-[#07090D]/40" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#11151E] to-transparent" />
 
               {activeIndex !== null && (
                 <div className="absolute left-5 top-5 z-20 rounded-full border border-white/10 bg-[#0B0D12]/65 px-3 py-1 font-mono text-[11px] tracking-[0.2em] text-[#00B1B1] backdrop-blur-md">
