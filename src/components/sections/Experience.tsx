@@ -48,6 +48,7 @@ const Experience = () => {
   );
   const total = allProjects.length;
   const maxIndex = Math.max(0, total - 1);
+  const imageRatiosRef = useRef<number[]>(allProjects.map(() => 1.6));
   const activeProject = activeIndex === null ? null : allProjects[activeIndex];
   const centeredProject = allProjects[centeredIndex] ?? allProjects[0];
 
@@ -125,14 +126,41 @@ const Experience = () => {
         setCenteredIndex(rounded);
       }
 
-      // Responsive cylinder geometry matched to wide cinema panels
+      // Responsive cylinder geometry with dynamic variable card widths
       const width = stageWidthRef.current;
-      const radius = width >= 1280 ? 2850 : width >= 1024 ? 2550 : 2100;
-      const angleStep = 0.27; // radians (~15.5 deg per panel)
+      const stageHeight =
+        width >= 1280 ? 320 : width >= 1024 ? 280 : width >= 640 ? 230 : 200;
+      const maxCardW = Math.min(860, width * 0.86);
+      const radius = width >= 1280 ? 2600 : width >= 1024 ? 2250 : 1850;
+      const cardGap = 28;
+
+      const cardWidths: number[] = [];
+      const baseAngles: number[] = [];
+      for (let i = 0; i < total; i++) {
+        const ratio = clamp(imageRatiosRef.current[i] ?? 1.6, 1.25, 2.7);
+        const w = clamp(Math.round(stageHeight * ratio), 300, maxCardW);
+        cardWidths[i] = w;
+        if (i === 0) {
+          baseAngles[i] = 0;
+        } else {
+          baseAngles[i] =
+            baseAngles[i - 1] +
+            (cardWidths[i - 1] / 2 + cardGap + w / 2) / radius;
+        }
+      }
+
+      const floorIdx = clamp(Math.floor(next), 0, maxIndex);
+      const ceilIdx = clamp(Math.ceil(next), 0, maxIndex);
+      const frac = next - floorIdx;
+      const centerAngle =
+        (baseAngles[floorIdx] ?? 0) * (1 - frac) +
+        (baseAngles[ceilIdx] ?? 0) * frac;
 
       for (let i = 0; i < total; i++) {
         const slot = slotRefs.current[i];
         if (!slot) continue;
+
+        slot.style.width = `${cardWidths[i]}px`;
 
         const offset = i - next;
         const absOffset = Math.abs(offset);
@@ -148,7 +176,7 @@ const Experience = () => {
         slot.style.visibility = "visible";
 
         if (reduceMotion) {
-          const x = offset * (width >= 1280 ? 760 : width >= 1024 ? 680 : 560);
+          const x = (baseAngles[i] - centerAngle) * radius;
           const opacity = clamp(1 - Math.max(0, absOffset - 1.8) * 0.65, 0, 1);
           slot.style.transform = `translate3d(calc(-50% + ${x.toFixed(
             1
@@ -159,13 +187,14 @@ const Experience = () => {
           continue;
         }
 
-        const theta = clamp(offset * angleStep, -1.25, 1.25);
+        const theta = clamp(baseAngles[i] - centerAngle, -1.25, 1.25);
+        const normOffset = Math.abs(theta) / 0.27;
         const x = radius * Math.sin(theta);
         // Concave 3D depth: center panel is hero, flanking panels curve gently inward & back
-        const z = -Math.pow(absOffset, 1.2) * 90;
+        const z = -Math.pow(normOffset, 1.2) * 90;
         const rotateY = -theta * (180 / Math.PI) * 0.95;
         const rotateZ = clamp(-velocity * 1.4, -3.5, 3.5);
-        const scale = 1 - Math.min(absOffset * 0.065, 0.24);
+        const scale = 1 - Math.min(normOffset * 0.065, 0.24);
         const opacity = clamp(1 - Math.max(0, absOffset - 2.3) * 0.65, 0, 1);
 
         slot.style.transform = `translate3d(calc(-50% + ${x.toFixed(
@@ -410,6 +439,9 @@ const Experience = () => {
                 }}
                 imgRef={(node) => {
                   imgRefs.current[index] = node;
+                }}
+                onImageRatio={(ratio) => {
+                  imageRatiosRef.current[index] = ratio;
                 }}
               />
             ))}

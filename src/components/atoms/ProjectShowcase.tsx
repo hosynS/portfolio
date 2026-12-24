@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { github } from "../../assets";
-import { getNormalizedProjectImage } from "../../assets/normalized";
 
 const tagMarkerColors = [
   "text-[#7FA6F5]",
@@ -45,9 +44,9 @@ const CardFace: React.FC<{
   isCentered: boolean;
   hovered: boolean;
   imgRef?: (node: HTMLImageElement | null) => void;
-}> = ({ item, isCentered, hovered, imgRef }) => {
+  onImageRatio?: (ratio: number) => void;
+}> = ({ item, isCentered, hovered, imgRef, onImageRatio }) => {
   const visibleTags = item.tags.slice(0, 3);
-  const displayImage = getNormalizedProjectImage(item.image);
 
   return (
     <div
@@ -57,14 +56,20 @@ const CardFace: React.FC<{
           : "border-white/[0.09] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.75)]"
       }`}
     >
-      {/* Top visual stage: 16:10 normalized screenshot/diagram with zero text overlay */}
-      <div className="relative min-h-0 flex-1 overflow-hidden bg-[#0B0D12]">
+      {/* Top visual stage: height is uniform across cards, width hugs the image */}
+      <div className="relative h-[200px] w-full shrink-0 overflow-hidden bg-[#0B0D12] sm:h-[230px] lg:h-[280px] xl:h-[320px]">
         <img
           ref={imgRef}
-          src={displayImage}
+          src={item.image}
           alt={item.name}
           loading="lazy"
           draggable={false}
+          onLoad={(e) => {
+            const { naturalWidth, naturalHeight } = e.currentTarget;
+            if (naturalWidth > 0 && naturalHeight > 0 && onImageRatio) {
+              onImageRatio(naturalWidth / naturalHeight);
+            }
+          }}
           className="h-full w-full select-none object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           style={{ willChange: "transform" }}
         />
@@ -147,6 +152,7 @@ export const ArcCard: React.FC<{
   onSelect: () => void;
   slotRef: (node: HTMLDivElement | null) => void;
   imgRef: (node: HTMLImageElement | null) => void;
+  onImageRatio: (ratio: number) => void;
 }> = ({
   item,
   isCentered,
@@ -157,6 +163,7 @@ export const ArcCard: React.FC<{
   onSelect,
   slotRef,
   imgRef,
+  onImageRatio,
 }) => {
   const spring = reduceMotion
     ? { duration: 0 }
@@ -165,8 +172,9 @@ export const ArcCard: React.FC<{
   return (
     <div
       ref={slotRef}
-      className="absolute left-1/2 top-1/2 h-[300px] w-[480px] max-w-[84vw] -translate-x-1/2 -translate-y-1/2 sm:h-[340px] sm:w-[540px] lg:h-[410px] lg:w-[660px] xl:h-[460px] xl:w-[740px]"
+      className="absolute left-1/2 top-1/2 max-w-[86vw] -translate-x-1/2 -translate-y-1/2"
       style={{
+        width: "520px",
         willChange: "transform, opacity",
         transformStyle: "preserve-3d",
       }}
@@ -192,6 +200,7 @@ export const ArcCard: React.FC<{
           isCentered={isCentered}
           hovered={hovered}
           imgRef={imgRef}
+          onImageRatio={onImageRatio}
         />
       </motion.button>
     </div>
@@ -221,7 +230,7 @@ export const ListCard: React.FC<{
   >
     <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-[#0B0D12]">
       <img
-        src={getNormalizedProjectImage(item.image)}
+        src={item.image}
         alt=""
         loading="lazy"
         className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
@@ -327,7 +336,7 @@ export const ProjectDetail: React.FC<{
             {/* Hero image header */}
             <div className="relative h-[220px] w-full shrink-0 overflow-hidden bg-[#0B0D12] sm:h-[320px]">
               <img
-                src={getNormalizedProjectImage(item.image)}
+                src={item.image}
                 alt={item.name}
                 className="h-full w-full object-contain object-center"
               />
