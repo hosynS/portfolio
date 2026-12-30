@@ -126,19 +126,19 @@ const Experience = () => {
         setCenteredIndex(rounded);
       }
 
-      // Responsive cylinder geometry with dynamic variable card widths
+      // Responsive cylinder geometry with nearly uniform ~16:10 panel sizes
       const width = stageWidthRef.current;
       const stageHeight =
-        width >= 1280 ? 320 : width >= 1024 ? 280 : width >= 640 ? 230 : 200;
-      const maxCardW = Math.min(860, width * 0.86);
-      const radius = width >= 1280 ? 2600 : width >= 1024 ? 2250 : 1850;
+        width >= 1280 ? 340 : width >= 1024 ? 300 : width >= 640 ? 240 : 210;
+      const maxCardW = Math.min(640, width * 0.84);
+      const radius = width >= 1280 ? 2400 : width >= 1024 ? 2100 : 1750;
       const cardGap = 28;
 
       const cardWidths: number[] = [];
       const baseAngles: number[] = [];
       for (let i = 0; i < total; i++) {
-        const ratio = clamp(imageRatiosRef.current[i] ?? 1.6, 1.25, 2.7);
-        const w = clamp(Math.round(stageHeight * ratio), 300, maxCardW);
+        const ratio = clamp(imageRatiosRef.current[i] ?? 1.6, 1.5, 1.83);
+        const w = clamp(Math.round(stageHeight * ratio), 320, maxCardW);
         cardWidths[i] = w;
         if (i === 0) {
           baseAngles[i] = 0;
@@ -412,7 +412,7 @@ const Experience = () => {
               transformStyle: "preserve-3d",
               touchAction: "pan-y",
             }}
-            className="relative h-[380px] w-full cursor-grab select-none overflow-hidden focus:outline-none active:cursor-grabbing lg:h-[470px] xl:h-[520px]"
+            className="relative h-[400px] w-full cursor-grab select-none overflow-hidden focus:outline-none active:cursor-grabbing lg:h-[490px] xl:h-[540px]"
           >
             {/* Subtle edge fade masks */}
             <div

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
 import { styles } from "../../constants/styles";
 import { navLinks } from "../../constants";
@@ -7,7 +8,7 @@ import { logo, menu, close } from "../../assets";
 import { config } from "../../constants/config";
 
 const Navbar = () => {
-  const [active, setActive] = useState<string | null>();
+  const [active, setActive] = useState<string>("");
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -20,17 +21,12 @@ const Navbar = () => {
         setScrolled(false);
         setActive("");
       }
-    };
 
-    window.addEventListener("scroll", handleScroll);
-
-    const navbarHighlighter = () => {
       const sections = document.querySelectorAll("section[id]");
-
       sections.forEach((current) => {
         const sectionId = current.getAttribute("id");
-        // @ts-ignore
-        const sectionHeight = current.offsetHeight;
+        if (!sectionId) return;
+        const sectionHeight = (current as HTMLElement).offsetHeight;
         const sectionTop =
           current.getBoundingClientRect().top - sectionHeight * 0.2;
 
@@ -40,13 +36,20 @@ const Navbar = () => {
       });
     };
 
-    window.addEventListener("scroll", navbarHighlighter);
-
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("scroll", navbarHighlighter);
     };
   }, []);
+
+  useEffect(() => {
+    if (!toggle) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setToggle(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [toggle]);
 
   return (
     <nav
@@ -67,11 +70,7 @@ const Navbar = () => {
           }}
         >
           <img src={logo} alt="logo" className="h-12 w-12 object-contain" />
-          <p
-            className={`flex cursor-pointer text-[18px] font-bold tracking-tight transition-colors ${
-              scrolled ? "text-[#E6EAF2]" : "text-[#E6EAF2]"
-            }`}
-          >
+          <p className="flex cursor-pointer text-[18px] font-bold tracking-tight text-[#E6EAF2] transition-colors">
             {config.html.title}
           </p>
         </Link>
@@ -81,24 +80,30 @@ const Navbar = () => {
             {navLinks.map((nav) => {
               const isActive = active === nav.id;
               return (
-                <li
-                  key={nav.id}
-                  className={`cursor-pointer text-[16px] font-medium transition-colors ${
-                    scrolled
-                      ? isActive
+                <li key={nav.id} className="relative py-1">
+                  <a
+                    href={`#${nav.id}`}
+                    className={`cursor-pointer text-[15px] font-medium transition-colors ${
+                      isActive
                         ? "font-semibold text-[#00B1B1]"
-                        : "text-[#8A94A6] hover:text-[#00B1B1]"
-                      : isActive
-                        ? "font-semibold text-[#00B1B1]"
-                        : "text-[#B4BCCB] hover:text-[#00B1B1]"
-                  }`}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
+                        : scrolled
+                          ? "text-[#8A94A6] hover:text-[#E6EAF2]"
+                          : "text-[#B4BCCB] hover:text-[#E6EAF2]"
+                    }`}
+                  >
+                    {nav.title}
+                  </a>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#00B1B1]"
+                    />
+                  )}
                 </li>
               );
             })}
           </ul>
-
         </div>
 
         <div className="flex flex-1 items-center justify-end gap-3 sm:hidden">
@@ -133,7 +138,7 @@ const Navbar = () => {
                       : "text-[#8A94A6]"
                   }`}
                   onClick={() => {
-                    setToggle(!toggle);
+                    setToggle(false);
                   }}
                 >
                   <a href={`#${nav.id}`}>{nav.title}</a>

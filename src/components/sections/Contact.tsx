@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { EarthCanvas } from "../canvas";
@@ -7,6 +7,7 @@ import { SectionWrapper } from "../../hoc";
 import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
+import { Magnetic } from "../atoms/ReactBits";
 import { DESKTOP_MOTION_QUERY, gsap } from "../../utils/gsap";
 
 const INITIAL_STATE = Object.fromEntries(
@@ -20,10 +21,15 @@ const emailjsConfig = {
 };
 
 const Contact = () => {
-  const formRef = useRef<React.LegacyRef<HTMLFormElement> | undefined>();
+  const formRef = useRef<HTMLFormElement>(null);
   const earthWrapRef = useRef<HTMLDivElement>(null);
   const [form, setForm] = useState(INITIAL_STATE);
   const [loading, setLoading] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -51,18 +57,30 @@ const Contact = () => {
     return () => mm.revert();
   }, []);
 
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(config.html.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      window.location.href = `mailto:${config.html.email}`;
+    }
+  };
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | undefined
   ) => {
     if (e === undefined) return;
     const { name, value } = e.target;
     setForm({ ...form, [name]: value });
+    if (status) setStatus(null);
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement> | undefined) => {
     if (e === undefined) return;
     e.preventDefault();
     setLoading(true);
+    setStatus(null);
 
     emailjs
       .send(
@@ -80,28 +98,31 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
-
+          setStatus({
+            type: "success",
+            message: "Message sent. I will get back to you soon.",
+          });
           setForm(INITIAL_STATE);
         },
-        (error) => {
+        () => {
           setLoading(false);
-
-          console.log(error);
-          alert("Something went wrong.");
+          setStatus({
+            type: "error",
+            message: `Could not send right now. You can reach me directly at ${config.html.email}.`,
+          });
         }
       );
   };
 
   return (
-    <div className={`-my-10 sm:my-0 mt-0 xl:mt-12 flex flex-col xl:flex-row xl:gap-10 gap-0 overflow-hidden`}>
+    <div className="-my-10 mt-0 flex flex-col gap-0 overflow-hidden sm:my-0 xl:mt-12 xl:flex-row xl:gap-10">
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
-        className="max-w-full flex-1 rounded-2xl bg-[#151A23] p-5 text-[#E6EAF2] shadow-2xl sm:p-8"
+        className="max-w-full flex-1 rounded-2xl border border-[#242C3A] bg-[#151A23] p-5 text-[#E6EAF2] shadow-2xl sm:p-8"
       >
         <Header useMotion={false} {...config.contact} />
 
-        <div className="mt-6 flex items-center gap-4">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
             href="https://www.linkedin.com/in/hosyn/"
             target="_blank"
@@ -112,8 +133,8 @@ const Contact = () => {
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="22"
-              height="22"
+              width="20"
+              height="20"
               fill="#00B1B1"
               viewBox="0 0 16 16"
             >
@@ -131,18 +152,38 @@ const Contact = () => {
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="22"
-              height="22"
+              width="20"
+              height="20"
               fill="#00B1B1"
               viewBox="0 0 16 16"
             >
               <path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.015.05.05 0 0 0-.052.025c-.14.249-.297.575-.406.833a12.19 12.19 0 0 0-3.658 0 8.958 8.958 0 0 0-.412-.833.051.051 0 0 0-.052-.025 13.236 13.236 0 0 0-3.257 1.015.041.041 0 0 0-.019.019C.533 5.78-.32 8.595.099 11.375a.06.06 0 0 0 .022.037 13.312 13.312 0 0 0 3.995 2.03.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.051.051 0 0 0-.01-.059.051.051 0 0 0-.017-.011 8.325 8.325 0 0 1-1.248-.595.05.05 0 0 1-.005-.084.034.034 0 0 1 .01-.007c.084-.063.168-.129.248-.195a.05.05 0 0 1 .052-.007c2.619 1.196 5.456 1.196 8.044 0a.05.05 0 0 1 .053.006c.08.066.164.132.248.195a.05.05 0 0 1-.004.084 8.203 8.203 0 0 1-1.249.594.05.05 0 0 0-.027.065c.236.465.51.908.817 1.328a.05.05 0 0 0 .056.02 13.3 13.3 0 0 0 4.001-2.03.05.05 0 0 0 .021-.037c.5-3.177-.838-5.967-2.548-8.45a.041.041 0 0 0-.019-.02m-8.198 6.06c-.789 0-1.438-.724-1.438-1.612s.637-1.612 1.438-1.612c.806 0 1.45.73 1.438 1.612 0 .888-.637 1.612-1.438 1.612m5.316 0c-.789 0-1.438-.724-1.438-1.612s.637-1.612 1.438-1.612c.806 0 1.45.73 1.438 1.612 0 .888-.632 1.612-1.438 1.612" />
             </svg>
           </a>
+
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="flex h-11 items-center gap-2 rounded-xl border border-[#242C3A] bg-[#1A212C] px-3.5 font-mono text-xs text-[#B4BCCB] transition-all duration-200 hover:border-[#00B1B1] hover:text-[#E6EAF2]"
+          >
+            <span>{copiedEmail ? "Copied!" : config.html.email}</span>
+            <svg
+              className="h-3.5 w-3.5 text-[#00B1B1]"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              {copiedEmail ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 13l4 4L19 7" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              )}
+            </svg>
+          </button>
         </div>
 
         <form
-          // @ts-expect-error
           ref={formRef}
           onSubmit={handleSubmit}
           className="mt-8 flex flex-col gap-6"
@@ -158,6 +199,7 @@ const Contact = () => {
                   {span}
                 </span>
                 <Component
+                  required
                   type={input === "email" ? "email" : "text"}
                   name={input}
                   value={form[`${input}`]}
@@ -169,18 +211,40 @@ const Contact = () => {
               </label>
             );
           })}
-          <button
-            type="submit"
-            className="w-fit rounded-xl bg-[#00B1B1] px-8 py-3 font-bold text-[#151A23] shadow-md outline-none transition-colors hover:bg-[#009999]"
-          >
-            {loading ? "Sending..." : "Send"}
-          </button>
+
+          <AnimatePresence>
+            {status && (
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                role={status.type === "error" ? "alert" : "status"}
+                className={`rounded-xl border px-4 py-3 text-sm ${
+                  status.type === "success"
+                    ? "border-[#00B1B1]/45 bg-[#00B1B1]/10 text-[#E6EAF2]"
+                    : "border-rose-400/40 bg-rose-500/10 text-rose-200"
+                }`}
+              >
+                {status.message}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <Magnetic>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-fit rounded-xl bg-[#00B1B1] px-8 py-3 font-bold text-[#0F1115] shadow-md outline-none transition-colors hover:bg-[#00C8C8] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {loading ? "Sending..." : "Send"}
+            </button>
+          </Magnetic>
         </form>
       </motion.div>
 
       <div
         ref={earthWrapRef}
-        className="h-[280px] sm:h-[350px] md:h-[420px] xl:h-auto xl:flex-1 w-full flex items-center justify-center overflow-hidden"
+        className="flex h-[280px] w-full items-center justify-center overflow-hidden sm:h-[350px] md:h-[420px] xl:h-auto xl:flex-1"
       >
         <EarthCanvas />
       </div>

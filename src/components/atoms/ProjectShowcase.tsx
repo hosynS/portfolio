@@ -56,8 +56,8 @@ const CardFace: React.FC<{
           : "border-white/[0.09] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.75)]"
       }`}
     >
-      {/* Top visual stage: height is uniform across cards, width hugs the image */}
-      <div className="relative h-[200px] w-full shrink-0 overflow-hidden bg-[#0B0D12] sm:h-[230px] lg:h-[280px] xl:h-[320px]">
+      {/* Top visual stage: uniform height across cards, width fits ~16:10 image */}
+      <div className="relative h-[210px] w-full shrink-0 overflow-hidden bg-[#0B0D12] sm:h-[240px] lg:h-[300px] xl:h-[340px]">
         <img
           ref={imgRef}
           src={item.image}
@@ -172,9 +172,9 @@ export const ArcCard: React.FC<{
   return (
     <div
       ref={slotRef}
-      className="absolute left-1/2 top-1/2 max-w-[86vw] -translate-x-1/2 -translate-y-1/2"
+      className="absolute left-1/2 top-1/2 max-w-[84vw] -translate-x-1/2 -translate-y-1/2"
       style={{
-        width: "520px",
+        width: "544px",
         willChange: "transform, opacity",
         transformStyle: "preserve-3d",
       }}
