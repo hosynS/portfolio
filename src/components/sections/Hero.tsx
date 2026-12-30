@@ -5,7 +5,7 @@ import { styles } from "../../constants/styles";
 import { ComputersCanvas, HeroWave } from "../canvas";
 import { config } from "../../constants/config";
 import { DESKTOP_MOTION_QUERY, gsap } from "../../utils/gsap";
-import { BlurText, Magnetic } from "../atoms/ReactBits";
+import { BlurText } from "../atoms/ReactBits";
 
 const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -109,48 +109,15 @@ const Hero = () => {
           </h1>
 
           <p
-            className={`${styles.heroSubText} mt-3 max-w-2xl font-medium leading-relaxed tracking-wide !text-[clamp(0.9rem,2.1vw,1.65rem)] text-[#B4BCCB]`}
+            className={`${styles.heroSubText} mt-4 max-w-none whitespace-nowrap font-medium leading-relaxed tracking-wide !text-[clamp(0.74rem,2.45vw,1.75rem)] text-[#B4BCCB]`}
           >
-            <BlurText text={subtitle} delay={0.28} stepDelay={0.035} />
+            <BlurText
+              text={subtitle}
+              delay={0.28}
+              stepDelay={0.035}
+              className="!flex-nowrap whitespace-nowrap"
+            />
           </p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto mt-6 flex flex-wrap items-center gap-3"
-          >
-            <Magnetic>
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-[#00B1B1] px-5 py-2.5 font-sans text-sm font-semibold text-[#0F1115] shadow-[0_8px_24px_rgba(0,177,177,0.28)] transition-colors hover:bg-[#00C8C8]"
-              >
-                Explore Projects
-                <svg
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2.2}
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
-              </a>
-            </Magnetic>
-            <Magnetic strength={0.16}>
-              <a
-                href="#contact"
-                className="inline-flex items-center rounded-full border border-white/15 bg-[#151A23]/75 px-5 py-2.5 font-sans text-sm font-medium text-[#E6EAF2] backdrop-blur-md transition-colors hover:border-[#00B1B1]/60 hover:text-[#00B1B1]"
-              >
-                Get in Touch
-              </a>
-            </Magnetic>
-          </motion.div>
         </div>
       </div>
 

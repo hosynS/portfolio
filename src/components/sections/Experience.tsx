@@ -126,19 +126,19 @@ const Experience = () => {
         setCenteredIndex(rounded);
       }
 
-      // Responsive cylinder geometry with nearly uniform ~16:10 panel sizes
+      // Responsive cylinder geometry: all cards match Waste Management RAG / BI-Solution-Hackathon (~1.83)
       const width = stageWidthRef.current;
       const stageHeight =
         width >= 1280 ? 340 : width >= 1024 ? 300 : width >= 640 ? 240 : 210;
       const maxCardW = Math.min(640, width * 0.84);
       const radius = width >= 1280 ? 2400 : width >= 1024 ? 2100 : 1750;
       const cardGap = 28;
+      const standardRatio = 2816 / 1536; // Waste Management RAG & BI-Solution-Hackathon ratio (~1.833)
 
       const cardWidths: number[] = [];
       const baseAngles: number[] = [];
       for (let i = 0; i < total; i++) {
-        const ratio = clamp(imageRatiosRef.current[i] ?? 1.6, 1.5, 1.83);
-        const w = clamp(Math.round(stageHeight * ratio), 320, maxCardW);
+        const w = clamp(Math.round(stageHeight * standardRatio), 320, maxCardW);
         cardWidths[i] = w;
         if (i === 0) {
           baseAngles[i] = 0;
