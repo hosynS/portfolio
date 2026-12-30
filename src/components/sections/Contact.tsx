@@ -14,6 +14,14 @@ const INITIAL_STATE = Object.fromEntries(
   Object.keys(config.contact.form).map((input) => [input, ""])
 );
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const COOLDOWN_MS = 30_000;
+const MAX_LENGTHS: Record<string, number> = {
+  name: 100,
+  email: 150,
+  message: 2000,
+};
+
 const emailjsConfig = {
   serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
   templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
@@ -23,7 +31,9 @@ const emailjsConfig = {
 const Contact = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const earthWrapRef = useRef<HTMLDivElement>(null);
+  const lastSentAtRef = useRef<number>(0);
   const [form, setForm] = useState(INITIAL_STATE);
+  const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [status, setStatus] = useState<{
@@ -77,26 +87,80 @@ const Contact = () => {
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement> | undefined) => {
-    if (e === undefined) return;
+    if (e === undefined || loading) return;
     e.preventDefault();
-    setLoading(true);
     setStatus(null);
+
+    if (honeypot.trim() !== "") {
+      setStatus({
+        type: "success",
+        message: "Message sent. I will get back to you soon.",
+      });
+      setForm(INITIAL_STATE);
+      return;
+    }
+
+    if (
+      lastSentAtRef.current > 0 &&
+      Date.now() - lastSentAtRef.current < COOLDOWN_MS
+    ) {
+      setStatus({
+        type: "error",
+        message: "Please wait a moment before sending another message.",
+      });
+      return;
+    }
+
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+
+    if (!name || !email || !message) {
+      setStatus({
+        type: "error",
+        message: "Please fill in your name, email, and message.",
+      });
+      return;
+    }
+
+    if (!EMAIL_REGEX.test(email)) {
+      setStatus({
+        type: "error",
+        message: "Please enter a valid email address.",
+      });
+      return;
+    }
+
+    if (
+      !emailjsConfig.serviceId ||
+      !emailjsConfig.templateId ||
+      !emailjsConfig.accessToken
+    ) {
+      setStatus({
+        type: "error",
+        message: `Contact form is unavailable right now. You can reach me directly at ${config.html.email}.`,
+      });
+      return;
+    }
+
+    setLoading(true);
 
     emailjs
       .send(
         emailjsConfig.serviceId,
         emailjsConfig.templateId,
         {
-          form_name: form.name,
+          form_name: name,
           to_name: config.html.fullName,
-          from_email: form.email,
+          from_email: email,
           to_email: config.html.email,
-          message: form.message,
+          message,
         },
         emailjsConfig.accessToken
       )
       .then(
         () => {
+          lastSentAtRef.current = Date.now();
           setLoading(false);
           setStatus({
             type: "success",
@@ -188,6 +252,16 @@ const Contact = () => {
           onSubmit={handleSubmit}
           className="mt-8 flex flex-col gap-6"
         >
+          <input
+            type="text"
+            name="website"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           {Object.keys(config.contact.form).map((input) => {
             const { span, placeholder } =
               config.contact.form[input as keyof typeof config.contact.form];
@@ -205,6 +279,7 @@ const Contact = () => {
                   value={form[`${input}`]}
                   onChange={handleChange}
                   placeholder={placeholder}
+                  maxLength={MAX_LENGTHS[input]}
                   className="rounded-lg border border-[#242C3A] bg-[#1A212C] px-5 py-3.5 font-medium text-[#E6EAF2] placeholder:text-[#6B7488] outline-none transition-colors focus:border-[#00B1B1] focus:ring-2 focus:ring-[#00B1B1]/20"
                   {...(input === "message" && { rows: 6 })}
                 />

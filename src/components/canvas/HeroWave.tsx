@@ -166,12 +166,18 @@ const HeroWave = () => {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: false,
-      alpha: false,
-      powerPreference: "high-performance",
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: false,
+        alpha: false,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      return;
+    }
+
     renderer.setClearColor(0x141922, 1);
     // LED squares are flat colour, so a capped DPR keeps the full-bleed noise cheap.
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -320,6 +326,12 @@ const HeroWave = () => {
     const handleVisibility = () => (document.hidden ? stop() : start());
     document.addEventListener("visibilitychange", handleVisibility);
 
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      stop();
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLost);
+
     start();
 
     return () => {
@@ -328,6 +340,7 @@ const HeroWave = () => {
       intersectionObserver.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       document.removeEventListener("visibilitychange", handleVisibility);
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
       geometry.dispose();
       material.dispose();
       renderer.dispose();

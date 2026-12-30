@@ -12,6 +12,7 @@ import {
   StarsCanvas,
 } from "./components";
 import CursorEffect from "./components/atoms/CursorEffect";
+import ErrorBoundary from "./components/atoms/ErrorBoundary";
 import { config } from "./constants/config";
 import { ScrollTrigger } from "./utils/gsap";
 
@@ -55,7 +56,7 @@ const PortfolioShell = () => (
     options={{ autoRaf: true, anchors: true, allowNestedScroll: true }}
   >
     <ScrollSyncAndProgress />
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <CursorEffect />
       <div className="relative z-0 overflow-x-clip bg-[#0F1115] text-[#E6EAF2]">
         <div className="bg-[#141922] bg-[radial-gradient(ellipse_at_top,rgba(0, 177, 177,0.10),transparent_65%)]">
@@ -81,7 +82,11 @@ const App = () => {
     }
   }, []);
 
-  return <PortfolioShell />;
+  return (
+    <ErrorBoundary>
+      <PortfolioShell />
+    </ErrorBoundary>
+  );
 };
 
 export default App;

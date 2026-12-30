@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 
 import CanvasLoader from "../layout/Loader";
+import ErrorBoundary from "../atoms/ErrorBoundary";
 import { useIsTouchDevice } from "../../hooks/useIsTouchDevice";
 
 const Computers: React.FC<{ isMobile: boolean; isTablet: boolean; autoRotate: boolean }> = ({ isMobile, isTablet, autoRotate }) => {
@@ -142,28 +143,30 @@ const ComputersCanvas = () => {
 
   return (
     <div className="absolute inset-x-0 top-[260px] sm:top-0 w-full h-[550px] sm:h-full max-h-[calc(100vh-270px)] sm:max-h-none">
-      <Canvas
-        frameloop="always"
-        shadows
-        dpr={[1, 2]}
-        camera={{ position: [20, 3, 5], fov: 25 }}
-        gl={{ preserveDrawingBuffer: true }}
-      >
-        <Suspense fallback={<CanvasLoader />}>
-          {/* OrbitControls captures all touch events and blocks scrolling.
-              Only render it on non-touch (mouse) devices. */}
-          {!isTouchDevice && (
-            <OrbitControls
-              enablePan={false}
-              enableZoom={false}
-              maxPolarAngle={Math.PI / 2}
-              minPolarAngle={Math.PI / 2}
-            />
-          )}
-          <Computers isMobile={isMobile} isTablet={isTablet} autoRotate />
-        </Suspense>
-        <Preload all />
-      </Canvas>
+      <ErrorBoundary fallback={null}>
+        <Canvas
+          frameloop="always"
+          shadows
+          dpr={[1, 2]}
+          camera={{ position: [20, 3, 5], fov: 25 }}
+          gl={{ preserveDrawingBuffer: true }}
+        >
+          <Suspense fallback={<CanvasLoader />}>
+            {/* OrbitControls captures all touch events and blocks scrolling.
+                Only render it on non-touch (mouse) devices. */}
+            {!isTouchDevice && (
+              <OrbitControls
+                enablePan={false}
+                enableZoom={false}
+                maxPolarAngle={Math.PI / 2}
+                minPolarAngle={Math.PI / 2}
+              />
+            )}
+            <Computers isMobile={isMobile} isTablet={isTablet} autoRotate />
+          </Suspense>
+          <Preload all />
+        </Canvas>
+      </ErrorBoundary>
     </div>
   );
 };

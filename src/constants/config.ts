@@ -43,7 +43,7 @@ type TConfig = {
 export const config: TConfig = {
   html: {
     title: "Hussain",
-    fullName: "Hussain",
+    fullName: "Hussain S.",
     email: "shosyn@outlook.com",
   },
   hero: {

@@ -6,6 +6,7 @@ import { ComputersCanvas, HeroWave } from "../canvas";
 import { config } from "../../constants/config";
 import { DESKTOP_MOTION_QUERY, gsap } from "../../utils/gsap";
 import { BlurText } from "../atoms/ReactBits";
+import ErrorBoundary from "../atoms/ErrorBoundary";
 
 const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -66,7 +67,9 @@ const Hero = () => {
       {/* z-0 · generative dot-matrix wave background */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 opacity-50">
-          <HeroWave />
+          <ErrorBoundary fallback={null}>
+            <HeroWave />
+          </ErrorBoundary>
         </div>
         <div
           aria-hidden="true"
