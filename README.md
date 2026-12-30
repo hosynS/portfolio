@@ -1,199 +1,109 @@
-# 3D Portfolio — Hussain
+# Hussain S. — Data & ML Engineer Portfolio
 
-## 🌐 Live Demo
+## Live Demo
 
-Explore the live demonstration of the project:
-[hosyns.github.io/portfolio](https://hosyns.github.io/portfolio/)
+**[hosyns.github.io/portfolio](https://hosyns.github.io/portfolio/)**
 
-## 📝 Description
+## Overview
 
-**3D Portfolio** is a premium, fully responsive portfolio website built with **React.js**,
-**Three.js**, and **Tailwind CSS**. It showcases projects, experience, technical skills, and
-certifications using interactive 3D elements and animations.
+Personal engineering portfolio for **Hussain S.** (Data & ML Engineer), built with **React 18**, **TypeScript**, **Three.js / React Three Fiber**, **GSAP**, **Lenis**, **Framer Motion**, and **Tailwind CSS**.
 
-<details><summary><b>Folder Structure</b></summary>
+### Key Sections & Features
+- **Hero**: Generative WebGL dot-matrix noise-wave shader (`HeroWave`) layered with an interactive 3D desktop setup (`ComputersCanvas`).
+- **About**: Engineering background across Data Engineering, MLOps, and Full-Stack development with scroll-synced parallax.
+- **Tech Skills**: Interactive orbital spider-web skill network with drag-to-spin inertia and hover/pin inspection (and a responsive grid on mobile).
+- **Projects**: 3D curved cylindrical project carousel with wheel/drag/keyboard navigation, detail modal, video demos, and GitHub source links.
+- **Contact**: EmailJS contact form (with input validation, honeypot, and submit cooldown), one-click email copy, LinkedIn/Discord links, and an interactive 3D Earth + starfield.
+- **Resilience & SEO**: Error boundaries and WebGL fallbacks on all 3D canvases so the site stays usable if WebGL is unavailable, plus JSON-LD `Person` structured data, Open Graph/Twitter tags, `robots.txt`, and `sitemap.xml`.
 
-```bash
-portfolio/
-├── reactjs18-3d-portfolio/   # Main React Vite App
-├   ├── src/
-├   ├   ├── App.tsx
-├   ├   ├── globals.css
-├   ├   ├── main.tsx
-├   ├   ├── vite.env.d.ts
-├   ├   ├── components/
-├   ├   ├   ├── atoms/
-├   ├   ├   ├   └── Header.tsx
-├   ├   ├   ├── canvas/
-├   ├   ├   ├   ├── Ball.tsx
-├   ├   ├   ├   ├── Computers.tsx
-├   ├   ├   ├   ├── Earth.tsx
-├   ├   ├   ├   ├── Stars.tsx
-├   ├   ├   ├   └── index.ts
-├   ├   ├   ├── layout/
-├   ├   ├   ├   ├── Loader.tsx
-├   ├   ├   ├   └── Navbar.tsx
-├   ├   ├   ├── sections/
-├   ├   ├   ├   ├── About.tsx
-├   ├   ├   ├   ├── Contact.tsx
-├   ├   ├   ├   ├── Experience.tsx
-├   ├   ├   ├   ├── Feedbacks.tsx
-├   ├   ├   ├   ├── Hero.tsx
-├   ├   ├   ├   ├── Tech.tsx
-├   ├   ├   ├   ├── Works.tsx
-├   ├   ├   ├   └── page.tsx
-├   ├   ├   └── index.ts
-├   ├   ├── constants/
-├   ├   ├   ├── config.ts
-├   ├   ├   ├── styles.ts
-├   ├   ├   └── index.ts
-├   ├   ├── hoc/
-├   ├   ├   ├── SectionWrapper.tsx
-├   ├   ├   └── index.ts
-├   ├   ├── utils/
-├   ├   ├   └── motion.ts
-├   ├   ├── types/
-├   ├   ├   └── index.d.ts
-├   ├   └── assets/
-├   ├       ├── company/
-├   ├       ├── tech/
-├   ├       └── index.ts
-├   ├── public/
-├   ├   ├── desktop_pc
-├   ├   ├── planet
-├   ├   ├── logo.png
-├   ├   └── logo.svg
-├   ├── .env
-├   ├── .gitignore
-├   ├── index.html
-├   ├── LICENSE
-├   ├── README.md
-├   ├── package.json
-├   └── vite.config.js
-├── package.json              # Root package.json (workspace scripts)
-└── how2run.txt               # Local notes
+<details><summary><b>Project Structure</b></summary>
+
+```text
+reactjs18-3d-portfolio/
+├── .github/workflows/deploy.yml   # GitHub Pages CI/CD
+├── public/
+│   ├── desktop_pc/                # 3D desktop GLTF model
+│   ├── planet/                    # 3D Earth GLTF model
+│   ├── logo.svg / logo.png
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── App.tsx                    # Root shell, Lenis smooth scroll, ErrorBoundary
+│   ├── main.tsx
+│   ├── globals.css
+│   ├── assets/                    # Project images, tech icons, demo videos
+│   ├── components/
+│   │   ├── atoms/                 # ErrorBoundary, Header, ProjectShowcase, CursorEffect, ReactBits, SpotlightCard
+│   │   ├── canvas/                # Computers, Earth, HeroWave, Stars, Ball
+│   │   ├── layout/                # Navbar, Loader
+│   │   └── sections/              # Hero, About, Tech, Experience (Projects), Contact
+│   ├── constants/                 # config.ts, styles.ts, index.ts
+│   ├── hoc/                       # SectionWrapper
+│   ├── hooks/                     # useIsTouchDevice
+│   ├── types/                     # TypeScript declarations
+│   └── utils/                     # gsap.ts, motion.ts
+├── index.html                     # SEO metadata, JSON-LD, noscript fallback
+├── package.json
+└── vite.config.js                 # Base path: /portfolio/
 ```
 
 </details>
 
-## 📖 Table of Contents
+## Tech Stack
 
-<details><summary>Table of Contents</summary>
+- **Core**: React 18, TypeScript, Vite
+- **3D & Shaders**: Three.js, `@react-three/fiber`, `@react-three/drei`, `maath`
+- **Animation & Scroll**: GSAP (`ScrollTrigger`), Lenis, Framer Motion
+- **Styling**: Tailwind CSS, PostCSS
+- **Contact**: `@emailjs/browser`
+- **Quality**: ESLint, Prettier, `tsc --noEmit`
 
-- [Live Demo](#-live-demo)
-- [Description](#-description)
-- [Technologies Used](#-technologies-used)
-- [Get Started](#-get-started)
-  - [Prerequisites](#-prerequisites)
-  - [Installation and Run Locally](#-installation-and-run-locally)
-  - [Scripts](#-scripts)
-- [Environment Variables](#-environment-variables)
-- [Deployment](#-deployment)
-- [Contact](#-contact-us)
-- [License](#-license)
+## Getting Started
 
-</details>
+### Prerequisites
+- Node.js (v18+)
+- npm
+- Git
 
-## ✨ Technologies Used
-
-<details><summary><b>3D Portfolio</b> is built using the following technologies:</summary>
-
-- [TypeScript](https://www.typescriptlang.org/): TypeScript is a typed superset of JavaScript that
-  compiles to plain JavaScript.
-- [Vite](https://vitejs.dev/): Vite is a build tool that aims to provide a faster and leaner
-  development experience for modern web projects.
-- [React.js](https://reactjs.org/): React is a free and open-source front-end JavaScript library for
-  building user interfaces.
-- [Three.js](https://threejs.org/): Three.js is a cross-browser JavaScript library used to create
-  and display animated 3D computer graphics in a web browser using WebGL.
-- [Framer Motion](https://www.framer.com/motion/): Framer Motion is a production-ready motion
-  library for React.
-- [Tailwind CSS](https://tailwindcss.com/): Tailwind CSS is a utility-first CSS framework for
-  rapidly building custom user interfaces.
-- [ESLint](https://eslint.org/): ESLint is a static code analysis tool for identifying problematic
-  patterns found in JavaScript code.
-- [Prettier](https://prettier.io/): Prettier is an opinionated code formatter.
-
-</details><br/>
-
-[![Technologies Used](https://skillicons.dev/icons?i=ts,vite,react,threejs,tailwind,github)](https://skillicons.dev)
-
-## 🧰 Get Started
-
-To get this project up and running in your development environment, follow these step-by-step
-instructions.
-
-### 📋 Prerequisites
-
-In order to install and run this project locally, you would need to have the following installed on
-your local machine.
-
-- [Node.js](https://nodejs.org/en/)
-- [NPM](https://www.npmjs.com/get-npm)
-- [Git](https://git-scm.com/downloads)
-
-### ⚙️ Installation and Run Locally
-
-**Step 0 (Configure EmailJS):**
-
-The contact form uses EmailJS to send client-side emails. You need to create a free account at
-[EmailJS](https://emailjs.com/) and set the environment variables in a `.env` file (see the
-[Environment Variables](#-environment-variables) section below).
-
-**Step 1 (Clone the Repo):**
-
-Download or clone this repo by using the link below:
+### Installation & Local Development
 
 ```bash
 git clone https://github.com/hosynS/portfolio.git
-```
-
-**Step 2 (Install Dependencies):**
-
-Execute the following command in the root directory of the repo to install root & project
-dependencies:
-
-```bash
+cd portfolio/reactjs18-3d-portfolio
 npm install
-```
-
-**Step 3 (Run the development server):**
-
-Run the development server using the root workspace script:
-
-```bash
 npm run dev
 ```
 
-_Note: The React application is configured with a base URL of `/portfolio/`. Once the server starts,
-navigate to `http://localhost:5173/portfolio/` to see your portfolio._
+Vite is configured with `base: "/portfolio/"`, so the local dev server serves at `http://localhost:5173/portfolio/`.
 
-## 🔒 Environment Variables
+### Available Scripts
 
-Create a `.env` file in the main project directory (`reactjs18-3d-portfolio/.env`) and add the
-following keys with your credentials from EmailJS:
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | Type-check (`tsc`) and build production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint with zero warnings allowed |
+| `npm run ts:check` | Run TypeScript type-checking (`tsc --noEmit`) |
+
+## Environment Variables
+
+Create `reactjs18-3d-portfolio/.env` for local development:
 
 ```env
 VITE_EMAILJS_SERVICE_ID=your_service_id
 VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_ACCESS_TOKEN=your_access_token
+VITE_EMAILJS_ACCESS_TOKEN=your_public_key
 ```
 
-## 🚀 Deployment
+## Deployment
 
-The portfolio is set up to automatically deploy to **GitHub Pages** using GitHub Actions workflows
-defined in `.github/workflows/deploy.yml`.
+Pushes to `main` trigger [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which builds `dist/` and deploys to GitHub Pages at **https://hosyns.github.io/portfolio/**.
 
-Every push to the `main` branch compiles the production bundle and deploys the update automatically
-to: **https://hosyns.github.io/portfolio/**
+For the contact form to work in production, add `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_ACCESS_TOKEN` under **GitHub → Settings → Secrets and variables → Actions → Repository secrets**.
 
-You can also run a manual build locally:
+## Contact
 
-```bash
-npm run build
-```
-
-## ✉️ Contact Us
-
-Feel free to reach out via email at: **shosyn@outlook.com** or connect with me on
-[LinkedIn](https://www.linkedin.com/in/hosyn/).
+- **Email**: [shosyn@outlook.com](mailto:shosyn@outlook.com)
+- **LinkedIn**: [linkedin.com/in/hosyn](https://www.linkedin.com/in/hosyn/)
+- **GitHub**: [github.com/hosynS](https://github.com/hosynS)
