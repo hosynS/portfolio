@@ -49,6 +49,7 @@ import kag from "./kag.png";
 import ragEngine from "./rag-engine.jpg";
 import creditScoring from "./credit-scoring.jpg";
 import misephoto from "./misephoto.png";
+import lens from "./lens.png";
 
 export {
   logo,
@@ -99,4 +100,5 @@ export {
   ragEngine,
   creditScoring,
   misephoto,
+  lens,
 };

@@ -49,6 +49,7 @@ import {
   ragEngine,
   creditScoring,
   misephoto,
+  lens,
 } from "../assets";
 
 // Import video demo files
@@ -93,6 +94,37 @@ const technologies: TTechnology[] = [
 ];
 
 const experiences = [
+  {
+    name: "LedgerLens",
+    description: `• Built a local-first financial data engineering prototype using synthetic banking data to ingest, standardize, validate, reconcile, and analyze financial datasets at 9,000+ records/sec.
+
+• Engineered CSV ingestion and standardization pipelines for accounts, transactions, payments, and ledger entries with Decimal precision, currency normalization, and ISO-8601 dates.
+
+• Implemented 21 deterministic validation controls to detect missing values, invalid formats, duplicates, and data defects, alongside deterministic payment-to-ledger reconciliation across references, amounts, currencies, and statuses.
+
+• Built SLA-prioritized exception management with reviewer notes, resolution tracking, and automated PDF/CSV audit reporting.
+
+• Architected a DuckDB and dbt Medallion data warehouse (Bronze, Silver, Gold layers) powering seven analytical marts.
+
+• Developed a FastAPI backend and a five-tab Streamlit operational workbench featuring AG Grid and Apache ECharts.
+
+• Integrated local AI via Ollama (Qwen 2.5:3b) with a deterministic rule-based fallback to explain existing exceptions and answer case-specific questions without driving core validation or reconciliation decisions.
+
+• Containerized local execution with Docker Compose and drafted Terraform/Azure infrastructure for a proposed hybrid cloud deployment (educational prototype; does not implement authenticated reviewer identities, API-enforced RBAC, or on-prem-only bank data isolation).`,
+    tags: [
+      { name: "DuckDB", color: "blue-text-gradient" },
+      { name: "dbt", color: "green-text-gradient" },
+      { name: "FastAPI", color: "pink-text-gradient" },
+      { name: "Streamlit", color: "blue-text-gradient" },
+      { name: "Docker", color: "green-text-gradient" },
+      { name: "Terraform", color: "pink-text-gradient" },
+      { name: "Ollama", color: "blue-text-gradient" },
+    ],
+    image: lens,
+    sourceCodeLink: "https://github.com/hosynS/ledger-lens.git",
+    icon: analytics,
+    iconBg: "#383E56",
+  },
   {
     name: "Financial & Policy RAG Engine",
     description: `• Built a stateful 5-node LangGraph workflow for caching, retrieval, quality grading, generation, and telemetry.
