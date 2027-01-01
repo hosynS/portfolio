@@ -126,13 +126,13 @@ const Experience = () => {
         setCenteredIndex(rounded);
       }
 
-      // Responsive cylinder geometry: all cards match Waste Management RAG / BI-Solution-Hackathon (~1.83)
+      // Responsive 3D gallery curve: subtle protruding center + balanced receding wings
       const width = stageWidthRef.current;
       const stageHeight =
         width >= 1280 ? 340 : width >= 1024 ? 300 : width >= 640 ? 240 : 210;
       const maxCardW = Math.min(640, width * 0.84);
-      const radius = width >= 1280 ? 2400 : width >= 1024 ? 2100 : 1750;
-      const cardGap = 28;
+      const radius = width >= 1280 ? 1950 : width >= 1024 ? 1700 : 1450;
+      const cardGap = 18;
       const standardRatio = 2816 / 1536; // Waste Management RAG & BI-Solution-Hackathon ratio (~1.833)
 
       const cardWidths: number[] = [];
@@ -188,20 +188,22 @@ const Experience = () => {
         }
 
         const theta = clamp(baseAngles[i] - centerAngle, -1.25, 1.25);
-        const normOffset = Math.abs(theta) / 0.27;
-        const x = radius * Math.sin(theta);
-        // Concave 3D depth: center panel is hero, flanking panels curve gently inward & back
-        const z = -Math.pow(normOffset, 1.2) * 90;
-        const rotateY = -theta * (180 / Math.PI) * 0.95;
+        const x = radius * Math.sin(theta) * 0.94;
+        // Symmetrical 3D gallery curve: center protrudes slightly forward; neighbors recede smoothly
+        const z = 38 - Math.pow(absOffset, 1.1) * 75;
+        const yOffset = -3 + Math.min(absOffset * 5, 14);
+        const rotateY = clamp(theta * (180 / Math.PI) * 0.85, -26, 26);
         const rotateZ = clamp(-velocity * 1.4, -3.5, 3.5);
-        const scale = 1 - Math.min(normOffset * 0.065, 0.24);
-        const opacity = clamp(1 - Math.max(0, absOffset - 2.3) * 0.65, 0, 1);
+        const scale = 1.03 - Math.min(absOffset * 0.065, 0.22);
+        const opacity = clamp(1 - Math.max(0, absOffset - 1.4) * 0.38, 0, 1);
 
         slot.style.transform = `translate3d(calc(-50% + ${x.toFixed(
           2
-        )}px), -50%, ${z.toFixed(2)}px) rotateY(${rotateY.toFixed(
+        )}px), calc(-50% + ${yOffset.toFixed(2)}px), ${z.toFixed(
           2
-        )}deg) rotateZ(${rotateZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        )}px) rotateY(${rotateY.toFixed(2)}deg) rotateZ(${rotateZ.toFixed(
+          2
+        )}deg) scale(${scale.toFixed(3)})`;
         slot.style.opacity = opacity.toFixed(3);
         slot.style.zIndex = String(100 - Math.round(absOffset * 10));
         slot.style.pointerEvents = opacity > 0.15 ? "auto" : "none";
@@ -407,12 +409,12 @@ const Experience = () => {
             onPointerDown={onStagePointerDown}
             onKeyDown={handleStageKeyDown}
             style={{
-              perspective: "1450px",
+              perspective: "1400px",
               perspectiveOrigin: "50% 50%",
               transformStyle: "preserve-3d",
               touchAction: "pan-y",
             }}
-            className="relative h-[400px] w-full cursor-grab select-none overflow-hidden focus:outline-none active:cursor-grabbing lg:h-[490px] xl:h-[540px]"
+            className="relative h-[420px] w-full cursor-grab select-none overflow-hidden focus:outline-none active:cursor-grabbing lg:h-[510px] xl:h-[560px]"
           >
             {/* Subtle edge fade masks */}
             <div

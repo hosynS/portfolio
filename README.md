@@ -1,4 +1,4 @@
-# Hussain S. — Data & ML Engineer Portfolio
+# Hussain S. — Portfolio
 
 ## Live Demo
 
@@ -6,7 +6,7 @@
 
 ## Overview
 
-Personal engineering portfolio for **Hussain S.** (Data & ML Engineer), built with **React 18**, **TypeScript**, **Three.js / React Three Fiber**, **GSAP**, **Lenis**, **Framer Motion**, and **Tailwind CSS**.
+Personal portfolio for **Hussain S.**, built with **React 18**, **TypeScript**, **Three.js / React Three Fiber**, **GSAP**, **Lenis**, **Framer Motion**, and **Tailwind CSS**.
 
 ### Key Sections & Features
 - **Hero**: Generative WebGL dot-matrix noise-wave shader (`HeroWave`) layered with an interactive 3D desktop setup (`ComputersCanvas`).
