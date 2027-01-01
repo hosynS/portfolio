@@ -25,7 +25,7 @@ const Certifications = () => {
       <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
         {config.sections.certifications.p}
       </p>
-      <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px]">
+      <h2 className="text-[#E7D7BA] font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px]">
         {config.sections.certifications.h2}
       </h2>
 
@@ -33,9 +33,9 @@ const Certifications = () => {
         {certifications.map((cert, index) => (
           <div
             key={index}
-            className="bg-tertiary p-5 rounded-2xl w-full sm:w-[300px] border border-[#1A241E]"
+            className="bg-tertiary p-5 rounded-2xl w-full sm:w-[300px] border border-[#2F4173]"
           >
-            <h3 className="text-white font-bold text-[18px]">{cert.title}</h3>
+            <h3 className="text-[#E7D7BA] font-bold text-[18px]">{cert.title}</h3>
             <p className="text-secondary text-[14px] mt-1">{cert.issuer}</p>
             <p className="text-secondary text-[12px] mt-1">{cert.date}</p>
             {cert.credentialId && (
@@ -49,14 +49,14 @@ const Certifications = () => {
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block text-[13px] text-blue-400 hover:underline"
+                  className="mt-3 inline-block text-[13px] text-[#F38C2B] hover:underline"
                 >
                   View Certificate ↗
                 </a>
               ) : (
                 <button
                   onClick={() => setSelected(cert)}
-                  className="mt-3 inline-block text-[13px] text-blue-400 hover:underline"
+                  className="mt-3 inline-block text-[13px] text-[#F38C2B] hover:underline"
                 >
                   View Certificate →
                 </button>
@@ -77,8 +77,8 @@ const Certifications = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 py-3 border-b border-[#1A241E]">
-              <h3 className="text-white font-semibold text-[15px] truncate pr-4">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-[#2F4173]">
+              <h3 className="text-[#E7D7BA] font-semibold text-[15px] truncate pr-4">
                 {selected.title}
               </h3>
               <div className="flex items-center gap-3 shrink-0">
@@ -89,14 +89,14 @@ const Certifications = () => {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-400 text-[12px] hover:underline"
+                  className="text-[#F38C2B] text-[12px] hover:underline"
                 >
                   Open ↗
                 </a>
                 <button
                   onClick={() => setSelected(null)}
                   aria-label="Close certificate"
-                  className="rounded p-1 text-white text-xl leading-none hover:text-[#B8C1B4]"
+                  className="rounded p-1 text-[#E7D7BA] text-xl leading-none hover:text-[#C9B89A]"
                 >
                   ✕
                 </button>

@@ -366,7 +366,7 @@ const Tech = () => {
           {/* Subtle radial ambience */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle_at_center,rgba(245,247,243,0.06)_0%,rgba(199,252,99,0.04)_45%,transparent_72%)] blur-xl"
+            className="pointer-events-none absolute h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle_at_center,rgba(231,215,186,0.08)_0%,rgba(243,140,43,0.06)_45%,transparent_72%)] blur-xl"
           />
 
           {/* Spider web rings & radial spoke lines */}
@@ -401,10 +401,10 @@ const Tech = () => {
                 }}
                 points={points}
                 fill="none"
-                stroke="#858F81"
+                stroke="#E7D7BA"
                 strokeWidth={1}
                 strokeDasharray={ringIdx === 0 ? "3 5" : undefined}
-                opacity={ringIdx === 0 ? 0.16 : 0.22}
+                opacity={ringIdx === 0 ? 0.16 : 0.24}
               />
             ))}
 
@@ -423,7 +423,7 @@ const Tech = () => {
                     y1={CY}
                     x2={node.x}
                     y2={node.y}
-                    stroke={isActive ? "#C7FC63" : "#858F81"}
+                    stroke={isActive ? "#F38C2B" : "#C9B89A"}
                     strokeWidth={isActive ? 2 : 1.25}
                     filter={isActive ? "url(#spider-glow)" : undefined}
                     opacity={isActive ? 0.95 : hasSelection ? 0.22 : 0.45}
@@ -436,7 +436,7 @@ const Tech = () => {
                     cx={CX + (node.x - CX) * 0.72}
                     cy={CY + (node.y - CY) * 0.72}
                     r={isActive ? 3 : 2}
-                    fill={isActive ? "#C7FC63" : "#858F81"}
+                    fill={isActive ? "#F38C2B" : "#C9B89A"}
                     opacity={isActive ? 0.95 : hasSelection ? 0.25 : 0.45}
                   />
                 </g>
@@ -452,15 +452,15 @@ const Tech = () => {
                 setPinnedTech(null);
               }
             }}
-            className={`relative z-20 flex h-32 w-32 flex-col items-center justify-center rounded-full border bg-[#060A08] p-4 text-center shadow-[0_0_40px_rgba(0,0,0,0.65)] transition-colors duration-200 lg:h-36 lg:w-36 ${
+            className={`relative z-20 flex h-32 w-32 flex-col items-center justify-center rounded-full border bg-[#141E3B] p-4 text-center shadow-[0_0_40px_rgba(0,0,0,0.45)] transition-colors duration-200 lg:h-36 lg:w-36 ${
               pinnedTech
-                ? "cursor-pointer border-[#C7FC63]/70"
-                : "border-[#B8C1B4]/60"
+                ? "cursor-pointer border-[#F38C2B]/80"
+                : "border-[#C9B89A]/60"
             }`}
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-2 animate-pulse rounded-full border border-[#858F81]/50"
+              className="pointer-events-none absolute -inset-2 animate-pulse rounded-full border border-[#A8977B]/50"
             />
             <AnimatePresence mode="wait">
               {activeTech ? (
@@ -478,7 +478,7 @@ const Tech = () => {
                     draggable={false}
                     className="h-11 w-11 object-contain lg:h-12 lg:w-12"
                   />
-                  <span className="font-mono text-xs font-semibold tracking-wide text-[#F5F7F3]">
+                  <span className="font-mono text-xs font-semibold tracking-wide text-[#E7D7BA]">
                     {activeTech.name}
                   </span>
                 </motion.div>
@@ -493,9 +493,9 @@ const Tech = () => {
                 >
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-[#C7FC63] shadow-[0_0_10px_rgba(199,252,99,0.85)]"
+                    className="h-1.5 w-1.5 rounded-full bg-[#F38C2B] shadow-[0_0_10px_rgba(243,140,43,0.85)]"
                   />
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F5F7F3] lg:text-[13px]">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E7D7BA] lg:text-[13px]">
                     Core
                     <br />
                     Stack
@@ -546,8 +546,8 @@ const Tech = () => {
                     aria-pressed={pinnedTech?.name === node.tech.name}
                     className={`group relative flex h-14 w-14 items-center justify-center rounded-full border transition-all duration-200 lg:h-16 lg:w-16 ${
                       isActive
-                        ? "border-[#C7FC63] bg-[#060A08] shadow-[0_0_24px_rgba(199,252,99,0.32)]"
-                        : "border-[#858F81]/60 bg-[#0A100D] shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:border-[#F5F7F3]"
+                        ? "border-[#F38C2B] bg-[#141E3B] shadow-[0_0_24px_rgba(243,140,43,0.4)]"
+                        : "border-[#C9B89A]/50 bg-[#141E3B] shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:border-[#E7D7BA]"
                     }`}
                   >
                     <img
@@ -560,8 +560,8 @@ const Tech = () => {
                     <span
                       className={`pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition-all duration-200 ${
                         isActive
-                          ? "border-[#C7FC63] bg-[#C7FC63] text-[#010302] shadow-md"
-                          : "border-[#858F81]/80 bg-[#060A08] text-[#F5F7F3] group-hover:border-[#F5F7F3]"
+                          ? "border-[#F38C2B] bg-[#F38C2B] text-[#0F172E] shadow-md"
+                          : "border-[#2F4173] bg-[#141E3B] text-[#E7D7BA] group-hover:border-[#E7D7BA]"
                       }`}
                     >
                       {node.tech.name}
@@ -583,16 +583,16 @@ const Tech = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.3, delay: index * 0.03 }}
-            className="flex items-center gap-3 rounded-xl border border-[#858F81]/40 bg-[#060A08]/90 px-3 py-2.5"
+            className="flex items-center gap-3 rounded-xl border border-[#2F4173] bg-[#141E3B]/90 px-3 py-2.5"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#010302] p-1.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E7D7BA]/15 bg-[#0F172E] p-1.5">
               <img
                 src={technology.icon}
                 alt={technology.name}
                 className="h-full w-full object-contain"
               />
             </div>
-            <p className="truncate font-mono text-xs font-medium text-[#F5F7F3]">
+            <p className="truncate font-mono text-xs font-medium text-[#E7D7BA]">
               {technology.name}
             </p>
           </motion.div>

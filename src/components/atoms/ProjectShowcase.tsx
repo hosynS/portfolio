@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { github } from "../../assets";
 
 const tagMarkerColors = [
-  "text-[#7FA6F5]",
-  "text-[#A98BE8]",
-  "text-[#4FD1AE]",
-  "text-[#F58FA8]",
+  "text-[#F38C2B]",
+  "text-[#E7D7BA]",
+  "text-[#FFA34D]",
+  "text-[#C9B89A]",
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -60,8 +60,8 @@ const CardFace: React.FC<{
     <div
       className={`group relative flex h-full w-full flex-col rounded-[22px] text-left transition-all duration-500 ${
         isLit
-          ? "shadow-[0_34px_90px_-18px_rgba(0,0,0,0.94),0_14px_34px_-12px_rgba(0,0,0,0.85),0_0_48px_-14px_rgba(199,252,99,0.22)]"
-          : "shadow-[0_26px_65px_-16px_rgba(0,0,0,0.86),0_10px_24px_-12px_rgba(0,0,0,0.75)]"
+          ? "shadow-[0_34px_90px_-18px_rgba(0,0,0,0.65),0_14px_34px_-12px_rgba(0,0,0,0.55),0_0_48px_-14px_rgba(243,140,43,0.28)]"
+          : "shadow-[0_26px_65px_-16px_rgba(0,0,0,0.55),0_10px_24px_-12px_rgba(0,0,0,0.45)]"
       }`}
     >
       {/* Curved canvas-glass clipPath definition */}
@@ -76,12 +76,12 @@ const CardFace: React.FC<{
       {/* Clipped curved-glass card body */}
       <div
         style={{ clipPath: `url(#${clipId})` }}
-        className="relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-b from-[#0A100D] via-[#050806] to-[#010302]"
+        className="relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-b from-[#141E3B] via-[#111A33] to-[#0F172E]"
       >
         {/* Cylindrical glass curvature shading (brighter center bow, softer edge falloff) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(90deg,rgba(1,3,2,0.52)_0%,rgba(245,247,243,0.03)_22%,rgba(245,247,243,0.08)_50%,rgba(245,247,243,0.03)_78%,rgba(1,3,2,0.52)_100%)] transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(90deg,rgba(15,23,46,0.52)_0%,rgba(231,215,186,0.03)_22%,rgba(231,215,186,0.08)_50%,rgba(231,215,186,0.03)_78%,rgba(15,23,46,0.52)_100%)] transition-opacity duration-500 ${
             isLit ? "opacity-100" : "opacity-75"
           }`}
         />
@@ -89,17 +89,17 @@ const CardFace: React.FC<{
         {/* Subtle diagonal studio key-light across the curved glass surface */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(120deg,rgba(245,247,243,0.07)_0%,transparent_36%,transparent_68%,rgba(199,252,99,0.06)_100%)] transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(120deg,rgba(231,215,186,0.07)_0%,transparent_36%,transparent_68%,rgba(243,140,43,0.08)_100%)] transition-opacity duration-500 ${
             isLit ? "opacity-100" : "opacity-60"
           }`}
         />
 
         {/* Top visual stage: uniform height across cards, width fits ~16:10 image */}
-        <div className="relative h-[210px] w-full shrink-0 overflow-hidden bg-[#010302] sm:h-[240px] lg:h-[300px] xl:h-[340px]">
+        <div className="relative h-[210px] w-full shrink-0 overflow-hidden bg-[#0F172E] sm:h-[240px] lg:h-[300px] xl:h-[340px]">
           {/* Ambient radial backlight behind the media */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(199,252,99,0.12),rgba(245,247,243,0.04)_48%,transparent_76%)] transition-opacity duration-500 ${
+            className={`pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(243,140,43,0.14),rgba(231,215,186,0.04)_48%,transparent_76%)] transition-opacity duration-500 ${
               isLit ? "opacity-100" : "opacity-45"
             }`}
           />
@@ -123,22 +123,22 @@ const CardFace: React.FC<{
           {/* Cinematic edge vignette for depth */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_54%,rgba(1,3,2,0.78)_100%)]"
+            className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_54%,rgba(15,23,46,0.78)_100%)]"
           />
 
           {/* Atmospheric bottom blend into the layered footer */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-[#060A08] via-[#060A08]/45 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-[#141E3B] via-[#141E3B]/45 to-transparent"
           />
 
           {/* Top-right expand indicator */}
           <span
             aria-hidden="true"
-            className={`absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full border bg-[#010302]/75 text-[#F5F7F3] shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(245,247,243,0.16)] backdrop-blur-md transition-all duration-300 ${
+            className={`absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full border bg-[#0F172E]/80 text-[#E7D7BA] shadow-[0_6px_18px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(231,215,186,0.16)] backdrop-blur-md transition-all duration-300 ${
               hovered
-                ? "translate-x-0.5 -translate-y-0.5 border-[#C7FC63]/70 bg-[#C7FC63]/20 text-[#C7FC63] shadow-[0_8px_22px_rgba(199,252,99,0.28),inset_0_1px_0_rgba(245,247,243,0.22)]"
-                : "border-[#F5F7F3]/15 opacity-85"
+                ? "translate-x-0.5 -translate-y-0.5 border-[#F38C2B]/70 bg-[#F38C2B]/20 text-[#F38C2B] shadow-[0_8px_22px_rgba(243,140,43,0.28),inset_0_1px_0_rgba(231,215,186,0.22)]"
+                : "border-[#E7D7BA]/15 opacity-85"
             }`}
           >
             <svg
@@ -158,30 +158,30 @@ const CardFace: React.FC<{
         </div>
 
         {/* Dedicated layered dark glass editorial footer */}
-        <div className="relative z-10 shrink-0 bg-gradient-to-b from-[#0A100D]/95 via-[#060A08]/98 to-[#010302] px-4 py-3 backdrop-blur-md sm:px-5 sm:py-3.5 lg:px-6 lg:py-4">
+        <div className="relative z-10 shrink-0 bg-gradient-to-b from-[#141E3B]/95 via-[#111A33]/98 to-[#0F172E] px-4 py-3 backdrop-blur-md sm:px-5 sm:py-3.5 lg:px-6 lg:py-4">
           {/* Luminous hairline divider */}
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent to-transparent transition-colors duration-500 ${
-              isLit ? "via-[#C7FC63]/45" : "via-[#F5F7F3]/[0.12]"
+              isLit ? "via-[#F38C2B]/55" : "via-[#E7D7BA]/[0.12]"
             }`}
           />
 
           {/* Subtle ambient corner glow inside footer */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(199,252,99,0.09),transparent_62%)] transition-opacity duration-500 ${
+            className={`pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(243,140,43,0.10),transparent_62%)] transition-opacity duration-500 ${
               isLit ? "opacity-100" : "opacity-0"
             }`}
           />
 
           <div className="relative flex items-baseline justify-between gap-3">
-            <h3 className="truncate font-display text-[18px] font-bold leading-tight tracking-tight text-[#F5F7F3] drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] sm:text-[20px] lg:text-[22px]">
+            <h3 className="truncate font-display text-[18px] font-bold leading-tight tracking-tight text-[#E7D7BA] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] sm:text-[20px] lg:text-[22px]">
               {item.name}
             </h3>
           </div>
 
-          <p className="relative mt-1 line-clamp-1 text-[12px] leading-relaxed text-[#B8C1B4] sm:text-[13px] lg:line-clamp-2">
+          <p className="relative mt-1 line-clamp-1 text-[12px] leading-relaxed text-[#C9B89A] sm:text-[13px] lg:line-clamp-2">
             {getTeaser(item.description)}
           </p>
 
@@ -189,13 +189,13 @@ const CardFace: React.FC<{
             {visibleTags.map((tag) => (
               <span
                 key={tag.name}
-                className="rounded-full border border-[#F5F7F3]/[0.09] bg-gradient-to-b from-[#F5F7F3]/[0.08] to-[#F5F7F3]/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-[#F5F7F3]/90 shadow-[inset_0_1px_0_rgba(245,247,243,0.08)] sm:text-[11px]"
+                className="rounded-full border border-[#E7D7BA]/[0.12] bg-gradient-to-b from-[#E7D7BA]/[0.09] to-[#E7D7BA]/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-[#E7D7BA]/95 shadow-[inset_0_1px_0_rgba(231,215,186,0.08)] sm:text-[11px]"
               >
                 {tag.name}
               </span>
             ))}
             {item.tags.length > 3 && (
-              <span className="px-1 font-mono text-[10px] text-[#858F81] sm:text-[11px]">
+              <span className="px-1 font-mono text-[10px] text-[#A8977B] sm:text-[11px]">
                 +{item.tags.length - 3}
               </span>
             )}
@@ -214,7 +214,7 @@ const CardFace: React.FC<{
           d={glassPath}
           fill="none"
           vectorEffect="non-scaling-stroke"
-          stroke={isLit ? "rgba(199, 252, 99, 0.55)" : "rgba(245, 247, 243, 0.11)"}
+          stroke={isLit ? "rgba(243, 140, 43, 0.65)" : "rgba(231, 215, 186, 0.14)"}
           strokeWidth={isLit ? 1.5 : 1}
           className="transition-colors duration-500"
         />
@@ -273,7 +273,7 @@ export const ArcCard: React.FC<{
         onBlur={() => onHover(false)}
         onClick={onSelect}
         aria-label={`View details for ${item.name}`}
-        className="block h-full w-full cursor-pointer rounded-[22px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7FC63]"
+        className="block h-full w-full cursor-pointer rounded-[22px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F38C2B]"
         animate={{
           y: hovered ? -14 : 0,
           scale: hovered ? 1.03 : 1,
@@ -312,18 +312,18 @@ export const ListCard: React.FC<{
       ease: EASE,
       delay: revealed ? Math.min(index * 0.04, 0.4) : 0,
     }}
-    className="group relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border border-[#F5F7F3]/[0.09] bg-gradient-to-br from-[#0B110E] via-[#060A08] to-[#010302] p-3 text-left text-[#F5F7F3] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(245,247,243,0.09)] transition-all duration-300 active:scale-[0.99] hover:border-[#C7FC63]/45 hover:shadow-[0_22px_48px_-12px_rgba(0,0,0,0.8),0_0_28px_-10px_rgba(199,252,99,0.2),inset_0_1px_0_rgba(245,247,243,0.14)]"
+    className="group relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border border-[#E7D7BA]/[0.12] bg-gradient-to-br from-[#141E3B] via-[#111A33] to-[#0F172E] p-3 text-left text-[#E7D7BA] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(231,215,186,0.09)] transition-all duration-300 active:scale-[0.99] hover:border-[#F38C2B]/55 hover:shadow-[0_22px_48px_-12px_rgba(0,0,0,0.55),0_0_28px_-10px_rgba(243,140,43,0.25),inset_0_1px_0_rgba(231,215,186,0.14)]"
   >
     {/* Subtle top specular highlight */}
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5F7F3]/20 to-transparent transition-colors duration-300 group-hover:via-[#C7FC63]/50"
+      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E7D7BA]/20 to-transparent transition-colors duration-300 group-hover:via-[#F38C2B]/55"
     />
 
-    <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-[#010302] ring-1 ring-inset ring-[#F5F7F3]/[0.08] shadow-[inset_0_2px_10px_rgba(0,0,0,0.65)]">
+    <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-[#0F172E] ring-1 ring-inset ring-[#E7D7BA]/[0.10] shadow-[inset_0_2px_10px_rgba(0,0,0,0.45)]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(199,252,99,0.10),transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(243,140,43,0.12),transparent_72%)]"
       />
       <img
         src={item.image}
@@ -333,27 +333,27 @@ export const ListCard: React.FC<{
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(1,3,2,0.72)_100%)]"
+        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(15,23,46,0.72)_100%)]"
       />
-      <span className="absolute left-1.5 top-1.5 z-20 rounded border border-[#F5F7F3]/10 bg-[#010302]/80 px-1.5 py-0.5 font-mono text-[10px] text-[#C7FC63] backdrop-blur-sm">
+      <span className="absolute left-1.5 top-1.5 z-20 rounded border border-[#E7D7BA]/15 bg-[#0F172E]/85 px-1.5 py-0.5 font-mono text-[10px] text-[#F38C2B] backdrop-blur-sm">
         {formatIndex(index)}
       </span>
     </div>
     <div className="min-w-0 flex-1">
-      <h3 className="truncate font-display text-[16px] font-bold text-[#F5F7F3]">
+      <h3 className="truncate font-display text-[16px] font-bold text-[#E7D7BA]">
         {item.name}
       </h3>
-      <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#858F81]">
+      <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#A8977B]">
         {getTeaser(item.description)}
       </p>
       {item.tags[0] && (
-        <span className="mt-1.5 inline-block font-mono text-[10px] uppercase tracking-wider text-[#C7FC63]/90">
+        <span className="mt-1.5 inline-block font-mono text-[10px] uppercase tracking-wider text-[#F38C2B]/95">
           {item.tags[0].name}
         </span>
       )}
     </div>
     <svg
-      className="h-4 w-4 shrink-0 text-[#858F81] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-[#C7FC63]"
+      className="h-4 w-4 shrink-0 text-[#A8977B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-[#F38C2B]"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
@@ -418,7 +418,7 @@ export const ProjectDetail: React.FC<{
             transition={{ duration: 0.3 }}
             onClick={onClose}
             aria-hidden="true"
-            className="absolute inset-0 bg-[#010302]/88 backdrop-blur-lg"
+            className="absolute inset-0 bg-[#0B1124]/88 backdrop-blur-lg"
           />
 
           {/* Expanded cinematic card */}
@@ -431,19 +431,19 @@ export const ProjectDetail: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-labelledby="showcase-detail-title"
-            className="relative z-10 flex max-h-[86vh] min-h-0 w-full max-w-3xl flex-col overflow-hidden rounded-[24px] border border-[#F5F7F3]/10 bg-[#060A08] text-[#F5F7F3] shadow-[0_40px_100px_rgba(0,0,0,0.85)]"
+            className="relative z-10 flex max-h-[86vh] min-h-0 w-full max-w-3xl flex-col overflow-hidden rounded-[24px] border border-[#E7D7BA]/15 bg-[#141E3B] text-[#E7D7BA] shadow-[0_40px_100px_rgba(0,0,0,0.65)]"
           >
             {/* Hero image header */}
-            <div className="relative h-[220px] w-full shrink-0 overflow-hidden bg-[#010302] sm:h-[320px]">
+            <div className="relative h-[220px] w-full shrink-0 overflow-hidden bg-[#0F172E] sm:h-[320px]">
               <img
                 src={item.image}
                 alt={item.name}
                 className="h-full w-full object-contain object-center"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#060A08] to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#141E3B] to-transparent" />
 
               {activeIndex !== null && (
-                <div className="absolute left-5 top-5 z-20 rounded-full border border-[#F5F7F3]/10 bg-[#010302]/70 px-3 py-1 font-mono text-[11px] tracking-[0.2em] text-[#C7FC63] backdrop-blur-md">
+                <div className="absolute left-5 top-5 z-20 rounded-full border border-[#E7D7BA]/15 bg-[#0F172E]/80 px-3 py-1 font-mono text-[11px] tracking-[0.2em] text-[#F38C2B] backdrop-blur-md">
                   {formatIndex(activeIndex)} / {String(totalCount).padStart(2, "0")}
                 </div>
               )}
@@ -453,7 +453,7 @@ export const ProjectDetail: React.FC<{
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="absolute right-4 top-4 z-30 rounded-full border border-[#F5F7F3]/20 bg-[#010302]/75 p-2.5 text-[#F5F7F3] backdrop-blur-md transition-all hover:scale-105 hover:border-[#C7FC63] hover:text-[#C7FC63]"
+                className="absolute right-4 top-4 z-30 rounded-full border border-[#E7D7BA]/20 bg-[#0F172E]/80 p-2.5 text-[#E7D7BA] backdrop-blur-md transition-all hover:scale-105 hover:border-[#F38C2B] hover:text-[#F38C2B]"
               >
                 <svg
                   className="h-5 w-5"
@@ -479,8 +479,8 @@ export const ProjectDetail: React.FC<{
               <div className="flex items-center gap-4">
                 {item.icon && (
                   <div
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F5F7F3]/10 shadow-sm"
-                    style={{ backgroundColor: item.iconBg || "#0B110E" }}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E7D7BA]/15 shadow-sm"
+                    style={{ backgroundColor: item.iconBg || "#0F172E" }}
                   >
                     <img
                       src={item.icon}
@@ -491,20 +491,20 @@ export const ProjectDetail: React.FC<{
                 )}
                 <h2
                   id="showcase-detail-title"
-                  className="font-display text-2xl font-bold text-[#F5F7F3] sm:text-3xl"
+                  className="font-display text-2xl font-bold text-[#E7D7BA] sm:text-3xl"
                 >
                   {item.name}
                 </h2>
               </div>
 
-              <div className="mt-5 space-y-2.5 text-[14px] leading-relaxed text-[#B8C1B4] sm:text-[15px]">
+              <div className="mt-5 space-y-2.5 text-[14px] leading-relaxed text-[#C9B89A] sm:text-[15px]">
                 {item.description.split("\n").map((line, i) => {
                   const trimmed = line.trim();
                   if (!trimmed) return null;
                   const cleanLine = trimmed.replace(/^[•\-*]\s*/, "");
                   return (
                     <div key={i} className="flex items-start gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7FC63]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F38C2B]" />
                       <span>{cleanLine}</span>
                     </div>
                   );
@@ -515,7 +515,7 @@ export const ProjectDetail: React.FC<{
                 {item.tags.map((tag, index) => (
                   <span
                     key={tag.name}
-                    className={`rounded-full border border-[#F5F7F3]/[0.08] bg-[#0B110E] px-3 py-1 font-mono text-[12px] font-medium ${
+                    className={`rounded-full border border-[#E7D7BA]/[0.12] bg-[#0F172E] px-3 py-1 font-mono text-[12px] font-medium ${
                       tagMarkerColors[index % tagMarkerColors.length]
                     }`}
                   >
@@ -526,14 +526,14 @@ export const ProjectDetail: React.FC<{
             </div>
 
             {/* Footer with Prev / Next + CTAs */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F5F7F3]/[0.08] bg-[#0A100D] px-6 py-4 sm:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E7D7BA]/[0.10] bg-[#0F172E] px-6 py-4 sm:px-8">
               {onNavigate ? (
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => onNavigate(-1)}
                     aria-label="Previous project"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F7F3]/10 bg-[#101814] text-[#F5F7F3] transition-colors hover:border-[#C7FC63] hover:text-[#C7FC63]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E7D7BA]/15 bg-[#141E3B] text-[#E7D7BA] transition-colors hover:border-[#F38C2B] hover:text-[#F38C2B]"
                   >
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -543,7 +543,7 @@ export const ProjectDetail: React.FC<{
                     type="button"
                     onClick={() => onNavigate(1)}
                     aria-label="Next project"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F7F3]/10 bg-[#101814] text-[#F5F7F3] transition-colors hover:border-[#C7FC63] hover:text-[#C7FC63]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E7D7BA]/15 bg-[#141E3B] text-[#E7D7BA] transition-colors hover:border-[#F38C2B] hover:text-[#F38C2B]"
                   >
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -560,9 +560,9 @@ export const ProjectDetail: React.FC<{
                     href={item.videoDemoLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-xl bg-[#C7FC63] px-5 py-2.5 font-sans text-sm font-semibold text-[#010302] shadow-sm transition-colors hover:bg-[#D5FD85]"
+                    className="flex items-center gap-2 rounded-xl bg-[#F38C2B] px-5 py-2.5 font-sans text-sm font-semibold text-[#0F172E] shadow-sm transition-colors hover:bg-[#FFA34D]"
                   >
-                    <svg className="h-4 w-4 fill-[#010302]" viewBox="0 0 24 24">
+                    <svg className="h-4 w-4 fill-[#0F172E]" viewBox="0 0 24 24">
                       <path d="M8 5v14l11-7z" />
                     </svg>
                     Watch Demo
@@ -572,7 +572,7 @@ export const ProjectDetail: React.FC<{
                   href={item.sourceCodeLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-xl border border-[#F5F7F3]/10 bg-[#101814] px-5 py-2.5 font-sans text-sm font-semibold text-[#F5F7F3] transition-colors hover:border-[#C7FC63]/50 hover:bg-[#16201A]"
+                  className="flex items-center gap-2 rounded-xl border border-[#E7D7BA]/15 bg-[#141E3B] px-5 py-2.5 font-sans text-sm font-semibold text-[#E7D7BA] transition-colors hover:border-[#F38C2B]/60 hover:bg-[#1B274A]"
                 >
                   <img
                     src={github}

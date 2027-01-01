@@ -123,7 +123,7 @@ const experiences = [
     image: lens,
     sourceCodeLink: "https://github.com/hosynS/ledger-lens.git",
     icon: analytics,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   },
   {
     name: "Financial & Policy RAG Engine",
@@ -152,7 +152,7 @@ const experiences = [
     image: ragEngine,
     sourceCodeLink: "https://github.com/hosynS/Financial-RAG.git",
     icon: robot,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   },
   {
     name: "Waste Management RAG",
@@ -177,7 +177,7 @@ const experiences = [
     image: misephoto,
     sourceCodeLink: "https://github.com/hosynS/mise-rag-project.git",
     icon: robot,
-    iconBg: "#C8D2E4",
+    iconBg: "#E7D7BA",
   },
   {
     name: "Credit Default Scorer",
@@ -206,7 +206,7 @@ const experiences = [
     image: creditScoring,
     sourceCodeLink: "https://github.com/hosynS/credit-scoring.git",
     icon: analytics,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   },
   {
     name: "Code-Keeper",
@@ -231,7 +231,7 @@ const experiences = [
     image: keep,
     sourceCodeLink: "https://github.com/hosynS/Code-Keeper",
     icon: analytics,
-    iconBg: "#C8D2E4",
+    iconBg: "#E7D7BA",
   },
   {
     name: "Orchestrator",
@@ -255,7 +255,7 @@ const experiences = [
     image: orc,
     sourceCodeLink: "https://github.com/hosynS/orchestrator",
     icon: statistics,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   },
   {
     name: "Cloud Design",
@@ -282,7 +282,7 @@ const experiences = [
     sourceCodeLink: "https://github.com/hosynS/cloud-design",
     videoDemoLink: cloudVideo,
     icon: analytics,
-    iconBg: "#C8D2E4",
+    iconBg: "#E7D7BA",
   },
   {
     name: "CRUD-MASTER",
@@ -306,7 +306,7 @@ const experiences = [
     image: crudm,
     sourceCodeLink: "https://github.com/hosynS/CRUD-MASTER",
     icon: statistics,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   },
   {
     name: "Buy-02",
@@ -333,7 +333,7 @@ const experiences = [
     sourceCodeLink: "https://github.com/hosynS/buy-02",
     videoDemoLink: buyVideo,
     icon: networkAdmin,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   },
   /*
   {
@@ -360,7 +360,7 @@ const experiences = [
     sourceCodeLink: "https://github.com/hosynS/real-time-forum",
     videoDemoLink: realtimeVideo,
     icon: developer,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   },
   */
   {
@@ -383,7 +383,7 @@ const experiences = [
     image: biHack,
     sourceCodeLink: "https://github.com/hosynS/bi-solution-hackathon-project",
     icon: analytics,
-    iconBg: "#C8D2E4",
+    iconBg: "#E7D7BA",
   },
   /*
   {
@@ -405,7 +405,7 @@ const experiences = [
     sourceCodeLink: "https://github.com/hosynS/Groupie-Tracker-Visualization.git",
     videoDemoLink: groupieVideo,
     icon: programmer,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   */
 ];
 
@@ -430,7 +430,7 @@ const projects: TProject[] = [
     sourceCodeLink: "https://github.com/hosynS/detecto.git",
     videoDemoLink: detectoVideo,
     icon: robot,
-    iconBg: "#C8D2E4",
+    iconBg: "#E7D7BA",
   },
   */
   {
@@ -456,7 +456,7 @@ const projects: TProject[] = [
     image: kag,
     sourceCodeLink: "https://github.com/hosynS/kaggletitanic.git",
     icon: statistics,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   },
   {
     name: "BI-Solution-Project",
@@ -483,7 +483,7 @@ const projects: TProject[] = [
     sourceCodeLink: "https://github.com/hosynS/bi-solution-course-project",
     videoDemoLink: biVideo,
     icon: robot,
-    iconBg: "#C8D2E4",
+    iconBg: "#E7D7BA",
   },
   /*
   {
@@ -505,7 +505,7 @@ const projects: TProject[] = [
     image: nlp,
     sourceCodeLink: "https://github.com/hosynS/nlp-scapper",
     icon: developer,
-    iconBg: "#383E56",
+    iconBg: "#0F172E",
   },
   */
   {
@@ -529,7 +529,7 @@ const projects: TProject[] = [
     sourceCodeLink: "https://github.com/hosynS/Wheat-Disease-Detection.git",
     videoDemoLink: wheatVideo,
     icon: analytics,
-    iconBg: "#C8D2E4",
+    iconBg: "#E7D7BA",
   },
 ];
 const certifications: TCertification[] = [

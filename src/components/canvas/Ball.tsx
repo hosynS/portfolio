@@ -21,7 +21,7 @@ const Ball = (props: { imgUrl: string }) => {
       <mesh castShadow receiveShadow scale={2.75}>
         <icosahedronGeometry args={[1, 1]} />
         <meshStandardMaterial
-          color="#F5F7F3"
+          color="#E7D7BA"
           polygonOffset
           polygonOffsetFactor={-5}
           flatShading

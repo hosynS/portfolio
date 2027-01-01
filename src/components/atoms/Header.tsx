@@ -16,12 +16,12 @@ export const Header: React.FC<IHeader> = ({ useMotion, p, h2 }) => {
 
   const Content = () => (
     <div className="space-y-1.5">
-      <p className={`${styles.sectionSubText} text-[#858F81]`}>{p}</p>
+      <p className={`${styles.sectionSubText} text-[#A8977B]`}>{p}</p>
       <h2 className={`${styles.sectionHeadText} tracking-tight`}>
-        <span className="text-[#F5F7F3]">{baseText}</span>
-        {hasTrailingDot && <span className="text-[#C7FC63]">.</span>}
+        <span className="text-[#E7D7BA]">{baseText}</span>
+        {hasTrailingDot && <span className="text-[#F38C2B]">.</span>}
       </h2>
-      <div className="h-[2px] w-14 rounded-full bg-gradient-to-r from-[#C7FC63] to-transparent" />
+      <div className="h-[2px] w-14 rounded-full bg-gradient-to-r from-[#F38C2B] to-transparent" />
     </div>
   );
 

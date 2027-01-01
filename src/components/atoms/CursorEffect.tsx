@@ -70,7 +70,7 @@ const CursorEffect = () => {
         marginTop: "-180px",
         borderRadius: "50%",
         background:
-          "radial-gradient(circle, rgba(241, 241, 241, 0.06) 0%, rgba(199, 193, 190, 0.03) 40%, transparent 70%)",
+          "radial-gradient(circle, rgba(231, 215, 186, 0.08) 0%, rgba(243, 140, 43, 0.04) 40%, transparent 70%)",
         pointerEvents: "none",
         zIndex: 30,
         opacity: 0,

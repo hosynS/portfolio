@@ -18,10 +18,10 @@ interface IServiceItem {
 const ServiceItem: React.FC<IServiceItem> = ({ index, title }) => (
   <motion.div
     variants={fadeIn("up", "spring", index * 0.08, 0.5)}
-    className="group flex flex-col border-t border-[#1A241E] pt-5 text-left transition-colors duration-300 hover:border-[#C7FC63]/60"
+    className="group flex flex-col border-t border-[#2F4173] pt-5 text-left transition-colors duration-300 hover:border-[#F38C2B]/80"
   >
-    <span className="mb-4 h-[2px] w-7 rounded-full bg-[#1A241E] transition-all duration-300 group-hover:w-12 group-hover:bg-[#C7FC63]" />
-    <h3 className="font-sans text-[17px] font-semibold leading-snug tracking-tight text-[#F5F7F3] transition-colors duration-200 group-hover:text-white">
+    <span className="mb-4 h-[2px] w-7 rounded-full bg-[#2F4173] transition-all duration-300 group-hover:w-12 group-hover:bg-[#F38C2B]" />
+    <h3 className="font-sans text-[17px] font-semibold leading-snug tracking-tight text-[#E7D7BA] transition-colors duration-200 group-hover:text-[#FFA34D]">
       {title}
     </h3>
   </motion.div>
@@ -62,7 +62,7 @@ const About = () => {
       initial={false}
       whileInView="show"
       viewport={{ once: true, amount: 0.2 }}
-      className="relative z-0 w-full bg-[#060A08] text-[#F5F7F3]"
+      className="relative z-0 w-full bg-[#141E3B] text-[#E7D7BA]"
     >
       <div className={`${styles.padding} mx-auto max-w-7xl`}>
         <span className="hash-span">&nbsp;</span>
@@ -77,7 +77,7 @@ const About = () => {
             ref={portraitRef}
             className="-ml-6 flex-shrink-0 self-start md:ml-0 md:self-auto"
           >
-            <div className="rounded-full border-2 border-[#1A241E] bg-[#F5F7F3] p-1 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+            <div className="rounded-full border-2 border-[#2F4173] bg-[#E7D7BA] p-1 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
               <img
                 src={personal}
                 alt="Hussain"
@@ -88,7 +88,7 @@ const About = () => {
 
           <motion.p
             variants={fadeIn("", "", 0.1, 1)}
-            className="max-w-3xl text-[17px] font-medium leading-[30px] text-[#F5F7F3] sm:text-[18px]"
+            className="max-w-3xl text-[17px] font-medium leading-[30px] text-[#E7D7BA] sm:text-[18px]"
           >
             {config.sections.about.content}
           </motion.p>

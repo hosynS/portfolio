@@ -12,7 +12,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = "",
-  spotlightColor = "rgba(199, 252, 99, 0.14)",
+  spotlightColor = "rgba(243, 140, 43, 0.16)",
   onMouseMove,
   onMouseLeave,
   ...props
@@ -40,7 +40,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-2xl border border-[#1A241E] bg-[#0B110E]/75 backdrop-blur-md transition-colors duration-300 hover:border-[#C7FC63]/45 ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-[#2F4173] bg-[#141E3B]/80 backdrop-blur-md transition-colors duration-300 hover:border-[#F38C2B]/55 ${className}`}
       {...props}
     >
       <div
