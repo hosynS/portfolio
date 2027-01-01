@@ -11,8 +11,8 @@
 }
 
 body {
-  background-color: #0f1115;
-  color: #e6eaf2;
+  background-color: #010302;
+  color: #f5f7f3;
   color-scheme: dark;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -24,9 +24,9 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid #00B1B1;
+  outline: 3px solid #C7FC63;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(0, 177, 177, 0.35);
+  box-shadow: 0 0 0 6px rgba(199, 252, 99, 0.35);
 }
 
 /* Override Three.js OrbitControls inline touch-action: none.
@@ -56,32 +56,32 @@ canvas {
 }
 
 .black-gradient {
-  background: #0b0d12; /* fallback for old browsers */
+  background: #010302; /* fallback for old browsers */
   background: -webkit-linear-gradient(
     to right,
-    #2e3849,
-    #0b0d12
+    #141d18,
+    #010302
   ); /* Chrome 10-25, Safari 5.1-6 */
   background: linear-gradient(
     to right,
-    #2e3849,
-    #0b0d12
+    #141d18,
+    #010302
   ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
 }
 
 .hexagon-bg {
-  background: rgba(21, 26, 35, 0.85);
-  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5), inset 0px 1px 1px rgba(230, 234, 242, 0.08);
-  border: 1px solid #242c3a;
+  background: rgba(6, 10, 8, 0.85);
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5), inset 0px 1px 1px rgba(245, 247, 243, 0.08);
+  border: 1px solid #1A241E;
 }
 
 .violet-gradient {
-  background: #00B1B1;
-  background: linear-gradient(-90deg, #00B1B1 0%, rgba(0, 177, 177, 0) 100%);
+  background: #C7FC63;
+  background: linear-gradient(-90deg, #C7FC63 0%, rgba(199, 252, 99, 0) 100%);
   background: -webkit-linear-gradient(
     -90deg,
-    #00B1B1 0%,
-    rgba(0, 177, 177, 0) 100%
+    #C7FC63 0%,
+    rgba(199, 252, 99, 0) 100%
   );
 }
 
@@ -250,15 +250,15 @@ canvas {
   width: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #151a23;
+  background: #060a08;
   border-radius: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #2e3849;
+  background: #1a241e;
   border-radius: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #00B1B1;
+  background: #C7FC63;
 }
 
 /* Orbital constellation animations for Tech Skills */

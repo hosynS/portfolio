@@ -8,7 +8,7 @@ const Loader = () => {
         <p
           style={{
             fontSize: 14,
-            color: "#e6eaf2",
+            color: "#f5f7f3",
             fontWeight: 800,
             marginTop: 40,
           }}

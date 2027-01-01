@@ -43,7 +43,7 @@ const ScrollSyncAndProgress = () => {
     >
       <div
         ref={progressRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-[#00B1B1] via-[#E6EAF2] to-[#00B1B1]"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#C7FC63] via-[#F5F7F3] to-[#C7FC63]"
         style={{ transform: "scaleX(0)" }}
       />
     </div>
@@ -58,8 +58,8 @@ const PortfolioShell = () => (
     <ScrollSyncAndProgress />
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <CursorEffect />
-      <div className="relative z-0 overflow-x-clip bg-[#0F1115] text-[#E6EAF2]">
-        <div className="bg-[#141922] bg-[radial-gradient(ellipse_at_top,rgba(0, 177, 177,0.10),transparent_65%)]">
+      <div className="relative z-0 overflow-x-clip bg-[#010302] text-[#F5F7F3]">
+        <div className="bg-[#010302] bg-[radial-gradient(ellipse_at_top,rgba(199,252,99,0.08),transparent_65%)]">
           <Navbar />
           <Hero />
         </div>

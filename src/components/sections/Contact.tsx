@@ -182,7 +182,7 @@ const Contact = () => {
     <div className="-my-10 mt-0 flex flex-col gap-0 overflow-hidden sm:my-0 xl:mt-12 xl:flex-row xl:gap-10">
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
-        className="max-w-full flex-1 rounded-2xl border border-[#242C3A] bg-[#151A23] p-5 text-[#E6EAF2] shadow-2xl sm:p-8"
+        className="max-w-full flex-1 rounded-2xl border border-[#1A241E] bg-[#060A08] p-5 text-[#F5F7F3] shadow-2xl sm:p-8"
       >
         <Header useMotion={false} {...config.contact} />
 
@@ -191,7 +191,7 @@ const Contact = () => {
             href="https://www.linkedin.com/in/hosyn/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#242C3A] bg-[#1A212C] transition-all duration-300 hover:scale-105 hover:border-[#00B1B1] hover:bg-[#1F2733]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#1A241E] bg-[#0B110E] transition-all duration-300 hover:scale-105 hover:border-[#C7FC63] hover:bg-[#101814]"
             aria-label="LinkedIn"
             title="LinkedIn"
           >
@@ -199,7 +199,7 @@ const Contact = () => {
               xmlns="http://www.w3.org/2000/svg"
               width="20"
               height="20"
-              fill="#00B1B1"
+              fill="#C7FC63"
               viewBox="0 0 16 16"
             >
               <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zM4.943 13.394V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
@@ -210,7 +210,7 @@ const Contact = () => {
             href="https://discord.com/users/1208099151389138947"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#242C3A] bg-[#1A212C] transition-all duration-300 hover:scale-105 hover:border-[#00B1B1] hover:bg-[#1F2733]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#1A241E] bg-[#0B110E] transition-all duration-300 hover:scale-105 hover:border-[#C7FC63] hover:bg-[#101814]"
             aria-label="Discord"
             title="Discord"
           >
@@ -218,7 +218,7 @@ const Contact = () => {
               xmlns="http://www.w3.org/2000/svg"
               width="20"
               height="20"
-              fill="#00B1B1"
+              fill="#C7FC63"
               viewBox="0 0 16 16"
             >
               <path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.015.05.05 0 0 0-.052.025c-.14.249-.297.575-.406.833a12.19 12.19 0 0 0-3.658 0 8.958 8.958 0 0 0-.412-.833.051.051 0 0 0-.052-.025 13.236 13.236 0 0 0-3.257 1.015.041.041 0 0 0-.019.019C.533 5.78-.32 8.595.099 11.375a.06.06 0 0 0 .022.037 13.312 13.312 0 0 0 3.995 2.03.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.051.051 0 0 0-.01-.059.051.051 0 0 0-.017-.011 8.325 8.325 0 0 1-1.248-.595.05.05 0 0 1-.005-.084.034.034 0 0 1 .01-.007c.084-.063.168-.129.248-.195a.05.05 0 0 1 .052-.007c2.619 1.196 5.456 1.196 8.044 0a.05.05 0 0 1 .053.006c.08.066.164.132.248.195a.05.05 0 0 1-.004.084 8.203 8.203 0 0 1-1.249.594.05.05 0 0 0-.027.065c.236.465.51.908.817 1.328a.05.05 0 0 0 .056.02 13.3 13.3 0 0 0 4.001-2.03.05.05 0 0 0 .021-.037c.5-3.177-.838-5.967-2.548-8.45a.041.041 0 0 0-.019-.02m-8.198 6.06c-.789 0-1.438-.724-1.438-1.612s.637-1.612 1.438-1.612c.806 0 1.45.73 1.438 1.612 0 .888-.637 1.612-1.438 1.612m5.316 0c-.789 0-1.438-.724-1.438-1.612s.637-1.612 1.438-1.612c.806 0 1.45.73 1.438 1.612 0 .888-.632 1.612-1.438 1.612" />
@@ -228,11 +228,11 @@ const Contact = () => {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="flex h-11 items-center gap-2 rounded-xl border border-[#242C3A] bg-[#1A212C] px-3.5 font-mono text-xs text-[#B4BCCB] transition-all duration-200 hover:border-[#00B1B1] hover:text-[#E6EAF2]"
+            className="flex h-11 items-center gap-2 rounded-xl border border-[#1A241E] bg-[#0B110E] px-3.5 font-mono text-xs text-[#B8C1B4] transition-all duration-200 hover:border-[#C7FC63] hover:text-[#F5F7F3]"
           >
             <span>{copiedEmail ? "Copied!" : config.html.email}</span>
             <svg
-              className="h-3.5 w-3.5 text-[#00B1B1]"
+              className="h-3.5 w-3.5 text-[#C7FC63]"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -269,7 +269,7 @@ const Contact = () => {
 
             return (
               <label key={input} className="flex flex-col">
-                <span className="mb-2.5 text-sm font-semibold text-[#E6EAF2]">
+                <span className="mb-2.5 text-sm font-semibold text-[#F5F7F3]">
                   {span}
                 </span>
                 <Component
@@ -280,7 +280,7 @@ const Contact = () => {
                   onChange={handleChange}
                   placeholder={placeholder}
                   maxLength={MAX_LENGTHS[input]}
-                  className="rounded-lg border border-[#242C3A] bg-[#1A212C] px-5 py-3.5 font-medium text-[#E6EAF2] placeholder:text-[#6B7488] outline-none transition-colors focus:border-[#00B1B1] focus:ring-2 focus:ring-[#00B1B1]/20"
+                  className="rounded-lg border border-[#1A241E] bg-[#0B110E] px-5 py-3.5 font-medium text-[#F5F7F3] placeholder:text-[#646E60] outline-none transition-colors focus:border-[#C7FC63] focus:ring-2 focus:ring-[#C7FC63]/20"
                   {...(input === "message" && { rows: 6 })}
                 />
               </label>
@@ -296,7 +296,7 @@ const Contact = () => {
                 role={status.type === "error" ? "alert" : "status"}
                 className={`rounded-xl border px-4 py-3 text-sm ${
                   status.type === "success"
-                    ? "border-[#00B1B1]/45 bg-[#00B1B1]/10 text-[#E6EAF2]"
+                    ? "border-[#C7FC63]/45 bg-[#C7FC63]/10 text-[#F5F7F3]"
                     : "border-rose-400/40 bg-rose-500/10 text-rose-200"
                 }`}
               >
@@ -309,7 +309,7 @@ const Contact = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-fit rounded-xl bg-[#00B1B1] px-8 py-3 font-bold text-[#0F1115] shadow-md outline-none transition-colors hover:bg-[#00C8C8] disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-fit rounded-xl bg-[#C7FC63] px-8 py-3 font-bold text-[#010302] shadow-md outline-none transition-colors hover:bg-[#D5FD85] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Sending..." : "Send"}
             </button>

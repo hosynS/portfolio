@@ -62,7 +62,7 @@ const Hero = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative mx-auto h-screen w-full overflow-hidden bg-[#141922]"
+      className="relative mx-auto h-screen w-full overflow-hidden bg-[#010302]"
     >
       {/* z-0 · generative dot-matrix wave background */}
       <div className="absolute inset-0 z-0">
@@ -76,7 +76,7 @@ const Hero = () => {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at top, rgba(230,234,242,0.06), transparent 65%)",
+              "radial-gradient(ellipse at top, rgba(245,247,243,0.05), transparent 65%)",
           }}
         />
         <div
@@ -84,7 +84,7 @@ const Hero = () => {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, #141922 0%, rgba(20,25,34,0) 22%, rgba(20,25,34,0) 78%, #141922 100%)",
+              "linear-gradient(to bottom, #010302 0%, rgba(1,3,2,0) 22%, rgba(1,3,2,0) 78%, #010302 100%)",
           }}
         />
       </div>
@@ -94,25 +94,25 @@ const Hero = () => {
         className={`pointer-events-none absolute inset-0 top-[115px] z-10 mx-auto max-w-7xl ${styles.paddingX} flex flex-row items-start gap-5`}
       >
         <div className="mt-5 flex flex-col items-center justify-center">
-          <div className="h-4 w-4 rounded-full bg-[#E6EAF2] shadow-[0_0_12px_rgba(230,234,242,0.45)]" />
+          <div className="h-4 w-4 rounded-full bg-[#F5F7F3] shadow-[0_0_12px_rgba(245,247,243,0.45)]" />
           <div className="violet-gradient h-40 w-[2px] sm:h-80" />
         </div>
 
         <div className="max-w-none">
-          <h1 className={`${styles.heroHeadText} tracking-tight text-[#E6EAF2]`}>
+          <h1 className={`${styles.heroHeadText} tracking-tight text-[#F5F7F3]`}>
             <BlurText text="Hi, I'm" stepDelay={0.07} />{" "}
             <motion.span
               initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-block bg-gradient-to-r from-[#E6EAF2] via-[#00B1B1] to-[#E6EAF2] bg-clip-text text-transparent"
+              className="inline-block bg-gradient-to-r from-[#F5F7F3] via-[#C7FC63] to-[#F5F7F3] bg-clip-text text-transparent"
             >
               {config.hero.name}
             </motion.span>
           </h1>
 
           <p
-            className={`${styles.heroSubText} mt-4 max-w-none whitespace-nowrap font-medium leading-relaxed tracking-wide !text-[clamp(0.74rem,2.45vw,1.75rem)] text-[#B4BCCB]`}
+            className={`${styles.heroSubText} mt-4 max-w-none whitespace-nowrap font-medium leading-relaxed tracking-wide !text-[clamp(0.74rem,2.45vw,1.75rem)] text-[#B8C1B4]`}
           >
             <BlurText
               text={subtitle}
@@ -132,7 +132,7 @@ const Hero = () => {
       {/* Blend the canvas into the charcoal hero background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-32 bg-gradient-to-t from-[#141922] via-[#141922]/60 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-32 bg-gradient-to-t from-[#010302] via-[#010302]/60 to-transparent"
       />
 
       <div
@@ -140,7 +140,7 @@ const Hero = () => {
         className="absolute bottom-10 z-10 flex w-full items-center justify-center"
       >
         <a href="#about" aria-label="Scroll to About section">
-          <div className="flex h-[64px] w-[35px] items-start justify-center rounded-3xl border-2 border-[#8A94A6] p-2 transition-colors hover:border-[#E6EAF2]">
+          <div className="flex h-[64px] w-[35px] items-start justify-center rounded-3xl border-2 border-[#858F81] p-2 transition-colors hover:border-[#F5F7F3]">
             <motion.div
               animate={{
                 y: [0, 24, 0],
@@ -150,7 +150,7 @@ const Hero = () => {
                 repeat: Infinity,
                 repeatType: "loop",
               }}
-              className="mb-1 h-3 w-3 rounded-full bg-[#E6EAF2]"
+              className="mb-1 h-3 w-3 rounded-full bg-[#F5F7F3]"
             />
           </div>
         </a>

@@ -178,7 +178,7 @@ const HeroWave = () => {
       return;
     }
 
-    renderer.setClearColor(0x141922, 1);
+    renderer.setClearColor(0x010302, 1);
     // LED squares are flat colour, so a capped DPR keeps the full-bleed noise cheap.
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
@@ -200,11 +200,11 @@ const HeroWave = () => {
       uDither: { value: 0.15 },
       uMouseStrength: { value: 0.5 },
       uScrollShift: { value: 1.0 },
-      uColorBg: { value: new THREE.Color("#141922") },
-      uColorIdle: { value: new THREE.Color("#1A212C") },
-      uColorSlate: { value: new THREE.Color("#2C3542") },
-      uColorTeal: { value: new THREE.Color("#1E3A6B") },
-      uColorWhite: { value: new THREE.Color("#A9B6CE") },
+      uColorBg: { value: new THREE.Color("#010302") },
+      uColorIdle: { value: new THREE.Color("#070C09") },
+      uColorSlate: { value: new THREE.Color("#141F17") },
+      uColorTeal: { value: new THREE.Color("#2D4A1E") },
+      uColorWhite: { value: new THREE.Color("#C7FC63") },
       uT1: { value: 0.52 },
       uT2: { value: 0.63 },
       uT3: { value: 0.78 },

@@ -57,7 +57,7 @@ const Navbar = () => {
         styles.paddingX
       } fixed top-0 z-20 flex w-full items-center py-4 transition-colors duration-300 ${
         scrolled
-          ? "border-b border-[#242C3A] bg-[#151A23]/95 shadow-sm backdrop-blur-md"
+          ? "border-b border-[#1A241E] bg-[#010302]/95 shadow-sm backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
@@ -70,7 +70,7 @@ const Navbar = () => {
           }}
         >
           <img src={logo} alt="logo" className="h-12 w-12 object-contain" />
-          <p className="flex cursor-pointer text-[18px] font-bold tracking-tight text-[#E6EAF2] transition-colors">
+          <p className="flex cursor-pointer text-[18px] font-bold tracking-tight text-[#F5F7F3] transition-colors">
             {config.html.title}
           </p>
         </Link>
@@ -85,10 +85,10 @@ const Navbar = () => {
                     href={`#${nav.id}`}
                     className={`cursor-pointer text-[15px] font-medium transition-colors ${
                       isActive
-                        ? "font-semibold text-[#00B1B1]"
+                        ? "font-semibold text-[#C7FC63]"
                         : scrolled
-                          ? "text-[#8A94A6] hover:text-[#E6EAF2]"
-                          : "text-[#B4BCCB] hover:text-[#E6EAF2]"
+                          ? "text-[#858F81] hover:text-[#F5F7F3]"
+                          : "text-[#B8C1B4] hover:text-[#F5F7F3]"
                     }`}
                   >
                     {nav.title}
@@ -97,7 +97,7 @@ const Navbar = () => {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#00B1B1]"
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#C7FC63]"
                     />
                   )}
                 </li>
@@ -126,7 +126,7 @@ const Navbar = () => {
             id="mobile-navigation"
             className={`${
               !toggle ? "hidden" : "flex"
-            } absolute right-0 top-20 z-10 mx-4 my-2 min-w-[160px] rounded-xl border border-[#242C3A] bg-[#151A23] p-6 shadow-xl`}
+            } absolute right-0 top-20 z-10 mx-4 my-2 min-w-[160px] rounded-xl border border-[#1A241E] bg-[#060A08] p-6 shadow-xl`}
           >
             <ul className="flex flex-1 list-none flex-col items-start justify-end gap-4">
               {navLinks.map((nav) => (
@@ -134,8 +134,8 @@ const Navbar = () => {
                   key={nav.id}
                   className={`cursor-pointer text-[16px] font-medium ${
                     active === nav.id
-                      ? "font-semibold text-[#00B1B1]"
-                      : "text-[#8A94A6]"
+                      ? "font-semibold text-[#C7FC63]"
+                      : "text-[#858F81]"
                   }`}
                   onClick={() => {
                     setToggle(false);

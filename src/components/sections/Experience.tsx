@@ -367,8 +367,8 @@ const Experience = () => {
             className="h-full w-full scale-110 object-cover opacity-[0.12] blur-3xl transition-opacity duration-700"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0F1115] via-[#0F1115]/50 to-[#0F1115]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,#0F1115_80%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#010302] via-[#010302]/50 to-[#010302]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,#010302_80%)]" />
       </div>
 
       {/* Section Header */}
@@ -376,7 +376,7 @@ const Experience = () => {
         <Header useMotion={false} {...config.sections.experience} />
 
         {config.sections.experience.content && (
-          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#B4BCCB] sm:text-[16px]">
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#B8C1B4] sm:text-[16px]">
             {config.sections.experience.content}
           </p>
         )}
@@ -385,7 +385,7 @@ const Experience = () => {
           href="https://github.com/hosynS"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#8A94A6]/60 bg-[#1A212C]/80 px-4 py-2 text-[14px] text-[#B4BCCB] backdrop-blur-sm transition-colors hover:border-[#00B1B1] hover:text-[#00B1B1]"
+          className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#858F81]/60 bg-[#0B110E]/80 px-4 py-2 text-[14px] text-[#B8C1B4] backdrop-blur-sm transition-colors hover:border-[#C7FC63] hover:text-[#C7FC63]"
         >
           <img src={github} alt="GitHub" className="h-4 w-4 object-contain" />
           GitHub Profile →
@@ -419,11 +419,11 @@ const Experience = () => {
             {/* Subtle edge fade masks */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-[120] w-20 bg-gradient-to-r from-[#0F1115] to-transparent lg:w-36"
+              className="pointer-events-none absolute inset-y-0 left-0 z-[120] w-20 bg-gradient-to-r from-[#010302] to-transparent lg:w-36"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-[120] w-20 bg-gradient-to-l from-[#0F1115] to-transparent lg:w-36"
+              className="pointer-events-none absolute inset-y-0 right-0 z-[120] w-20 bg-gradient-to-l from-[#010302] to-transparent lg:w-36"
             />
 
             {allProjects.map((project, index) => (
@@ -454,7 +454,7 @@ const Experience = () => {
             <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-white/[0.08]">
               <div
                 ref={progressRef}
-                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#00B1B1] via-[#7FA6F5] to-[#00B1B1]"
+                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#C7FC63] via-[#F5F7F3] to-[#C7FC63]"
                 style={{ transform: "scaleX(0)" }}
               />
             </div>
