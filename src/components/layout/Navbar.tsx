@@ -57,7 +57,7 @@ const Navbar = () => {
         styles.paddingX
       } fixed top-0 z-20 flex w-full items-center py-4 transition-colors duration-300 ${
         scrolled
-          ? "border-b border-[#FF6B6B]/25 bg-[#010302]/95 shadow-sm backdrop-blur-md"
+          ? "border-b border-[#1A241E] bg-[#010302]/95 shadow-sm backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
@@ -85,10 +85,10 @@ const Navbar = () => {
                     href={`#${nav.id}`}
                     className={`cursor-pointer text-[15px] font-medium transition-colors ${
                       isActive
-                        ? "font-semibold text-[#FF6B6B]"
+                        ? "font-semibold text-[#C7FC63]"
                         : scrolled
-                          ? "text-[#858F81] hover:text-[#FF6B6B]"
-                          : "text-[#B8C1B4] hover:text-[#FF6B6B]"
+                          ? "text-[#858F81] hover:text-[#F5F7F3]"
+                          : "text-[#B8C1B4] hover:text-[#F5F7F3]"
                     }`}
                   >
                     {nav.title}
@@ -97,7 +97,7 @@ const Navbar = () => {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#FF6B6B]"
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#C7FC63]"
                     />
                   )}
                 </li>
@@ -126,15 +126,15 @@ const Navbar = () => {
             id="mobile-navigation"
             className={`${
               !toggle ? "hidden" : "flex"
-            } absolute right-0 top-20 z-10 mx-4 my-2 min-w-[160px] rounded-xl border border-[#FF6B6B]/25 bg-[#060A08] p-6 shadow-xl`}
+            } absolute right-0 top-20 z-10 mx-4 my-2 min-w-[160px] rounded-xl border border-[#1A241E] bg-[#060A08] p-6 shadow-xl`}
           >
             <ul className="flex flex-1 list-none flex-col items-start justify-end gap-4">
               {navLinks.map((nav) => (
                 <li
                   key={nav.id}
-                  className={`cursor-pointer text-[16px] font-medium transition-colors hover:text-[#FF6B6B] ${
+                  className={`cursor-pointer text-[16px] font-medium ${
                     active === nav.id
-                      ? "font-semibold text-[#FF6B6B]"
+                      ? "font-semibold text-[#C7FC63]"
                       : "text-[#858F81]"
                   }`}
                   onClick={() => {
