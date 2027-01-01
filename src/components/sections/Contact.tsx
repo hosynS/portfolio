@@ -7,7 +7,6 @@ import { SectionWrapper } from "../../hoc";
 import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
-import { Magnetic } from "../atoms/ReactBits";
 import { DESKTOP_MOTION_QUERY, gsap } from "../../utils/gsap";
 
 const INITIAL_STATE = Object.fromEntries(
@@ -153,6 +152,7 @@ const Contact = () => {
           form_name: name,
           to_name: config.html.fullName,
           from_email: email,
+          reply_to: email,
           to_email: config.html.email,
           message,
         },
@@ -168,11 +168,19 @@ const Contact = () => {
           });
           setForm(INITIAL_STATE);
         },
-        () => {
+        (error: { status?: number; text?: string } | unknown) => {
+          if (import.meta.env.DEV) {
+            console.error("EmailJS send failed:", error);
+          }
+          const errObj = error as { status?: number; text?: string } | undefined;
+          const detail =
+            import.meta.env.DEV && (errObj?.status || errObj?.text)
+              ? ` (${errObj.status ?? ""} ${errObj.text ?? ""})`.trim()
+              : "";
           setLoading(false);
           setStatus({
             type: "error",
-            message: `Could not send right now. You can reach me directly at ${config.html.email}.`,
+            message: `Could not send right now${detail}. You can reach me directly at ${config.html.email}.`,
           });
         }
       );
@@ -305,15 +313,13 @@ const Contact = () => {
             )}
           </AnimatePresence>
 
-          <Magnetic>
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-fit rounded-xl bg-[#C7FC63] px-8 py-3 font-bold text-[#010302] shadow-md outline-none transition-colors hover:bg-[#D5FD85] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? "Sending..." : "Send"}
-            </button>
-          </Magnetic>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-fit rounded-xl bg-[#C7FC63] px-8 py-3 font-bold text-[#010302] shadow-md outline-none transition-colors hover:bg-[#D5FD85] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? "Sending..." : "Send"}
+          </button>
         </form>
       </motion.div>
 

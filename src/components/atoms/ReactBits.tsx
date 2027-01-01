@@ -77,15 +77,18 @@ export const Magnetic: React.FC<MagneticProps> = ({
   };
 
   return (
-    <motion.div
+    <div
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      animate={{ x: offset.x, y: offset.y }}
-      transition={{ type: "spring", stiffness: 260, damping: 20, mass: 0.4 }}
-      className={`inline-block ${className}`}
+      className={`inline-block w-fit ${className}`}
     >
-      {children}
-    </motion.div>
+      <motion.div
+        animate={{ x: offset.x, y: offset.y }}
+        transition={{ type: "spring", stiffness: 260, damping: 20, mass: 0.4 }}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 };
