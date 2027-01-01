@@ -308,7 +308,19 @@ const Contact = () => {
                     : "border-rose-400/40 bg-rose-500/10 text-rose-200"
                 }`}
               >
-                {status.message}
+                <p>{status.message}</p>
+                {status.type === "error" && (
+                  <a
+                    href={`mailto:${config.html.email}?subject=${encodeURIComponent(
+                      `Portfolio Contact from ${form.name.trim() || "Visitor"}`
+                    )}&body=${encodeURIComponent(
+                      `${form.message.trim()}\n\nFrom: ${form.name.trim()} (${form.email.trim()})`
+                    )}`}
+                    className="mt-2 inline-block font-semibold text-[#C7FC63] underline underline-offset-4 hover:text-[#D5FD85]"
+                  >
+                    Open in email app instead →
+                  </a>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
